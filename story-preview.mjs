@@ -32,9 +32,12 @@ function timestamp(frame){
 
 const lines=['WEBVTT','']
 for(const shot of film.shots){
-  const text=shot.caption.replace(/\s+/g,' ').trim()
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-  if(text)lines.push(timestamp(shot.start)+' --> '+timestamp(shot.end),text,'')
+  shot.captions.forEach((cue,index)=>{
+    const text=cue.text.replace(/\s+/g,' ').trim()
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    const end=shot.captions[index+1]?.frame??shot.end
+    if(text)lines.push(timestamp(cue.frame)+' --> '+timestamp(end),text,'')
+  })
 }
 await writeFile(vtt,lines.join('\n')+'\n','utf8')
 console.log(vtt)

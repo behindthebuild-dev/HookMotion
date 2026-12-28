@@ -109,10 +109,20 @@ export async function loadFilm(file){
       layers.push({...layer,actorName:layer.actor,actor,image,parent})
     }
     const length=Math.round(shot.seconds*30)
+    const captionKeys=shot.captionKeys??[]
+    requireValue(Array.isArray(captionKeys),label+' captionKeys must be an array')
+    const captions=[{frame:frames,text:shot.caption}]
+    for(const key of captionKeys){
+      requireValue(key&&Number.isFinite(key.t)&&key.t>0&&typeof key.text==='string'&&key.text.length<=100,label+' has an invalid caption key')
+      const offset=Math.round(key.t*30)
+      const frame=frames+offset
+      requireValue(offset<length&&frame>captions.at(-1).frame,label+' caption keys must land on distinct increasing frames inside the shot')
+      captions.push({frame,text:key.text})
+    }
     if(footage?.audioGain){
       sourceAudio.push(await footageAudioCue(footage,frames,length,label))
     }
-    shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,footage,layers})
+    shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,footage,layers,captions})
     frames+=length
   }
   const audio=await loadAudioCues(data.audio??[],base,frames/30)
@@ -182,11 +192,12 @@ function drawCaption(c,film,shot,frame){
   c.font='bold 31px '+film.font
   c.fillText(film.title.toLocaleUpperCase(film.locale)+'  /  '+String(shot.index).padStart(2,'0'),74,145,930)
 
+  const copy=shot.captions.findLast(cue=>cue.frame<=frame).text
   let size=94
   let lines
   do{
     c.font='bold '+size+'px '+film.font
-    lines=captionLines(c,shot.caption,film.segmenter,936)
+    lines=captionLines(c,copy,film.segmenter,936)
     if(lines.length<=2||size<=44)break
     size-=5
   }while(true)

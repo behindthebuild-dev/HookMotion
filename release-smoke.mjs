@@ -37,7 +37,8 @@ try{
   const gif=probe(join(workspace,'delivery.gif'))[0]
   assert.equal(Number(gif.nb_frames),60)
   const captions=await readFile(join(workspace,'delivery.vtt'),'utf8')
-  assert.match(captions,/00:00:02\.500 --> 00:00:06\.500/)
+  assert.match(captions,/00:00:02\.500 --> 00:00:06\.200/)
+  assert.match(captions,/00:00:06\.200 --> 00:00:06\.500\nGOT IT!/)
   assert.match(captions,/00:00:06\.500 --> 00:00:10\.000/)
 
   const exported=join(workspace,'hyperframes')

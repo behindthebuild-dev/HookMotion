@@ -17,6 +17,7 @@ A courier races to find a surviving signal, encounters a lookout and travels wit
 Copy [last-signal.json](last-signal.json) and replace its shots with your own. Each shot controls its duration, caption, style, background and ordered layers. Characters defined in the top-level cast keep their outfits across cuts.
 
 - `seconds` sets the shot duration from 0.5 to 30 seconds. Shots play in file order.
+- Use `captionKeys` for a text change without a cut. For example, `[{"t":3.7,"text":"GOT IT!"}]` keeps the opening `caption` until 3.7 seconds into the shot, then shows the new text. Times round to distinct 30 fps frames inside the shot. An empty string clears the caption. MP4 and WebVTT use the same cue boundaries.
 - `background` optionally points to a local image. Omit it to use a procedural landscape for the selected style.
 - `layers` can contain actors and local images. Add layers in back-to-front order. Image and character paths are relative to the storyboard.
 - Image layers can attach to an earlier actor in the same shot with `"attach": {"actor":"courier","hand":"right"}`. The image keyframes then use offsets from the hand. The prop follows the pose, flip, rotation, and scale of the actor. Each referenced actor must appear once before the prop.
