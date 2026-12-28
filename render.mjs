@@ -7,7 +7,7 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
 const world=Matter.Engine.create()
-const ball=Matter.Bodies.circle(0,0,80)
+const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
 Matter.Composite.add(world.world,ball)
 const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','demo.mp4'],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
@@ -34,8 +34,8 @@ function title(s,y,size,color){
 const beats=process.argv.slice(2)
 for(let frame=0;frame<240;frame++){
  const t=frame/30
- Matter.Engine.update(world,1000/30)
- Matter.Engine.update(world,1000/30)
+ Matter.Engine.update(world,1000/60)
+ Matter.Engine.update(world,1000/60)
  const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
  const sky=c.createLinearGradient(0,0,0,1920)
  sky.addColorStop(0,ink)
@@ -46,9 +46,9 @@ for(let frame=0;frame<240;frame++){
   const star=new Vector3(i*337%1300-650,i*719%2100-1050,1+i%4)
   dot(540+star.x,960+star.y+30*Math.sin(t*2+star.z)/star.z,5/star.z,'#ffffff88')
  }
- const stage=t<2?0:t<3.3?1:t<6?2:3
+ const stage=t<2?0:t<3.3?1:t<5?2:3
  title(beats[stage]??['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.'][stage],350,108,stage===1?red:mint)
- const y=    t<3?580+ball.position.y*.125:1320-730*lift+40*Math.sin((t-3)*5)
+ const y=    t<3?580+ball.position.y*(698 / 4525):1278-610*lift+40*Math.sin((t-3)*5)
  const glow=c.createRadialGradient(540,y,0,540,y,400)
  glow.addColorStop(0,'#ff614888')
  glow.addColorStop(1,'#ff614800')
@@ -62,9 +62,9 @@ for(let frame=0;frame<240;frame++){
  }
  c.save()
  c.translate(540,y-280)
- c.rotate(t*.7+lift*5)
+ c.rotate(Math.sin(t*4)*.16+lift*Math.PI*2)
  for(const side of [-1,1]){
-  line(0,0,side*70,90,'white',24)
+  line(0,0,side*70,118,'white',24)
   line(0,-52,side*110,40-140*spread,'white',24)
  }
  line(0,0,0,-94,'white',28)
