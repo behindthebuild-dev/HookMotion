@@ -10,7 +10,7 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 ## Style gallery
 
-The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All six clips below come from the local renderer.
+The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All seven clips below come from the local renderer.
 
 | **Ember Western** | **Blueprint** |
 | :--- | :--- |
@@ -25,6 +25,12 @@ The first four previews show the same cliff jump with different art direction. O
 | ![A rotating pod sends a cable to a drifting character](previews/orbit.gif) | ![A character flips around a planet](previews/gravity.gif) |
 | An oxygen countdown, a rotating pod and a rescue cable. **Use for** timed jeopardy and reversals. | An orbit that returns to the opening pose. **Use for** loops and visual physics challenges. |
 | `--orbit --character iris` · [Full sample](orbit.mp4) | `--gravity --character sol` · [Full sample](gravity.mp4) |
+
+### Whiteboard explainer
+
+![A presenter demonstrates how moving a lever pivot changes the mechanical advantage](previews/whiteboard.gif)
+
+A four-beat mechanics lesson with a movable pivot, distance markers and a load that rises as the presenter pushes down. Use `--whiteboard --character ash` to render it. [Watch the full lesson](whiteboard.mp4).
 
 Run these flags after `node render.mjs`. Add `--character` followed by a cast name or a character JSON path to change the lead. In a story JSON with `"scene": "crossing"`, set `"style"` to `ember`, `blueprint`, `newsprint`, or `afterimage`.
 
@@ -86,7 +92,7 @@ The exporter packages an eight-second HookMotion clip with a Lottie overlay and 
 - `node compare.mjs` renders two opening lines and checks that the opening changes while the decoded frame at six seconds matches.
 - `node --test gravity.test.mjs` checks the orbital path and endpoint.
 - `node gallery.mjs` rebuilds the cast lineup and cover.
-- `node style-gallery.mjs` rebuilds the six animated previews.
+- `node style-gallery.mjs` rebuilds the seven animated previews.
 - [Source review](DESIGN.md) explains how each upstream project contributes.
 
 ### What informed this scene

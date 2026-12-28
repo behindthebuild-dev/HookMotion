@@ -11,7 +11,7 @@ function run(executable,args,env=process.env){
 }
 
 const styles=Object.keys(crossingStyles).map(style=>[style,'--crossing','--style',style])
-const entries=[...styles,['orbit','--orbit','--character','iris'],['gravity','--gravity','--character','sol']]
+const entries=[...styles,['whiteboard','--whiteboard'],['orbit','--orbit','--character','iris'],['gravity','--gravity','--character','sol']]
 const selection=process.argv.slice(2)
 for(const name of selection){
   if(!entries.some(([id])=>id===name))throw Error('Unknown preview: '+name)
