@@ -25,6 +25,7 @@ function validateKeys(keys,duration,label,minScale=0){
     requireValue(key&&[key.t,key.x,key.y].every(Number.isFinite)&&key.t>last&&key.t>=0&&key.t<=duration,label+' needs increasing keyframe times and numeric positions')
     requireValue(key.scale===undefined||Number.isFinite(key.scale)&&key.scale>0&&key.scale>=minScale,label+' has an invalid scale')
     requireValue(key.rotation===undefined||Number.isFinite(key.rotation),label+' rotation must be numeric')
+    requireValue(key.opacity===undefined||Number.isFinite(key.opacity)&&key.opacity>=0&&key.opacity<=1,label+' opacity must be between 0 and 1')
     last=key.t
   }
 }
@@ -109,7 +110,7 @@ function pose(keys,time){
   const a=keys[i-1],b=keys[i]
   const fraction=eases.inOutQuad((time-a.t)/(b.t-a.t))
   const mix=(name,fallback)=>(a[name]??fallback)+((b[name]??fallback)-(a[name]??fallback))*fraction
-  return {x:mix('x',0),y:mix('y',0),scale:mix('scale',1),rotation:mix('rotation',0)}
+  return {x:mix('x',0),y:mix('y',0),scale:mix('scale',1),rotation:mix('rotation',0),opacity:mix('opacity',1)}
 }
 
 export function sampleMotion(layer,time){
@@ -237,7 +238,9 @@ export function drawFilm(c,film,frame){
       const {stride,reach}=sampleMotion(parent,t)
       c.translate(...handPosition(t,stride,reach,layer.attach.hand==='right'?1:-1))
     }
-    applyPose(c,layer,pose(layer.keys,t))
+    const framePose=pose(layer.keys,t)
+    c.globalAlpha=framePose.opacity??1
+    applyPose(c,layer,framePose)
     if(layer.actor){
       const {stride,reach}=sampleMotion(layer,t)
       drawActor(c,layer.actor,t,stride,reach)
