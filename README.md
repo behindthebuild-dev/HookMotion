@@ -105,6 +105,20 @@ npx hyperframes@0.10.80 render
 
 The exporter reads the MP4 dimensions and duration, copies the picture, and extracts any soundtrack to an editable audio track. The default overlay follows composition time. Pass a second argument to choose the composition folder. For the experimental Lottie overlay, add `--lottie` and generate into a separate folder. HyperFrames 0.10.80 lint flags wall-clock functions inside the Lottie and GSAP vendor scripts in that mode.
 
+## Compare opening hooks
+
+```sh
+node hook-variants.mjs films/delivery/last-delivery.json "CAN SHE CATCH IT?" "THE PARCEL IS SLIPPING"
+```
+
+This writes two sibling storyboards plus MP4, GIF and WebVTT previews for each. Only the opening caption changes. Positions, cut points, wardrobe, soundtrack and later captions keep the same storyboard values. Existing variant storyboards are protected from overwrite. Use a differently named copy of the original for another pair.
+
+For viewer testing, keep the title, cover, placement and audience comparable, and change only the opening line. Compare **Stayed to watch** first, then compare retention around the parcel catch. Record sample sizes and traffic sources. Different upload slots can skew results. [YouTube Analytics definitions](https://support.google.com/youtube/answer/12220281)
+
+### Reference snapshot
+
+The public December 2026 index showed roughly 15.3M views for Alan Becker's December 12 matchup and 27.8K for Chikn Nuggit's December 11 sponsored cookie episode. They support exploring two different openings: an immediately legible conflict or a recurring character in an everyday situation. The counts cover different channels and formats and cannot measure either video's hook. Use those premises to design variants, then measure your own retention. [Animation vs. Sonic](https://www.youtube.com/watch?v=Kyhr9mNSQUk) · [Chikn Nuggit cookie episode](https://www.youtube.com/watch?v=BWsLLunhqCA)
+
 ## Verify and explore
 
 - `node compare.mjs` renders two opening lines and checks that the opening changes while the decoded frame at six seconds matches.
