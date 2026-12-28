@@ -32,4 +32,6 @@ Use an account and workspace that allow custom apps. In Gemini web, add the HTTP
 
 > Use the HookMotion connector to call render_paper_lantern. Check paper_lantern_status until it is ready. Return the generated Preview link, duration, and SHA-256. Report a failure if the render fails.
 
-In a Gemini Task, select **Allow once** when prompted to run the render tool. A live Gemini Task returned the generated 48-second Preview link with 1,440 frames and SHA-256 `efbe358f38cd3e1ec4fa0f7b5e692d6736d061a4f02f4d80eb1e77b2a6c3403c`, matching the bundled Preview. Dots verification is pending.
+In a Gemini Task, select **Allow once** when prompted to run the render tool. In Dots, open **Plugins → Add → Add custom MCP server** and connect the HTTPS `/mcp` endpoint. Select **No authentication** only for an endpoint intentionally exposed as a public demo. Then send the prompt to the Dot.
+
+Live tests in Gemini Tasks and Dots each returned a generated Preview link, 1,440 frames, and SHA-256 `efbe358f38cd3e1ec4fa0f7b5e692d6736d061a4f02f4d80eb1e77b2a6c3403c`. The Dots run started with a fresh worker. Its Preview URL served MP4 byte ranges over HTTPS, and the worker's output decoded successfully with 48.000 seconds of video and audio. The output matched the Codex, Antigravity, and Gemini CLI Preview hashes. The [bundled Preview MP4](films/paper-lantern/preview.mp4) has the same hash and stays available independently of the test tunnel.
