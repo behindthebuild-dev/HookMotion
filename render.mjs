@@ -1,0 +1,78 @@
+import {createCanvas} from '@napi-rs/canvas'
+import Matter from 'matter-js'
+import {Vector3} from 'three'
+import {gsap} from 'gsap'
+import {eases} from 'animejs'
+import {spawn} from 'node:child_process'
+import {once} from 'node:events'
+const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
+const world=Matter.Engine.create()
+const ball=Matter.Bodies.circle(0,0,80)
+Matter.Composite.add(world.world,ball)
+const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','demo.mp4'],{stdio:['pipe','inherit','inherit']})
+const mint='#78ffe3', ink='#10152d', red='#ff624e'
+function dot(x,y,r,color){
+ c.fillStyle=color
+ c.beginPath()
+ c.arc(x,y,r,0,Math.PI*2)
+ c.fill()
+}
+function line(x,y,u,v,color,w){
+ c.strokeStyle=color
+ c.lineWidth=w
+ c.beginPath()
+ c.moveTo(x,y)
+ c.lineTo(u,v)
+ c.stroke()
+}
+function title(s,y,size,color){
+ c.fillStyle=color
+ c.font='bold '+size+'px Arial'
+ c.textAlign='center'
+ c.fillText(s,540,y,950)
+}
+const beats=process.argv.slice(2)
+for(let frame=0;frame<240;frame++){
+ const t=frame/30
+ Matter.Engine.update(world,1000/30)
+ Matter.Engine.update(world,1000/30)
+ const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
+ const sky=c.createLinearGradient(0,0,0,1920)
+ sky.addColorStop(0,ink)
+ sky.addColorStop(1,'#404683')
+ c.fillStyle=sky
+ c.fillRect(0,0,1080,1920)
+ for(let i=0;i<110;i++){
+  const star=new Vector3(i*337%1300-650,i*719%2100-1050,1+i%4)
+  dot(540+star.x,960+star.y+30*Math.sin(t*2+star.z)/star.z,5/star.z,'#ffffff88')
+ }
+ const stage=t<2?0:t<3.3?1:t<6?2:3
+ title(beats[stage]??['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.'][stage],350,108,stage===1?red:mint)
+ const y=    t<3?580+ball.position.y*.125:1320-730*lift+40*Math.sin((t-3)*5)
+ const glow=c.createRadialGradient(540,y,0,540,y,400)
+ glow.addColorStop(0,'#ff614888')
+ glow.addColorStop(1,'#ff614800')
+ dot(540,y,400,glow)
+ dot(540,y,162,red)
+ dot(490,y-55,47,'#ffb484')
+ const spread=eases.inOutQuad(Math.min(1,Math.max(0,(t-2.4)*2)))
+ for(const side of [-1,1]){
+  line(540+side*340,1440,540+side*390,1570,mint,28)
+  line(540,1440+100*Math.sin(Math.max(0,t-3)*12)*Math.exp(-3*Math.max(0,t-3)),540+side*340,1440,mint,32)
+ }
+ c.save()
+ c.translate(540,y-280)
+ c.rotate(t*.7+lift*5)
+ for(const side of [-1,1]){
+  line(0,0,side*70,90,'white',24)
+  line(0,-52,side*110,40-140*spread,'white',24)
+ }
+ line(0,0,0,-94,'white',28)
+ dot(0,-140,62,'white')
+ for(const x of [-20,20])dot(x,-140,8,ink)
+ c.restore()
+ line(140,1720,140+800*t/8,1720,mint,8)
+ if(!video.stdin.write(canvas.data()))await once(video.stdin,'drain')
+}
+video.stdin.end()
+if((await once(video,'close'))[0])throw Error('Encoding failed')

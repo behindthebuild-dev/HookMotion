@@ -1,0 +1,16 @@
+atharv01h/Stickman-Studio MIT 100% Free, Offline AI Studio for generating viral stickman explainer reels & Shorts from text. Zero API keys, runs on your laptop.
+juliangarnier/anime MIT JavaScript animation engine
+krishnagoswami52/stickman-skill MIT Claude skill: cinematic stickman story videos as MP4 from code, with a free built-in AI voiceover (no ElevenLabs)
+doorlessai/stickman-video-director MIT AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT).
+i-amraj/free_stick_man_video_skill  Free Stickman 2D Animation & Video Production Skills: Forward Kinematics rig, ~35 SVG props, procedural backgrounds, GSAP continuous motion, and full production pipeline.
+konvajs/konva NOASSERTION Konva.js is an HTML5 Canvas JavaScript framework for interactive graphics, design editors, whiteboards, and diagrams. Scene graph with events, drag and drop, transforms, animations, and export.
+greensock/GSAP  GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.
+jonobr1/two.js MIT A renderer agnostic two-dimensional drawing api for the web
+metafizzy/zdog  Flat, round, designer-friendly pseudo-3D engine for canvas & SVG
+mrdoob/three.js MIT JavaScript 3D Library.
+airbnb/lottie-web MIT Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/
+motion-canvas/motion-canvas MIT Visualize Your Ideas With Code
+liabru/matter-js MIT a 2D rigid body physics engine for the web ▲● ■
+processing/p5.js LGPL-2.1 p5.js is a client-side JS platform that empowers artists, designers, students, and anyone to learn to code and express themselves creatively on the web. It is based on the core principles of Processing. Looking for p5.js 1.x? https://v1.p5js.org
+heygen-com/hyperframes Apache-2.0 Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.
+remotion-dev/remotion NOASSERTION 🎥      Make videos programmatically with React
