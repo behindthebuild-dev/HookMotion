@@ -10,6 +10,8 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 ## Story previews
 
+[Copy a story prompt](PROMPTS.md#the-last-signal) · [Customize your lead](#pick-your-lead)
+
 | **[The Last Signal](films/last-signal.md)** | **[Last Delivery](films/delivery/last-delivery.md)** |
 | :--- | :--- |
 | [![A courier searches for a signal and meets a lookout by dawn](films/last-signal.gif)](films/last-signal.md) | [![A courier chases a falling parcel over a rooftop](films/delivery/last-delivery.gif)](films/delivery/last-delivery.md) |
@@ -27,25 +29,25 @@ Codex writes the editable storyboard and renders it locally. For an existing sto
 
 ## Style gallery
 
-The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All seven clips below come from the local renderer.
+Click a moving preview to open its [copyable prompt](PROMPTS.md). The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All seven clips below come from the local renderer.
 
 | **Ember Western** | **Blueprint** |
 | :--- | :--- |
-| ![Scarf runner leaps across rust-colored cliffs](previews/ember.gif) | ![Cliff jump drawn with cyan drafting lines](previews/blueprint.gif) |
+| [![Scarf runner leaps across rust-colored cliffs](previews/ember.gif)](PROMPTS.md#ember-western) | [![Cliff jump drawn with cyan drafting lines](previews/blueprint.gif)](PROMPTS.md#blueprint) |
 | Layered sandstone, a sunset disk and windblown dust. **Use for** chase scenes and western-style action. | Cyan contours, a drafting grid and a dashed target. **Use for** diagrams and engineering explainers. |
 | `--crossing --style ember` · [Full sample](crossing.mp4) | `--crossing --style blueprint` |
 | **Ink & Newsprint** | **Afterimage** |
-| ![Monochrome cliff jump with printed dots](previews/newsprint.gif) | ![Cliff jump lit by magenta and teal](previews/afterimage.gif) |
+| [![Monochrome cliff jump with printed dots](previews/newsprint.gif)](PROMPTS.md#ink-and-newsprint) | [![Cliff jump lit by magenta and teal](previews/afterimage.gif)](PROMPTS.md#afterimage) |
 | Charcoal silhouettes, off-white paper and halftone dots. **Use for** editorial stories and flashbacks. | Violet ridges, a pink sun and horizontal scanlines. **Use for** retro sci-fi and suspense. |
 | `--crossing --style newsprint` | `--crossing --style afterimage` |
 | **Orbital Rescue** | **Gravity Loop** |
-| ![A rotating pod sends a cable to a drifting character](previews/orbit.gif) | ![A character flips around a planet](previews/gravity.gif) |
+| [![A rotating pod sends a cable to a drifting character](previews/orbit.gif)](PROMPTS.md#orbital-rescue) | [![A character flips around a planet](previews/gravity.gif)](PROMPTS.md#gravity-loop) |
 | An oxygen countdown, a rotating pod and a rescue cable. **Use for** timed jeopardy and reversals. | An orbit that returns to the opening pose. **Use for** loops and visual physics challenges. |
 | `--orbit --character iris` · [Full sample](orbit.mp4) | `--gravity --character sol` · [Full sample](gravity.mp4) |
 
 ### Whiteboard explainer
 
-![A presenter demonstrates how moving a lever pivot changes the mechanical advantage](previews/whiteboard.gif)
+[![A presenter demonstrates how moving a lever pivot changes the mechanical advantage](previews/whiteboard.gif)](PROMPTS.md#whiteboard-explainer)
 
 A four-beat mechanics lesson with a movable pivot, distance markers and a load that rises as the presenter pushes down. Use `--whiteboard --character ash` to render it. [Watch the full lesson](whiteboard.mp4).
 
