@@ -9,7 +9,8 @@ const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
 const world=Matter.Engine.create()
 const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
 Matter.Composite.add(world.world,ball)
-const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','demo.mp4'],{stdio:['pipe','inherit','inherit']})
+const output=process.env.HOOK_OUTPUT || 'demo.mp4'
+const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1',output],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
 function dot(x,y,r,color){
  c.fillStyle=color
@@ -77,3 +78,4 @@ for(let frame=0;frame<240;frame++){
 }
 video.stdin.end()
 if((await once(video,'close'))[0])throw Error('Encoding failed')
+
