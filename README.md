@@ -1,43 +1,72 @@
 # HookMotion
-Render a silent vertical cartoon with editable four-beat captions. Requires Node 24 and FFmpeg with H.264 on PATH.
 
-    npm ci
-    node render.mjs "CAN HE FLY?" "NO WINGS." "ONE BOUNCE" "IS ENOUGH."
+Make vertical animated shorts with reusable characters, timed captions and frame-driven action. Render locally to 1080 × 1920 MP4.
 
-Writes demo.mp4 (overwrites the sample). Edit the pose endpoints and gravity in render.mjs to change the action. Check preview before publication.
+![Three moments from The Crossing](cover.png)
 
-## Design rationale
-[YouTube's 2026 microdrama report](https://blog.youtube/culture-and-trends/the-evolution-of-web-series-on-youtube-microdramas/) reports 6.5B+ first-half views. Test a question against a direct prediction using the same ending. Compare viewed versus swiped away and retention at the reversal. This sample has no audience measurements.
+**The Crossing** · A runner races the edge of a collapsing cliff.
 
-## Integration boundary
-See audit.txt for GitHub API metadata. Only four of the sixteen references run here. Matter drives the fall, GSAP the rebound, anime.js the arm spread and Three vectors the star field. Native canvas plus FFmpeg avoids browser timing drift.
+[Watch the short](crossing.mp4) · [Animated preview](reel.gif) · [Read the scene brief](crossing.story.json)
 
-Director suggests beat planning, free_stick_man suggests joint chains, Studio suggests offline presets and stickman-skill suggests narration. No skill code imported. Two would duplicate drawing, Konva suits an interactive editor, Zdog suits rounded props and Lottie needs authored assets. Motion Canvas, Remotion and HyperFrames each own timeline/export so adding all would require reconciling frame clocks. p5 introduces another draw loop. Review individual terms before distribution, particularly GSAP and Remotion. Blank license fields indicate unresolved metadata.
+## Pick your lead
 
-## Compare opening lines
+![Ash, Iris and Sol character lineup](cast.png)
 
-Run `node compare.mjs` with libx264 and ffprobe installed. It replaces question.mp4 and prediction.mp4, checks both dimensions and frame counts and compares decoded frames at 0 and 6 seconds. The default encoder starts a fresh group of pictures every two seconds so the opening caption can change independently of the payoff.
+| Character | Design | Pick |
+| --- | --- | --- |
+| Ash | Ink silhouette with a trailing scarlet scarf | `--character ash` |
+| Iris | Navy suit with a turquoise visor | `--character iris` |
+| Sol | Copper silhouette with a gold hood | `--character sol` |
 
-[YouTube's April 2026 animation report](https://blog.youtube/culture-and-trends/independent-animation-trends-report/) found 61% of surveyed animation fans aged 14–24 liked independent YouTube series at least as much as studio series. Keep the hero recognizable between episodes. [YouTube's microdrama analysis](https://blog.youtube/culture-and-trends/the-evolution-of-web-series-on-youtube-microdramas/) reports over 70% growth in related views in some APAC markets. The short sample compresses the tension into a fall, a rescue at 2.6 seconds and a rebound at 3 seconds. Test whether a deadline beats an open question by comparing retention immediately before the rescue across comparable audiences. Geography and traffic source can confound separate uploads.
+Start with [the custom character file](character.example.json). Mix pieces in `outfit` and set the color of each piece independently.
 
-## Orbital rescue
+| Slot | Choices | Color key |
+| --- | --- | --- |
+| `top` | `classic`, `jacket`, `coat`, `armor` | `topColor` |
+| `bottom` | `fitted`, `cargo`, `wide` | `bottomColor` |
+| `shoes` | `classic`, `boots`, `sneakers` | `shoeColor` |
+| `head` | `none`, `hood`, `visor`, `cap`, `helmet` | `headColor` |
+| `accessory` | `none`, `scarf`, `belt`, `pack` | `accessoryColor` |
 
-![Eight sampled frames](orbit.png)
+Add a `portrait` image for the face or a `garment` image for a chest patch, custom print or torso artwork. Both paths are relative to the character JSON file. Use a transparent PNG for a clean edge. Sleeves, legs and shoes follow the existing pose controls. Your own top artwork moves with the torso. Legacy profiles with `style` still load, and explicit outfit choices take precedence.
 
-    node render.mjs --orbit
+## Render
 
-Set HOOK_OUTPUT to orbit.mp4 to keep demo.mp4. Pass four quoted captions after --orbit to change the script. Use {seconds} in the opening line for a three-second countdown. Two.js interpolates the rescue path, Konva stores the cable geometry and stroke, and Zdog renders the rotating pod directly into the canvas. The Node renderer reads the line attributes and draws the segment without a DOM stage.
+Install Node.js 24 and make sure FFmpeg with libx264 and ffprobe are on PATH.
 
-[Source review for all 16 projects](DESIGN.md)
+```sh
+npm ci
+node render.mjs --crossing --character iris
+node render.mjs --story crossing.story.json
+```
 
-## Gravity challenge
+The commands write `demo.mp4`. Set `HOOK_OUTPUT` before rendering to choose another destination. The [story file](crossing.story.json) controls the scene, character and four caption beats. Character JSON paths are relative to the story file.
 
-![Gravity preview](gravity.png)
+| Scene | Run | Preview |
+| --- | --- | --- |
+| The Crossing | `node render.mjs --crossing` | [Cliff jump](crossing.mp4) |
+| Orbital Rescue | `node render.mjs --orbit` | [Timed rescue](orbit.mp4) |
+| Gravity Challenge | `node render.mjs --gravity` | [Gravity flip](gravity.mp4) |
+| Trampoline | `node render.mjs` | [Rebound](demo.mp4) |
 
-    node render.mjs --gravity
-    node --test gravity.test.mjs
+Append four quoted lines to replace the scene captions. Use `{seconds}` in the opening line of Orbital Rescue to insert the countdown.
 
-Set HOOK_OUTPUT to gravity.mp4 before rendering to preserve demo.mp4. Remotion interpolate maps frames to angular travel and planet size. The camera stays fixed while the character flips relative to the viewer. The pose returns to its starting point for replay. Captions change at the cut. The automated test checks clearance for all 240 poses and compares the endpoint with the start. Check the [Remotion license](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) before deployment.
+## Edit in HyperFrames
+
+```sh
+node export-hyperframes.mjs crossing.mp4
+cd hyperframes
+npx hyperframes render
+```
+
+The exporter packages an eight-second HookMotion clip with a Lottie overlay and a paused GSAP timeline. Pass a second argument to choose the composition folder. The local renderer produces silent clips.
+
+## Verify and explore
+
+- `node compare.mjs` renders two opening lines and checks that the opening changes while the decoded frame at six seconds matches.
+- `node --test gravity.test.mjs` checks the orbital path and endpoint.
+- `node gallery.mjs` rebuilds the cast gallery and cover.
+- [Source review](DESIGN.md) explains how each upstream project contributes.
 
 ### What informed this scene
 

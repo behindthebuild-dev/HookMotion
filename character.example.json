@@ -1,0 +1,16 @@
+{
+  "color": "#222a35",
+  "trim": "#ffe3ad",
+  "outfit": {
+    "top": "jacket",
+    "bottom": "cargo",
+    "shoes": "sneakers",
+    "head": "cap",
+    "accessory": "pack",
+    "topColor": "#893734",
+    "bottomColor": "#27485c",
+    "shoeColor": "#d8b987",
+    "headColor": "#225a49",
+    "accessoryColor": "#b5783f"
+  }
+}

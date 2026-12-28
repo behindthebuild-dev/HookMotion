@@ -1,3 +1,7 @@
+import {readFile} from 'node:fs/promises'
+import {dirname,resolve} from 'node:path'
+import {character,drawActor} from './cast.mjs'
+import {crossing} from './crossing.mjs'
 import {gravity} from './gravity.mjs'
 import {rescue} from './rescue.mjs'
 import {createCanvas} from '@napi-rs/canvas'
@@ -7,6 +11,26 @@ import {gsap} from 'gsap'
 import {eases} from 'animejs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
+const beats=process.argv.slice(2)
+if(beats[0]==='--story'){
+ if(beats.length!==2)throw Error('Usage: node render.mjs --story path.json')
+ const file=beats[1]
+ const story=JSON.parse(await readFile(file,'utf8'))
+ if(!['crossing','orbit','gravity','bounce'].includes(story.scene))throw Error('Unknown story scene')
+ if(!Array.isArray(story.captions)||story.captions.length!==4||story.captions.some(text=>typeof text!=='string'||text.length>80))throw Error('Supply four captions of up to 80 characters')
+ const lead=story.character??'ash'
+ const choice=['ash','iris','sol'].includes(lead)?lead:resolve(dirname(file),lead)
+ beats.splice(0,2,...(story.scene==='bounce'?[]:['--'+story.scene]),'--character',choice,...story.captions)
+}
+const index=beats.indexOf('--character')
+let name='ash'
+if(index>=0){
+ if(!beats[index+1])throw Error('Supply a character name or JSON path')
+ name=beats.splice(index,2)[1]
+}
+const actor=await character(name)
+const canyon=beats[0]==='--crossing'
+if(canyon)beats.shift()
 const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
 const world=Matter.Engine.create()
 const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
@@ -34,7 +58,6 @@ function title(s,y,size,color){
  c.textAlign='center'
  c.fillText(s,540,y,950)
 }
-const beats=process.argv.slice(2)
 const orbit=beats[0]==='--orbit'
 const loop=beats[0]==='--gravity'
 if(orbit||loop)beats.shift()
@@ -46,6 +69,9 @@ for(let frame=0;frame<240;frame++){
  Matter.Engine.update(world,1000/60)
  Matter.Engine.update(world,1000/60)
  const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
+ if(canyon){
+  crossing(c,t,actor,beats)
+ }else{
  const sky=c.createLinearGradient(0,0,0,1920)
  sky.addColorStop(0,ink)
  sky.addColorStop(1,'#404683')
@@ -77,19 +103,11 @@ for(let frame=0;frame<240;frame++){
  c.save()
  c.translate(hero.x,hero.y)
  c.rotate(loop?hero.angle:(orbit?0:Math.sin(t*4)*.16)+(orbit?0:lift*Math.PI*2))
- for(const side of [-1,1]){
-  line(0,0,side*70,118,'white',24)
-  line(0,-52,side*110,40-140*spreadArms,'white',24)
- }
- line(0,0,0,-94,'white',28)
- dot(0,-140,62,'white')
- for(const x of [-20,20])dot(x,-140,8,ink)
+ drawActor(c,actor,t,.08,spreadArms)
  c.restore()
  if(!loop)line(140,1720,140+800*t/8,1720,mint,8)
+ }
  if(!video.stdin.write(canvas.data()))await once(video.stdin,'drain')
 }
 video.stdin.end()
 if((await once(video,'close'))[0])throw Error('Encoding failed')
-
-
-

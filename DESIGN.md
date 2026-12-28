@@ -66,3 +66,26 @@ The paused GSAP timeline pattern suits an HTML composition. Use explicit time se
 
 renderMedia coordinates encoding and caption tracks. Use one encoder per export. A React consumer can import the finished clip and add separate localized tracks. Review the upstream license for team use.
 
+
+## Current pipeline
+
+| Upstream | Role |
+| --- | --- |
+| Stickman Video Director | Scene brief and gallery-first presentation |
+| Free Stick Man Video Skill | Caption placement and articulated limbs |
+| Stickman Studio | Scene presets and local rendering |
+| stickman-skill | Reusable character profiles and staged action |
+| anime.js | Arm timing and rescue approach |
+| Two.js | Rescue trajectory |
+| Konva | Cable geometry and stroke |
+| GSAP | Rebound easing and the HyperFrames overlay clock |
+| Zdog | Rescue pod drawing |
+| Three.js | Layered star coordinates |
+| Lottie | Seekable overlay in the generated HTML composition |
+| Motion Canvas | Cliff collapse timing |
+| Matter.js | Trampoline fall |
+| p5.js | Seeded ridge detail |
+| Remotion | Frame interpolation for gravity and crossing scenes |
+| HyperFrames | Optional composition export target |
+
+The first four sources informed independently implemented workflows. Node uses selected runtime modules from the rendering libraries. For deployment, check the installed licenses and the terms of your chosen renderer, in particular [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) and [GSAP](https://gsap.com/licensing/).

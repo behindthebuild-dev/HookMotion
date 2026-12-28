@@ -1,3 +1,9 @@
 node_modules/
 question.mp4
 prediction.mp4
+hyperframes/
+custom.mp4
+*.probe
+research.log
+sources.log
+wardrobe-check.png
