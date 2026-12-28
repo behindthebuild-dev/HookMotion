@@ -143,7 +143,7 @@ function captionLines(c,copy,segmenter,maxWidth){
     let line=''
     for(const {segment} of segmenter.segment(paragraph)){
       const next=line+segment
-      if(line.trim()&&c.measureText(next).width>maxWidth){
+      if(line.trim()&&c.measureText(next).width>maxWidth&&!/^\p{P}+$/u.test(segment)){
         lines.push(line.trim())
         line=segment.trimStart()
       }else{

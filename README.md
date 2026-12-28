@@ -111,6 +111,15 @@ The preview was rendered by HyperFrames 0.10.80 from the Last Delivery MP4. Both
 
 ## Compare opening hooks
 
+Both previews show the opening 2.5 seconds of **Last Delivery**.
+
+| A · Question | B · Immediate stakes |
+| --- | --- |
+| ![Can she catch it?](previews/delivery-hook-a.gif) | ![The parcel is slipping](previews/delivery-hook-b.gif) |
+| Opens a question the rooftop catch can answer. | Names the visible danger as the parcel starts moving. |
+
+The chase begins at 2.5 seconds, and the delivery shot starts at 6.5 seconds. Both variants use the same movement and sound. All 225 raw frames after the opening shot matched in the render check.
+
 ```sh
 node hook-variants.mjs films/delivery/last-delivery.json "CAN SHE CATCH IT?" "THE PARCEL IS SLIPPING"
 ```
