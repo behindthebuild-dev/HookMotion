@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!*.mjs
+!package.json
+!package-lock.json
+!speech/
+speech/*
+!speech/mix.mjs
+!films/
+films/*
+!films/paper-lantern/
+!films/paper-lantern/**

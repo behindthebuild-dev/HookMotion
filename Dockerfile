@@ -1,0 +1,26 @@
+FROM node:24-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+# Keep FFmpeg's automatic thread count consistent across build and runtime hosts.
+RUN printf '#!/bin/sh\nexec /usr/bin/ffmpeg -cpucount 2 "$@"\n' > /usr/local/bin/ffmpeg \
+    && chmod 0755 /usr/local/bin/ffmpeg
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY *.mjs ./
+COPY speech/mix.mjs ./speech/
+COPY films/paper-lantern/ ./films/paper-lantern/
+
+# Make a validated Preview available even after the worker's temporary disk is reset.
+RUN node paper-lantern.mjs /tmp/baseline \
+    && mv /tmp/baseline/Paper-Lantern-Preview.mp4 /app/baseline.mp4 \
+    && rm -rf /tmp/baseline
+
+ENV HOOKMOTION_BIND=0.0.0.0 \
+    HOOKMOTION_BASELINE_PREVIEW=/app/baseline.mp4
+USER node
+EXPOSE 8787
+CMD ["node", "remote-mcp.mjs"]
