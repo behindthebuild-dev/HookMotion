@@ -1,0 +1,20 @@
+# Last Delivery
+
+![Last Delivery animated preview](last-delivery.gif)
+
+[Watch the 10-second MP4](last-delivery.mp4) · [Open the storyboard](last-delivery.json)
+
+A courier loses a parcel, follows it down a rooftop ramp, catches it, and makes the drop before closing.
+
+| Time | Location | Action |
+| --- | --- | --- |
+| 0–2.5s | Parcel shop | The box slips out of reach as the camera closes in. |
+| 2.5–6.5s | Rooftop | The courier chases the box down the ramp and gets a hand on it. |
+| 6.5–10s | Delivery door | The courier brings the parcel up to the lit hatch. |
+
+The storyboard keeps Sol's outfit across cuts, changes the illustrated background for each location, and animates the parcel as a separate layer. To rebuild the supplied art and preview from the repository root:
+
+```sh
+node films/delivery/art.mjs
+node story-preview.mjs films/delivery/last-delivery.json
+```

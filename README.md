@@ -10,10 +10,10 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 ## Story previews
 
-| **[The Last Signal](films/last-signal.md)** | **[The Crossing](crossing.mp4)** |
+| **[The Last Signal](films/last-signal.md)** | **[Last Delivery](films/delivery/last-delivery.md)** |
 | :--- | :--- |
-| [![A courier searches for a signal and meets a lookout by dawn](films/last-signal.gif)](films/last-signal.md) | [![A runner leaps as a cliff crumbles](previews/ember.gif)](crossing.mp4) |
-| Three connected shots, two characters and an animated signal prop. [Storyboard and render command](films/last-signal.md). | A timed chase and reversal with selectable art direction. [Scene brief](crossing.story.json). |
+| [![A courier searches for a signal and meets a lookout by dawn](films/last-signal.gif)](films/last-signal.md) | [![A courier chases a falling parcel over a rooftop](films/delivery/last-delivery.gif)](films/delivery/last-delivery.md) |
+| Three connected shots, two characters and an animated signal prop. [Storyboard and render command](films/last-signal.md). | Three illustrated locations, one persistent outfit and a parcel that moves across cuts. [Storyboard and render command](films/delivery/last-delivery.md). |
 
 Build a story from your own shots with `node render.mjs --film films/last-signal.json`. Use the [storyboard guide](films/last-signal.md) to turn an outline into shot timing, motion and captions.
 
