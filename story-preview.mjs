@@ -1,3 +1,4 @@
+import {writeShotSheets} from './shot-sheets.mjs'
 import {writeFile} from 'node:fs/promises'
 import {loadFilm} from './film.mjs'
 import {spawnSync} from 'node:child_process'
@@ -43,3 +44,4 @@ await writeFile(vtt,lines.join('\n')+'\n','utf8')
 console.log(vtt)
 console.log(mp4)
 console.log(gif)
+for(const path of await writeShotSheets(mp4,film,dir,name))console.log(path)

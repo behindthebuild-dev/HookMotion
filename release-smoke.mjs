@@ -36,6 +36,8 @@ try{
   assert.equal(Number(sound.duration),10)
   const gif=probe(join(workspace,'delivery.gif'))[0]
   assert.equal(Number(gif.nb_frames),60)
+  const sheet=probe(join(workspace,'delivery-shots-01.png'))[0]
+  assert.deepEqual([sheet.width,sheet.height],[744,556])
   const captions=await readFile(join(workspace,'delivery.vtt'),'utf8')
   assert.match(captions,/00:00:02\.500 --> 00:00:06\.200/)
   assert.match(captions,/00:00:06\.200 --> 00:00:06\.500\nGOT IT!/)
