@@ -45,12 +45,12 @@ Set the optional top-level `audio` array to local narration, ambience, or sound 
 ```json
 "audio": [
   {"file": "voice.wav", "start": 0.2, "gain": 1},
-  {"file": "street.wav", "start": 0, "gain": 0.2},
+  {"file": "street.wav", "start": 0, "gain": 0.2, "fadeIn": 0.25, "fadeOut": 0.5},
   {"file": "door.wav", "start": 6.5, "offset": 0.1, "duration": 0.4, "gain": 0.8}
 ]
 ```
 
-Paths are relative to the storyboard. `start` is time from the beginning of the film. `offset` skips into the source file and `duration` limits how much plays. All times are in seconds. Cues can overlap. The mix is limited and ends with the video. Omit `audio` for a silent MP4. GIF previews show the action without sound.
+Paths are relative to the storyboard. `start` is time from the beginning of the film. `offset` skips into the source file and `duration` limits how much plays. All times are in seconds. Optional `fadeIn` and `fadeOut` soften the start and end of a cue. The fade-out uses the end of the trimmed cue or the available source audio, whichever ends first. Cues can overlap. The mix is limited and ends with the video. Omit `audio` for a silent MP4. GIF previews show the action without sound.
 
 ## Localize captions
 
