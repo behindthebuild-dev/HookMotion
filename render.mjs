@@ -87,6 +87,7 @@ const captions=loop ? ['CAN YOU FLIP GRAVITY?','HOLD ON!','THE SKY FELL.','AGAIN
   ? ['OXYGEN: ' + '{seconds}' + ' SEC','SIGNAL LOST','A LINE!','PULL ME UP!']
   : ['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.']
 const backgrounds=film?filmBackgrounds(film.shots):null
+const transition=film?.shots.some(shot=>shot.dissolve)?createCanvas(canvas.width,canvas.height).getContext('2d'):null
 const encoding=once(video,'close')
 try{
 for(let frame=0;frame<(film?.frames??240);frame++){
@@ -97,7 +98,7 @@ for(let frame=0;frame<(film?.frames??240);frame++){
  if(film){
   const background=await backgrounds.next()
   if(background.done)throw Error('Missing storyboard frame')
-  drawFilm(c,film,frame,background.value)
+  drawFilm(c,film,frame,background.value,transition)
  }else if(board){
   whiteboard(c,t,actor,beats)
  }else if(canyon){

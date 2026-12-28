@@ -10,7 +10,7 @@ A courier races to find a surviving signal, encounters a lookout and travels wit
 | --- | --- | --- |
 | 0–3s | The signal weakens | Follow the courier across a violet ridge. Let the signal dim while it moves alongside them. |
 | 3–6.5s | Someone answers | Cut to a cyan skyline. The lookout approaches while the courier reaches toward the beacon as its light comes back. |
-| 6.5–10s | They make it to dawn | Cut to warm daylight and animate both characters moving together. |
+| 6.5–10s | They make it to dawn | Dissolve from the lookout shot into warm daylight as both characters move together. |
 
 ## Render an outline as a film
 
@@ -24,7 +24,7 @@ Copy [last-signal.json](last-signal.json) and replace its shots with your own. E
 - Keyframes use local shot time `t`, pixel positions `x` and `y`, optional `scale`, rotation in degrees, and `opacity` from 0 (invisible) to 1 (fully visible). Actor positions anchor at the hips and images anchor at their centers.
 - An optional `ease` controls the segment from that keyframe to the next. Use `linear` for steady motion, `easeIn` to accelerate, `easeOut` to slow down, or `easeInOut` for both. The default is `easeInOut`. The same options work for camera keyframes.
 - Optional `camera` keyframes use the same timing as layer keyframes. Here `x` and `y` are the point to center and `scale` is zoom (at least 1). The camera respects the edges of the artwork. Captions stay fixed on screen.
-- Set `fadeIn` in seconds to fade a shot's picture in from dark. Leave it out for a hard cut.
+- Set `fadeIn` in seconds to fade in from dark, or set `dissolve` to blend from the preceding shot's final picture. Dissolves last at least two frames. Captions and audio cues keep their timeline positions. Omit both settings for a hard cut.
 
 - Actor poses support `walk`, `run`, `reach` and `hold`. Set `flip` to mirror an actor or image. Add actor `motionKeys` with increasing shot-local `t` values and a `pose` to blend stride and reach during a shot. An actor keeps its original `motion` when no motion keys are supplied.
 

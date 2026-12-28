@@ -73,6 +73,11 @@ export async function loadFilm(file){
     if(shot.fadeIn!==undefined){
       requireValue(Number.isFinite(shot.fadeIn)&&shot.fadeIn>=0&&shot.fadeIn<=shot.seconds,label+' fadeIn must fit within the shot')
     }
+    if(shot.dissolve!==undefined){
+      requireValue(Number.isFinite(shot.dissolve)&&shot.dissolve>0&&Math.round(shot.dissolve*30)>=2&&shot.dissolve<=shot.seconds,
+        label+' dissolve must last at least two frames and fit within the shot')
+      requireValue(shots.length>0&&!shot.fadeIn,label+' dissolve requires a preceding shot and cannot be combined with fadeIn')
+    }
     const look=styleFor(shot.style??'ember')
     const background=shot.background===undefined?null:await imageAt(base,shot.background)
     let footage
@@ -227,7 +232,7 @@ function applyPose(c,layer,framePose){
   c.scale(layer.flip?-scale:scale,scale)
 }
 
-export function drawFilm(c,film,frame,footageFrame){
+export function drawFilm(c,film,frame,footageFrame,transition){
   const shot=film.shots.find(item=>frame<item.end)
   const t=(frame-shot.start)/30
   const {look}=shot
@@ -288,6 +293,20 @@ export function drawFilm(c,film,frame,footageFrame){
   if(shot.fadeIn && t<shot.fadeIn){
     c.fillStyle='rgba(16,23,34,'+(1-eases.inOutQuad(t/shot.fadeIn))+')'
     c.fillRect(0,0,1080,1920)
+  }
+  if(transition){
+    const offset=frame-shot.start
+    const length=Math.round((shot.dissolve??0)*30)
+    if(offset<length){
+      c.save()
+      c.globalAlpha=1-eases.inOutQuad(offset/(length-1))
+      c.drawImage(transition.canvas,0,0)
+      c.restore()
+    }
+    if(frame===shot.end-1&&film.shots[shot.index]?.dissolve){
+      transition.clearRect(0,0,c.canvas.width,c.canvas.height)
+      transition.drawImage(c.canvas,0,0)
+    }
   }
   drawCaption(c,film,shot,frame)
 }
