@@ -60,7 +60,7 @@ p5 setup and draw suggest a useful sketch lifecycle. A browser sketch should use
 
 ## [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/blob/HEAD/README.md)
 
-The paused GSAP timeline pattern suits an HTML composition. Use explicit time seeking and load fonts before capture. Running the CLI inside every frame would repeatedly initialize the browser.
+The exporter supplies a seekable composition timeline. Custom Lottie overlays use composition time relative to the overlay start. The exporter loads the player in its own scope so the composition timeline drives each frame.
 
 ## [remotion-dev/remotion](https://github.com/remotion-dev/remotion/blob/HEAD/packages/renderer/src/render-media.ts)
 
@@ -78,7 +78,7 @@ renderMedia coordinates encoding and caption tracks. Use one encoder per export.
 | anime.js | Arm timing and rescue approach ([rescue](rescue.mjs)) |
 | Two.js | Rescue trajectory ([rescue](rescue.mjs)) |
 | Konva | Cable geometry and stroke ([rescue](rescue.mjs)) |
-| GSAP | Rebound easing and the HyperFrames overlay clock |
+| GSAP | Rebound easing in the trampoline scene ([renderer](render.mjs)) |
 | Zdog | Rescue pod drawing ([rescue](rescue.mjs)) |
 | Three.js | Layered star coordinates |
 | Lottie | Optional seekable SVG overlay in the HyperFrames render |
