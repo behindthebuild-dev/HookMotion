@@ -1,3 +1,4 @@
+import {loadAudioCues} from './film-audio.mjs'
 import {readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {loadImage} from '@napi-rs/canvas'
@@ -64,7 +65,8 @@ export async function loadFilm(file){
     shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,layers})
     frames+=length
   }
-  return {title:data.title??'HookMotion',shots,frames}
+  const audio=await loadAudioCues(data.audio??[],base,frames/30)
+  return {title:data.title??'HookMotion',shots,frames,audio}
 }
 
 function pose(keys,time){

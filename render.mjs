@@ -1,3 +1,4 @@
+import {audioArgs} from './film-audio.mjs'
 import {loadFilm,drawFilm} from './film.mjs'
 import {whiteboard} from './whiteboard.mjs'
 import {styleFor} from './crossing-styles.mjs'
@@ -55,7 +56,8 @@ const world=Matter.Engine.create()
 const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
 Matter.Composite.add(world.world,ball)
 const output=process.env.HOOK_OUTPUT || (film?'film.mp4':'demo.mp4')
-const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1',output],{stdio:['pipe','inherit','inherit']})
+const {inputs,mapping}=audioArgs(film?.audio??[],(film?.frames??240)/30)
+const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-',...inputs,...mapping,'-pix_fmt','yuv420p','-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1',output],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
 function dot(x,y,r,color){
  c.fillStyle=color

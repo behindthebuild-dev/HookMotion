@@ -33,4 +33,18 @@ From the repository root run:
 node render.mjs --film films/last-signal.json
 ```
 
-The command writes a silent 1080 × 1920 file named `film.mp4`. Set `HOOK_OUTPUT` to choose a destination.
+The command writes a 1080 × 1920 file named `film.mp4`. Set `HOOK_OUTPUT` to choose a destination.
+
+## Add sound at specific moments
+
+Set the optional top-level `audio` array to local narration, ambience, or sound effects:
+
+```json
+"audio": [
+  {"file": "voice.wav", "start": 0.2, "gain": 1},
+  {"file": "street.wav", "start": 0, "gain": 0.2},
+  {"file": "door.wav", "start": 6.5, "offset": 0.1, "duration": 0.4, "gain": 0.8}
+]
+```
+
+Paths are relative to the storyboard. `start` is time from the beginning of the film. `offset` skips into the source file and `duration` limits how much plays. All times are in seconds. Cues can overlap. The mix is limited and ends with the video. Omit `audio` for a silent MP4. GIF previews show the action without sound.
