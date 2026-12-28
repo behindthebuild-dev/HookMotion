@@ -1,11 +1,12 @@
 import {loadAudioCues} from './film-audio.mjs'
 import {readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
-import {loadImage} from '@napi-rs/canvas'
+import {GlobalFonts,loadImage} from '@napi-rs/canvas'
 import {eases} from 'animejs'
 import {character,drawActor} from './cast.mjs'
 import {styleFor} from './crossing-styles.mjs'
 
+let fontCount=0
 const motions={
   hold:{stride:0,reach:0},
   walk:{stride:.44,reach:0},
@@ -36,6 +37,16 @@ async function imageAt(base,file){
 export async function loadFilm(file){
   const data=JSON.parse(await readFile(file,'utf8'))
   const base=dirname(resolve(file))
+  const {locale='en'}=data
+  requireValue(typeof locale==='string','locale must be a language tag such as en or my')
+  const segmenter=new Intl.Segmenter(locale,{granularity:'word'})
+  let font='Arial'
+  if(data.font!==undefined){
+    requireValue(typeof data.font==='string'&&data.font.trim(),'font must be a local font path')
+    font='HookMotionCaption'+(++fontCount)
+    const loaded=GlobalFonts.register(await readFile(resolve(base,data.font)),font)
+    requireValue(loaded,'Could not register the caption font')
+  }
   requireValue(Array.isArray(data.shots)&&data.shots.length>0,'Supply at least one shot')
   const cast=Object.create(null)
   for(const [name,profile] of Object.entries(data.cast??{lead:'ash'})){
@@ -81,7 +92,7 @@ export async function loadFilm(file){
     frames+=length
   }
   const audio=await loadAudioCues(data.audio??[],base,frames/30)
-  return {title:data.title??'HookMotion',shots,frames,audio}
+  return {title:data.title??'HookMotion',shots,frames,audio,font,locale,segmenter}
 }
 
 function pose(keys,time){
@@ -116,6 +127,54 @@ function cover(c,image){
   const scale=Math.max(1080/image.width,1920/image.height)
   const w=image.width*scale,h=image.height*scale
   c.drawImage(image,(1080-w)/2,(1920-h)/2,w,h)
+}
+
+function captionLines(c,copy,segmenter,maxWidth){
+  const lines=[]
+  for(const paragraph of copy.split(/\r?\n/)){
+    let line=''
+    for(const {segment} of segmenter.segment(paragraph)){
+      const next=line+segment
+      if(line.trim()&&c.measureText(next).width>maxWidth){
+        lines.push(line.trim())
+        line=segment.trimStart()
+      }else{
+        line=next
+      }
+    }
+    lines.push(line.trim())
+  }
+  return lines
+}
+
+function drawCaption(c,film,shot,frame){
+  const rail=c.createLinearGradient(0,0,0,585)
+  rail.addColorStop(0,'#101722')
+  rail.addColorStop(1,'#10172200')
+  c.fillStyle=rail
+  c.fillRect(0,0,1080,585)
+  c.textAlign='left'
+  c.fillStyle='#fdf1dc'
+  c.font='bold 31px '+film.font
+  c.fillText(film.title.toLocaleUpperCase(film.locale)+'  /  '+String(shot.index).padStart(2,'0'),74,145,930)
+
+  let size=94
+  let lines
+  do{
+    c.font='bold '+size+'px '+film.font
+    lines=captionLines(c,shot.caption,film.segmenter,936)
+    if(lines.length<=2||size<=44)break
+    size-=5
+  }while(true)
+  const metrics=lines.map(line=>c.measureText(line))
+  const ascent=Math.max(0,...metrics.map(metric=>metric.actualBoundingBoxAscent))
+  const descent=Math.max(0,...metrics.map(metric=>metric.actualBoundingBoxDescent))
+  const baseline=lines.length===1?285:Math.max(244,169+ascent)
+  const lineHeight=Math.min(Math.max(size*1.27,ascent+descent+12),210/Math.max(1,lines.length-1))
+  lines.forEach((line,index)=>c.fillText(line,72,baseline+index*lineHeight,936))
+  c.fillStyle='#ffac67'
+  const rule=Math.max(323,baseline+(lines.length-1)*lineHeight+Math.max(size*.46,descent+19))
+  c.fillRect(74,rule,932*(frame+1)/film.frames,8)
 }
 
 export function drawFilm(c,film,frame){
@@ -175,17 +234,5 @@ export function drawFilm(c,film,frame){
     c.fillStyle='rgba(16,23,34,'+(1-eases.inOutQuad(t/shot.fadeIn))+')'
     c.fillRect(0,0,1080,1920)
   }
-  const rail=c.createLinearGradient(0,0,0,550)
-  rail.addColorStop(0,'#101722')
-  rail.addColorStop(1,'#10172200')
-  c.fillStyle=rail
-  c.fillRect(0,0,1080,550)
-  c.textAlign='left'
-  c.fillStyle='#fdf1dc'
-  c.font='bold 31px Arial'
-  c.fillText(film.title.toUpperCase()+'  /  '+String(shot.index).padStart(2,'0'),74,145,930)
-  c.font='bold 94px Arial'
-  c.fillText(shot.caption,72,285,936)
-  c.fillStyle='#ffac67'
-  c.fillRect(74,323,932*(frame+1)/film.frames,8)
+  drawCaption(c,film,shot,frame)
 }

@@ -48,3 +48,16 @@ Set the optional top-level `audio` array to local narration, ambience, or sound 
 ```
 
 Paths are relative to the storyboard. `start` is time from the beginning of the film. `offset` skips into the source file and `duration` limits how much plays. All times are in seconds. Cues can overlap. The mix is limited and ends with the video. Omit `audio` for a silent MP4. GIF previews show the action without sound.
+
+## Localize captions
+
+Use the storyboard's optional `locale` and `font` fields for a language that needs a specific font. The font is a local file path relative to the storyboard. Choose a font that supports the caption script and that you have permission to use.
+
+```json
+"locale": "my",
+"font": "fonts/myanmar-bold.ttf"
+```
+
+Captions wrap at locale-aware word boundaries. Use a newline in the JSON caption to set an explicit break. The MP4 renders the caption into the picture and the preview command also writes UTF-8 WebVTT captions. The sample preview used a locally installed Myanmar font.
+
+![Two-line Burmese captions in Last Delivery](../previews/myanmar-captions.gif)
