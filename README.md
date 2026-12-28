@@ -8,6 +8,15 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 [Watch the short](crossing.mp4) · [Animated preview](reel.gif) · [Read the scene brief](crossing.story.json)
 
+## Story previews
+
+| **[The Last Signal](films/last-signal.md)** | **[The Crossing](crossing.mp4)** |
+| :--- | :--- |
+| [![A courier searches for a signal and meets a lookout by dawn](films/last-signal.gif)](films/last-signal.md) | [![A runner leaps as a cliff crumbles](previews/ember.gif)](crossing.mp4) |
+| Three connected shots, two characters and an animated signal prop. [Storyboard and render command](films/last-signal.md). | A timed chase and reversal with selectable art direction. [Scene brief](crossing.story.json). |
+
+Build a story from your own shots with `node render.mjs --film films/last-signal.json`. Use the [storyboard guide](films/last-signal.md) to turn an outline into shot timing, motion and captions.
+
 ## Style gallery
 
 The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All seven clips below come from the local renderer.

@@ -1,3 +1,4 @@
+import {loadFilm,drawFilm} from './film.mjs'
 import {whiteboard} from './whiteboard.mjs'
 import {styleFor} from './crossing-styles.mjs'
 import {readFile} from 'node:fs/promises'
@@ -14,6 +15,11 @@ import {eases} from 'animejs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 const beats=process.argv.slice(2)
+let film
+if(beats[0]==='--film'){
+ if(beats.length!==2)throw Error('Usage: node render.mjs --film path.json')
+ film=await loadFilm(beats[1])
+}
 let style='ember'
 if(beats[0]==='--story'){
  if(beats.length!==2)throw Error('Usage: node render.mjs --story path.json')
@@ -48,7 +54,7 @@ const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
 const world=Matter.Engine.create()
 const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
 Matter.Composite.add(world.world,ball)
-const output=process.env.HOOK_OUTPUT || 'demo.mp4'
+const output=process.env.HOOK_OUTPUT || (film?'film.mp4':'demo.mp4')
 const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-pix_fmt','yuv420p','-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1',output],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
 function dot(x,y,r,color){
@@ -77,12 +83,14 @@ if(orbit||loop)beats.shift()
 const captions=loop ? ['CAN YOU FLIP GRAVITY?','HOLD ON!','THE SKY FELL.','AGAIN?'] : orbit
   ? ['OXYGEN: ' + '{seconds}' + ' SEC','SIGNAL LOST','A LINE!','PULL ME UP!']
   : ['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.']
-for(let frame=0;frame<240;frame++){
+for(let frame=0;frame<(film?.frames??240);frame++){
  const t=frame/30
  Matter.Engine.update(world,1000/60)
  Matter.Engine.update(world,1000/60)
  const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
- if(board){
+ if(film){
+  drawFilm(c,film,frame)
+ }else if(board){
   whiteboard(c,t,actor,beats)
  }else if(canyon){
   crossing(c,t,actor,beats,style)

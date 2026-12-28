@@ -1,0 +1,130 @@
+import {readFile} from 'node:fs/promises'
+import {dirname,resolve} from 'node:path'
+import {loadImage} from '@napi-rs/canvas'
+import {eases} from 'animejs'
+import {character,drawActor} from './cast.mjs'
+import {styleFor} from './crossing-styles.mjs'
+
+function requireValue(valid,message){
+  if(!valid)throw Error(message)
+}
+
+async function imageAt(base,file){
+  requireValue(typeof file==='string' && file.length>0,'Expected a local image path')
+  return loadImage(await readFile(resolve(base,file)))
+}
+
+export async function loadFilm(file){
+  const data=JSON.parse(await readFile(file,'utf8'))
+  const base=dirname(resolve(file))
+  requireValue(Array.isArray(data.shots)&&data.shots.length>0,'Supply at least one shot')
+  const cast=Object.create(null)
+  for(const [name,profile] of Object.entries(data.cast??{lead:'ash'})){
+    requireValue(typeof profile==='string','Character profiles must be names or paths')
+    cast[name]=await character(['ash','iris','sol'].includes(profile)?profile:resolve(base,profile))
+  }
+  let frames=0
+  const shots=[]
+  for(const shot of data.shots){
+    const label='Shot '+(shots.length+1)
+    requireValue(Number.isFinite(shot.seconds)&&shot.seconds>=.5&&shot.seconds<=30,label+' must last .5 to 30 seconds')
+    requireValue(typeof shot.caption==='string'&&shot.caption.length<=100,label+' needs a caption of up to 100 characters')
+    const look=styleFor(shot.style??'ember')
+    const background=shot.background===undefined?null:await imageAt(base,shot.background)
+    const layers=[]
+    for(const layer of shot.layers??[]){
+      requireValue(Array.isArray(layer.keys)&&layer.keys.length>0,label+' layer needs keyframes')
+      let last=-1
+      for(const key of layer.keys){
+        requireValue([key.t,key.x,key.y].every(Number.isFinite)&&key.t>last&&key.t>=0&&key.t<=shot.seconds,label+' keyframes need increasing times and numeric positions')
+        requireValue(key.scale===undefined||Number.isFinite(key.scale)&&key.scale>0,label+' scale must be positive')
+        requireValue(key.rotation===undefined||Number.isFinite(key.rotation),label+' rotation must be numeric')
+        last=key.t
+      }
+      let actor
+      let image
+      if(layer.actor){
+        requireValue(Object.hasOwn(cast,layer.actor),label+' references an unknown actor')
+        actor=cast[layer.actor]
+        requireValue(!layer.motion||['walk','run','reach','hold'].includes(layer.motion),label+' has an unknown pose')
+      }else{
+        image=await imageAt(base,layer.image)
+      }
+      layers.push({...layer,actor,image})
+    }
+    const length=Math.round(shot.seconds*30)
+    shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,layers})
+    frames+=length
+  }
+  return {title:data.title??'HookMotion',shots,frames}
+}
+
+function pose(keys,time){
+  const i=keys.findIndex(key=>key.t>=time)
+  if(i<=0)return i===0?keys[0]:keys.at(-1)
+  const a=keys[i-1],b=keys[i]
+  const fraction=eases.inOutQuad((time-a.t)/(b.t-a.t))
+  const mix=(name,fallback)=>(a[name]??fallback)+((b[name]??fallback)-(a[name]??fallback))*fraction
+  return {x:mix('x',0),y:mix('y',0),scale:mix('scale',1),rotation:mix('rotation',0)}
+}
+
+function cover(c,image){
+  const scale=Math.max(1080/image.width,1920/image.height)
+  const w=image.width*scale,h=image.height*scale
+  c.drawImage(image,(1080-w)/2,(1920-h)/2,w,h)
+}
+
+export function drawFilm(c,film,frame){
+  const shot=film.shots.find(item=>frame<item.end)
+  const t=(frame-shot.start)/30
+  const {look}=shot
+  if(shot.background)cover(c,shot.background)
+  else{
+    const sky=c.createLinearGradient(0,0,0,1920)
+    look.sky.forEach((color,i)=>sky.addColorStop(i/2,color))
+    c.fillStyle=sky
+    c.fillRect(0,0,1080,1920)
+    c.fillStyle=look.accent
+    c.beginPath()
+    c.arc(780,765,235,0,Math.PI*2)
+    c.fill()
+    for(let row=0;row<4;row++){
+      c.fillStyle=look.ridges[row]
+      c.beginPath()
+      c.moveTo(0,1920)
+      for(let x=0;x<=1080;x+=12){
+        c.lineTo(x,990+row*135+86*Math.sin(x/180+row+t*.24)+32*Math.cos(x/65+row))
+      }
+      c.lineTo(1080,1920)
+      c.fill()
+    }
+  }
+  for(const layer of shot.layers){
+    const framePose=pose(layer.keys,t)
+    const scale=framePose.scale??1
+    c.save()
+    c.translate(framePose.x,framePose.y)
+    c.rotate((framePose.rotation??0)*Math.PI/180)
+    c.scale(layer.flip?-scale:scale,scale)
+    if(layer.actor){
+      const stride={walk:.44,run:.85}[layer.motion]??0
+      drawActor(c,layer.actor,t,stride,layer.motion==='reach'?1:0)
+    }else{
+      c.drawImage(layer.image,-layer.image.width/2,-layer.image.height/2)
+    }
+    c.restore()
+  }
+  const rail=c.createLinearGradient(0,0,0,550)
+  rail.addColorStop(0,'#101722')
+  rail.addColorStop(1,'#10172200')
+  c.fillStyle=rail
+  c.fillRect(0,0,1080,550)
+  c.textAlign='left'
+  c.fillStyle='#fdf1dc'
+  c.font='bold 31px Arial'
+  c.fillText(film.title.toUpperCase()+'  /  '+String(shot.index).padStart(2,'0'),74,145,930)
+  c.font='bold 94px Arial'
+  c.fillText(shot.caption,72,285,936)
+  c.fillStyle='#ffac67'
+  c.fillRect(74,323,932*(frame+1)/film.frames,8)
+}

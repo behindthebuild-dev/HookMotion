@@ -1,0 +1,166 @@
+{
+  "title": "The Last Signal",
+  "cast": {
+    "courier": "iris",
+    "lookout": "sol"
+  },
+  "shots": [
+    {
+      "seconds": 3,
+      "style": "afterimage",
+      "caption": "THE SIGNAL IS FADING",
+      "layers": [
+        {
+          "actor": "courier",
+          "motion": "run",
+          "keys": [
+            {
+              "t": 0,
+              "x": 220,
+              "y": 1300,
+              "scale": 1.35
+            },
+            {
+              "t": 3,
+              "x": 750,
+              "y": 1260,
+              "scale": 1.35
+            }
+          ]
+        },
+        {
+          "image": "signal.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 380,
+              "y": 1180,
+              "scale": 0.9
+            },
+            {
+              "t": 3,
+              "x": 905,
+              "y": 1105,
+              "scale": 0.62
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 3.5,
+      "style": "blueprint",
+      "caption": "SOMEONE ANSWERED",
+      "layers": [
+        {
+          "actor": "courier",
+          "motion": "reach",
+          "keys": [
+            {
+              "t": 0,
+              "x": 300,
+              "y": 1350,
+              "scale": 1.5
+            }
+          ]
+        },
+        {
+          "actor": "lookout",
+          "flip": true,
+          "motion": "walk",
+          "keys": [
+            {
+              "t": 0,
+              "x": 880,
+              "y": 1350,
+              "scale": 1.5
+            },
+            {
+              "t": 3.5,
+              "x": 650,
+              "y": 1350,
+              "scale": 1.5
+            }
+          ]
+        },
+        {
+          "image": "signal.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 510,
+              "y": 1140,
+              "scale": 0.62
+            },
+            {
+              "t": 3.5,
+              "x": 494,
+              "y": 1010,
+              "scale": 1.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seconds": 3.5,
+      "style": "ember",
+      "caption": "THEY MADE IT TO DAWN",
+      "layers": [
+        {
+          "actor": "courier",
+          "motion": "walk",
+          "keys": [
+            {
+              "t": 0,
+              "x": 220,
+              "y": 1390,
+              "scale": 1.25
+            },
+            {
+              "t": 3.5,
+              "x": 610,
+              "y": 1290,
+              "scale": 1.1
+            }
+          ]
+        },
+        {
+          "actor": "lookout",
+          "motion": "walk",
+          "keys": [
+            {
+              "t": 0,
+              "x": 420,
+              "y": 1375,
+              "scale": 1.2
+            },
+            {
+              "t": 3.5,
+              "x": 800,
+              "y": 1265,
+              "scale": 1.05
+            }
+          ]
+        },
+        {
+          "image": "signal.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 520,
+              "y": 1130,
+              "scale": 0.85
+            },
+            {
+              "t": 3.5,
+              "x": 885,
+              "y": 1040,
+              "scale": 0.65
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
