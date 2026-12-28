@@ -23,7 +23,7 @@ Open this repository in Codex and ask it to use the [HookMotion story skill](.ag
 
 > Use the HookMotion story skill. Make a short about a late-night courier who drops a parcel, chases it past closing shutters, and catches it just before the lights go out. Give the courier a gold hood and keep their outfit consistent across shots.
 
-Codex writes the editable storyboard and renders it locally. For an existing storyboard, run `node story-preview.mjs path/to/story.json`. That command writes or replaces a sibling MP4 and a GIF from the first ten seconds.
+Codex writes the editable storyboard and renders it locally. For an existing storyboard, run `node story-preview.mjs path/to/story.json`. That command writes or replaces a sibling MP4, WebVTT captions, and a GIF from the first ten seconds.
 
 ## Style gallery
 
