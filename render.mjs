@@ -1,3 +1,4 @@
+import {rescue} from './rescue.mjs'
 import {createCanvas} from '@napi-rs/canvas'
 import Matter from 'matter-js'
 import {Vector3} from 'three'
@@ -33,6 +34,11 @@ function title(s,y,size,color){
  c.fillText(s,540,y,950)
 }
 const beats=process.argv.slice(2)
+const orbit=beats[0]==='--orbit'
+if(orbit)beats.shift()
+const captions=orbit
+  ? ['OXYGEN: ' + '{seconds}' + ' SEC','SIGNAL LOST','A LINE!','PULL ME UP!']
+  : ['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.']
 for(let frame=0;frame<240;frame++){
  const t=frame/30
  Matter.Engine.update(world,1000/60)
@@ -48,26 +54,30 @@ for(let frame=0;frame<240;frame++){
   dot(540+star.x,960+star.y+30*Math.sin(t*2+star.z)/star.z,5/star.z,'#ffffff88')
  }
  const stage=t<2?0:t<3?1:t<5.5?2:3
- title(beats[stage]??['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.'][stage],320,98,stage===1?red:mint)
+ title((beats[stage]??captions[stage]).replace('{seconds}',String(Math.max(0,Math.ceil(3-t)))),320,98,stage===1?red:mint)
  const y=    t<3?948+ball.position.y*(330 / 4525):1278-300*lift+40*Math.sin((t-3)*5)
+ const hero=orbit?rescue(c,t):{x:540,y:y-280}
+ if(!orbit){
  const glow=c.createRadialGradient(540,y,0,540,y,400)
  glow.addColorStop(0,'#ff614888')
  glow.addColorStop(1,'#ff614800')
  dot(540,y,400,glow)
  dot(540,y,162,red)
  dot(490,y-55,47,'#ffb484')
- const spread=eases.inOutQuad(Math.min(1,Math.max(0,(t-2.4)*2)))
+
  for(const side of [-1,1]){
   if(t<2.6)continue
   line(540+side*340,1440,540+side*390,1570,mint,28)
   line(540,1440+100*Math.sin(Math.max(0,t-3)*12)*Math.exp(-3*Math.max(0,t-3)),540+side*340,1440,mint,32)
  }
+ }
+ const spreadArms=eases.inOutQuad(Math.min(1,Math.max(0,(t-2.4)*2)))
  c.save()
- c.translate(540,y-280)
- c.rotate(Math.sin(t*4)*.16+lift*Math.PI*2)
+ c.translate(hero.x,hero.y)
+ c.rotate((orbit?0:Math.sin(t*4)*.16)+(orbit?0:lift*Math.PI*2))
  for(const side of [-1,1]){
   line(0,0,side*70,118,'white',24)
-  line(0,-52,side*110,40-140*spread,'white',24)
+  line(0,-52,side*110,40-140*spreadArms,'white',24)
  }
  line(0,0,0,-94,'white',28)
  dot(0,-140,62,'white')
@@ -78,4 +88,5 @@ for(let frame=0;frame<240;frame++){
 }
 video.stdin.end()
 if((await once(video,'close'))[0])throw Error('Encoding failed')
+
 

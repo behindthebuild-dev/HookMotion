@@ -19,3 +19,11 @@ Director suggests beat planning, free_stick_man suggests joint chains, Studio su
 Run `node compare.mjs` with libx264 and ffprobe installed. It replaces question.mp4 and prediction.mp4, checks both dimensions and frame counts and compares decoded frames at 0 and 6 seconds. The default encoder starts a fresh group of pictures every two seconds so the opening caption can change independently of the payoff.
 
 [YouTube's April 2026 animation report](https://blog.youtube/culture-and-trends/independent-animation-trends-report/) found 61% of surveyed animation fans aged 14–24 liked independent YouTube series at least as much as studio series. Keep the hero recognizable between episodes. [YouTube's microdrama analysis](https://blog.youtube/culture-and-trends/the-evolution-of-web-series-on-youtube-microdramas/) reports over 70% growth in related views in some APAC markets. The short sample compresses the tension into a fall, a rescue at 2.6 seconds and a rebound at 3 seconds. Test whether a deadline beats an open question by comparing retention immediately before the rescue across comparable audiences. Geography and traffic source can confound separate uploads.
+
+## Orbital rescue
+
+![Eight sampled frames](orbit.png)
+
+    node render.mjs --orbit
+
+Set HOOK_OUTPUT to orbit.mp4 to keep demo.mp4. Pass four quoted captions after --orbit to change the script. Use {seconds} in the opening line for a three-second countdown. Two.js interpolates the rescue path, Konva stores the cable geometry and stroke, and Zdog renders the rotating pod directly into the canvas. The Node renderer reads the line attributes and draws the segment without a DOM stage.
