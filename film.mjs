@@ -9,6 +9,17 @@ function requireValue(valid,message){
   if(!valid)throw Error(message)
 }
 
+function validateKeys(keys,duration,label,minScale=0){
+  requireValue(Array.isArray(keys)&&keys.length>0,label+' needs keyframes')
+  let last=-1
+  for(const key of keys){
+    requireValue(key&&[key.t,key.x,key.y].every(Number.isFinite)&&key.t>last&&key.t>=0&&key.t<=duration,label+' needs increasing keyframe times and numeric positions')
+    requireValue(key.scale===undefined||Number.isFinite(key.scale)&&key.scale>0&&key.scale>=minScale,label+' has an invalid scale')
+    requireValue(key.rotation===undefined||Number.isFinite(key.rotation),label+' rotation must be numeric')
+    last=key.t
+  }
+}
+
 async function imageAt(base,file){
   requireValue(typeof file==='string' && file.length>0,'Expected a local image path')
   return loadImage(await readFile(resolve(base,file)))
@@ -29,18 +40,15 @@ export async function loadFilm(file){
     const label='Shot '+(shots.length+1)
     requireValue(Number.isFinite(shot.seconds)&&shot.seconds>=.5&&shot.seconds<=30,label+' must last .5 to 30 seconds')
     requireValue(typeof shot.caption==='string'&&shot.caption.length<=100,label+' needs a caption of up to 100 characters')
+    if(shot.camera!==undefined)validateKeys(shot.camera,shot.seconds,label+' camera',1)
+    if(shot.fadeIn!==undefined){
+      requireValue(Number.isFinite(shot.fadeIn)&&shot.fadeIn>=0&&shot.fadeIn<=shot.seconds,label+' fadeIn must fit within the shot')
+    }
     const look=styleFor(shot.style??'ember')
     const background=shot.background===undefined?null:await imageAt(base,shot.background)
     const layers=[]
     for(const layer of shot.layers??[]){
-      requireValue(Array.isArray(layer.keys)&&layer.keys.length>0,label+' layer needs keyframes')
-      let last=-1
-      for(const key of layer.keys){
-        requireValue([key.t,key.x,key.y].every(Number.isFinite)&&key.t>last&&key.t>=0&&key.t<=shot.seconds,label+' keyframes need increasing times and numeric positions')
-        requireValue(key.scale===undefined||Number.isFinite(key.scale)&&key.scale>0,label+' scale must be positive')
-        requireValue(key.rotation===undefined||Number.isFinite(key.rotation),label+' rotation must be numeric')
-        last=key.t
-      }
+      validateKeys(layer.keys,shot.seconds,label+' layer')
       let actor
       let image
       if(layer.actor){
@@ -78,6 +86,18 @@ export function drawFilm(c,film,frame){
   const shot=film.shots.find(item=>frame<item.end)
   const t=(frame-shot.start)/30
   const {look}=shot
+  c.save()
+  if(shot.camera){
+    const camera=pose(shot.camera,t)
+    const zoom=camera.scale??1
+    const halfWidth=540/zoom
+    const halfHeight=960/zoom
+    const x=Math.max(halfWidth,Math.min(1080-halfWidth,camera.x))
+    const y=Math.max(halfHeight,Math.min(1920-halfHeight,camera.y))
+    c.translate(540,960)
+    c.scale(zoom,zoom)
+    c.translate(-x,-y)
+  }
   if(shot.background)cover(c,shot.background)
   else{
     const sky=c.createLinearGradient(0,0,0,1920)
@@ -113,6 +133,11 @@ export function drawFilm(c,film,frame){
       c.drawImage(layer.image,-layer.image.width/2,-layer.image.height/2)
     }
     c.restore()
+  }
+  c.restore()
+  if(shot.fadeIn && t<shot.fadeIn){
+    c.fillStyle='rgba(16,23,34,'+(1-eases.inOutQuad(t/shot.fadeIn))+')'
+    c.fillRect(0,0,1080,1920)
   }
   const rail=c.createLinearGradient(0,0,0,550)
   rail.addColorStop(0,'#101722')
