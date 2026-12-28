@@ -12,6 +12,8 @@ A courier loses a parcel, follows it down a rooftop ramp, catches it, and makes 
 | 2.5–6.5s | Rooftop | The courier chases the box down the ramp and gets a hand on it. |
 | 6.5–10s | Delivery door | The courier brings the parcel up to the lit hatch. |
 
+The soundtrack uses original Foley generated with Sound and is stored as a timed audio cue in the storyboard. The GIF is silent.
+
 The storyboard keeps Sol's outfit across cuts, changes the illustrated background for each location, and animates the parcel as a separate layer. To rebuild the supplied art and preview from the repository root:
 
 ```sh
