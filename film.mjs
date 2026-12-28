@@ -69,6 +69,8 @@ export async function loadFilm(file){
     const label='Shot '+(shots.length+1)
     requireValue(Number.isFinite(shot.seconds)&&shot.seconds>=.5&&shot.seconds<=30,label+' must last .5 to 30 seconds')
     requireValue(typeof shot.caption==='string'&&shot.caption.length<=100,label+' needs a caption of up to 100 characters')
+    requireValue(shot.captionPlacement===undefined||['top','bottom'].includes(shot.captionPlacement),
+      label+' captionPlacement must be top or bottom')
     if(shot.camera!==undefined)validateKeys(shot.camera,shot.seconds,label+' camera',1)
     if(shot.fadeIn!==undefined){
       requireValue(Number.isFinite(shot.fadeIn)&&shot.fadeIn>=0&&shot.fadeIn<=shot.seconds,label+' fadeIn must fit within the shot')
@@ -195,15 +197,17 @@ function captionLines(c,copy,segmenter,maxWidth){
 }
 
 function drawCaption(c,film,shot,frame){
-  const rail=c.createLinearGradient(0,0,0,585)
+  const bottom=shot.captionPlacement==='bottom'
+  const captionOffset=bottom?1200:0
+  const rail=bottom?c.createLinearGradient(0,1920,0,1270):c.createLinearGradient(0,0,0,585)
   rail.addColorStop(0,'#101722')
   rail.addColorStop(1,'#10172200')
   c.fillStyle=rail
-  c.fillRect(0,0,1080,585)
+  c.fillRect(0,bottom?1270:0,1080,bottom?650:585)
   c.textAlign='left'
   c.fillStyle='#fdf1dc'
   c.font='bold 31px '+film.font
-  c.fillText(film.title.toLocaleUpperCase(film.locale)+'  /  '+String(shot.index).padStart(2,'0'),74,145,930)
+  c.fillText(film.title.toLocaleUpperCase(film.locale)+'  /  '+String(shot.index).padStart(2,'0'),74,145+captionOffset,930)
 
   const copy=shot.captions.findLast(cue=>cue.frame<=frame).text
   let size=94
@@ -219,10 +223,10 @@ function drawCaption(c,film,shot,frame){
   const descent=Math.max(0,...metrics.map(metric=>metric.actualBoundingBoxDescent))
   const baseline=lines.length===1?285:Math.max(244,169+ascent)
   const lineHeight=Math.min(Math.max(size*1.27,ascent+descent+12),210/Math.max(1,lines.length-1))
-  lines.forEach((line,index)=>c.fillText(line,72,baseline+index*lineHeight,936))
+  lines.forEach((line,index)=>c.fillText(line,72,captionOffset+baseline+index*lineHeight,936))
   c.fillStyle='#ffac67'
   const rule=Math.max(323,baseline+(lines.length-1)*lineHeight+Math.max(size*.46,descent+19))
-  c.fillRect(74,rule,932*(frame+1)/film.frames,8)
+  c.fillRect(74,rule+captionOffset,932*(frame+1)/film.frames,8)
 }
 
 function applyPose(c,layer,framePose){

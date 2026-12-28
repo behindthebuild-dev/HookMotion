@@ -61,7 +61,8 @@
           "scale": 1.24,
           "y": 1090
         }
-      ]
+      ],
+      "captionPlacement": "bottom"
     },
     {
       "seconds": 3.5,
