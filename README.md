@@ -103,7 +103,11 @@ npx hyperframes@0.10.80 lint
 npx hyperframes@0.10.80 render
 ```
 
-The exporter reads the MP4 dimensions and duration, copies the picture, and extracts any soundtrack to an editable audio track. The default overlay follows composition time. Pass a second argument to choose the composition folder. For the experimental Lottie overlay, add `--lottie` and generate into a separate folder. HyperFrames 0.10.80 lint flags wall-clock functions inside the Lottie and GSAP vendor scripts in that mode.
+The exporter reads the MP4 dimensions and duration, copies the picture, and extracts any soundtrack to an editable audio track. The default overlay follows composition time. Pass a second argument to choose the composition folder. For the experimental Lottie overlay, add `--lottie` and generate into a separate folder.
+
+![Last Delivery with the animated Lottie mark at lower right](previews/hyperframes-lottie.gif)
+
+The preview was rendered by HyperFrames 0.10.80 from the Last Delivery MP4. Both the default and Lottie paths produced 300 frames at 1080 × 1920 with ten seconds of picture and sound. The default passes lint. The optional Lottie path still reports vendor-script findings and fails strict lint.
 
 ## Compare opening hooks
 

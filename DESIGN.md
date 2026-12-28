@@ -81,11 +81,11 @@ renderMedia coordinates encoding and caption tracks. Use one encoder per export.
 | GSAP | Rebound easing and the HyperFrames overlay clock |
 | Zdog | Rescue pod drawing |
 | Three.js | Layered star coordinates |
-| Lottie | Seekable overlay in the generated HTML composition |
+| Lottie | Optional seekable SVG overlay in the HyperFrames render |
 | Motion Canvas | Cliff collapse timing |
 | Matter.js | Trampoline fall |
 | p5.js | Seeded ridge detail |
 | Remotion | Frame interpolation for gravity and crossing scenes |
-| HyperFrames | Optional composition export target |
+| HyperFrames | Verified MP4 render from an exported video, audio track and timed overlay |
 
 The first four sources informed independently implemented workflows. Node uses selected runtime modules from the rendering libraries. For deployment, check the installed licenses and the terms of your chosen renderer, in particular [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) and [GSAP](https://gsap.com/licensing/).
