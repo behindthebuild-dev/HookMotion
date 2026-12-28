@@ -30,6 +30,17 @@ Start Claude Code in the checkout and invoke `/hookmotion:paper-lantern`. To loa
 
 Open the checkout as an Antigravity workspace and invoke `/paper-lantern` or ask the agent to render the full preview with the [workspace skill](.agents/skills/paper-lantern/SKILL.md). The skill is discovered in `.agents/skills`. [Antigravity skills reference](https://antigravity.google/docs/skills/)
 
+## Gemini CLI
+
+From the HookMotion checkout, link the extension and start a new Gemini CLI session in the same directory.
+
+```sh
+gemini extensions link .
+gemini
+```
+
+Run `/hookmotion:paper-lantern` and approve the displayed render command. It uses the checkout's renderer and bundled media and writes both MP4s under `output/gemini-paper-lantern/`. You can also install the extension with `gemini extensions install https://github.com/behindthebuild-dev/HookMotion`, then run it from your HookMotion checkout. [Gemini CLI extensions](https://geminicli.com/docs/extensions/reference/) · [Custom commands](https://geminicli.com/docs/cli/custom-commands/)
+
 ## Run the same render directly
 
 ```sh

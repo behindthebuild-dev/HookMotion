@@ -10,7 +10,7 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 ## Story previews
 
-[Paper Lantern · 48-second Burmese short](films/paper-lantern/preview.mp4) · [Re-render from Codex, Claude Code or Antigravity](INTEGRATIONS.md)
+[Paper Lantern · 48-second Burmese short](films/paper-lantern/preview.mp4) · [Re-render from Codex, Claude Code, Antigravity or Gemini CLI](INTEGRATIONS.md)
 
 [Copy a story prompt](PROMPTS.md#the-last-signal) · [Customize your lead](#pick-your-lead)
 

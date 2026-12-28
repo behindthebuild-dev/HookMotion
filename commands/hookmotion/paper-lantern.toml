@@ -1,0 +1,8 @@
+description = "Render and verify the 48-second Paper Lantern film from the HookMotion checkout"
+prompt = """
+Summarize the result of the Paper Lantern render below. Report the actual
+preview and full MP4 paths only if the render passed. If it failed, explain
+the error. Do not generate another video or change project files.
+
+!{node paper-lantern.mjs output/gemini-paper-lantern}
+"""
