@@ -191,18 +191,16 @@
           "image": "parcel.png",
           "keys": [
             {
+              "scale": 0.5,
               "t": 0,
-              "x": 690,
-              "y": 1110,
-              "scale": 0.66
-            },
-            {
-              "t": 3.5,
-              "x": 805,
-              "y": 1079,
-              "scale": 0.66
+              "x": 11,
+              "y": -1
             }
-          ]
+          ],
+          "attach": {
+            "hand": "right",
+            "actor": "courier"
+          }
         }
       ]
     }

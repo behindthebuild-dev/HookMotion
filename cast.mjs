@@ -48,6 +48,11 @@ export async function character(id){
   return {color,trim,outfit,image,garment}
 }
 
+export function handPosition(t,stride,reach,side){
+  const swing=Math.sin(t*13)*stride*side
+  return [18*stride+side*89-65*swing,4-112*reach]
+}
+
 export function drawActor(c,actor,t,stride,reach){
   const {color,trim,image,garment,outfit}=actor
   const {top,bottom,shoes,head,accessory}=outfit
@@ -94,7 +99,7 @@ export function drawActor(c,actor,t,stride,reach){
     stroke([[toe[0],toe[1]-(shoes==='boots'?18:0)],toe,[toe[0]+(shoes==='sneakers'?31:24),toe[1]]],shoes==='classic'?20:24,shoeColor)
     if(shoes==='sneakers')stroke([[toe[0]+2,toe[1]+8],[toe[0]+30,toe[1]+8]],5,trim)
     const elbow=[lean+side*54-35*swing,-40-48*reach]
-    const hand=[lean+side*89-65*swing,4-112*reach]
+    const hand=handPosition(t,stride,reach,side)
     stroke([[lean,-76],elbow,hand],top==='armor'?29:21,topColor)
     if(top!=='classic')stroke([hand,[hand[0]+side*4,hand[1]+4]],12,color)
   }

@@ -19,6 +19,7 @@ Copy [last-signal.json](last-signal.json) and replace its shots with your own. E
 - `seconds` sets the shot duration from 0.5 to 30 seconds. Shots play in file order.
 - `background` optionally points to a local image. Omit it to use a procedural landscape for the selected style.
 - `layers` can contain actors and local images. Add layers in back-to-front order. Image and character paths are relative to the storyboard.
+- Image layers can attach to an earlier actor in the same shot with `"attach": {"actor":"courier","hand":"right"}`. The image keyframes then use offsets from the hand. The prop follows the pose, flip, rotation, and scale of the actor. Each referenced actor must appear once before the prop.
 - Keyframes use local shot time `t`, pixel positions `x` and `y`, optional `scale` and rotation in degrees. Actor positions anchor at the hips and images anchor at their centers.
 - Optional `camera` keyframes use the same timing as layer keyframes. Here `x` and `y` are the point to center and `scale` is zoom (at least 1). The camera respects the edges of the artwork. Captions stay fixed on screen.
 - Set `fadeIn` in seconds to fade a shot's picture in from dark. Leave it out for a hard cut.

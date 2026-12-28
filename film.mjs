@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {GlobalFonts,loadImage} from '@napi-rs/canvas'
 import {eases} from 'animejs'
-import {character,drawActor} from './cast.mjs'
+import {character,drawActor,handPosition} from './cast.mjs'
 import {styleFor} from './crossing-styles.mjs'
 
 let fontCount=0
@@ -85,7 +85,15 @@ export async function loadFilm(file){
       }else{
         image=await imageAt(base,layer.image)
       }
-      layers.push({...layer,actor,image})
+      let parent
+      if(layer.attach!==undefined){
+        const {actor:target,hand}=layer.attach??{}
+        requireValue(image&&typeof target==='string'&&['left','right'].includes(hand),label+' attachment requires an image, actor and hand')
+        const matches=layers.filter(item=>item.actor&&item.actorName===target)
+        requireValue(matches.length===1,label+' attachment needs exactly one matching actor layer before the image')
+        parent=matches[0]
+      }
+      layers.push({...layer,actorName:layer.actor,actor,image,parent})
     }
     const length=Math.round(shot.seconds*30)
     shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,layers})
@@ -177,6 +185,13 @@ function drawCaption(c,film,shot,frame){
   c.fillRect(74,rule,932*(frame+1)/film.frames,8)
 }
 
+function applyPose(c,layer,framePose){
+  const scale=framePose.scale??1
+  c.translate(framePose.x,framePose.y)
+  c.rotate((framePose.rotation??0)*Math.PI/180)
+  c.scale(layer.flip?-scale:scale,scale)
+}
+
 export function drawFilm(c,film,frame){
   const shot=film.shots.find(item=>frame<item.end)
   const t=(frame-shot.start)/30
@@ -215,12 +230,14 @@ export function drawFilm(c,film,frame){
     }
   }
   for(const layer of shot.layers){
-    const framePose=pose(layer.keys,t)
-    const scale=framePose.scale??1
     c.save()
-    c.translate(framePose.x,framePose.y)
-    c.rotate((framePose.rotation??0)*Math.PI/180)
-    c.scale(layer.flip?-scale:scale,scale)
+    if(layer.parent){
+      const parent=layer.parent
+      applyPose(c,parent,pose(parent.keys,t))
+      const {stride,reach}=sampleMotion(parent,t)
+      c.translate(...handPosition(t,stride,reach,layer.attach.hand==='right'?1:-1))
+    }
+    applyPose(c,layer,pose(layer.keys,t))
     if(layer.actor){
       const {stride,reach}=sampleMotion(layer,t)
       drawActor(c,layer.actor,t,stride,reach)
