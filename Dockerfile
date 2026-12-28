@@ -16,6 +16,8 @@ COPY films/paper-lantern/ ./films/paper-lantern/
 
 # Make a validated Preview available even after the worker's temporary disk is reset.
 ENV HOOKMOTION_PREVIEW_ONLY=1 MALLOC_ARENA_MAX=2
+RUN HOOK_OUTPUT=/app/picture.mp4 node --expose-gc --max-old-space-size=96 render.mjs --film films/paper-lantern/story.json
+ENV HOOKMOTION_PICTURE_MASTER=/app/picture.mp4
 RUN node paper-lantern.mjs /tmp/baseline \
     && mv /tmp/baseline/Paper-Lantern-Preview.mp4 /app/baseline.mp4 \
     && rm -rf /tmp/baseline

@@ -20,9 +20,12 @@ const ff=(...args)=>run('ffmpeg',['-nostdin','-v','error','-y',...args])
 try{
   await mkdir(output,{recursive:true})
   const compact=process.env.HOOKMOTION_PREVIEW_ONLY==='1'
-  const flags=compact?['--expose-gc','--max-old-space-size=96']:[]
-  run(process.execPath,[...flags,'render.mjs','--film',join(assets,'story.json')],{...process.env,HOOK_OUTPUT:picture})
-  ff('-i',picture,'-i',join(assets,'soundtrack.m4a'),'-map','0:v:0','-map','1:a:0','-c','copy',bed)
+  const pictureMaster=compact&&process.env.HOOKMOTION_PICTURE_MASTER
+  if(!pictureMaster){
+    const flags=compact?['--expose-gc','--max-old-space-size=96']:[]
+    run(process.execPath,[...flags,'render.mjs','--film',join(assets,'story.json')],{...process.env,HOOK_OUTPUT:picture})
+  }
+  ff('-i',pictureMaster||picture,'-i',join(assets,'soundtrack.m4a'),'-map','0:v:0','-map','1:a:0','-c','copy',bed)
   run(process.execPath,['speech/mix.mjs',bed,join(assets,'cues.json'),compact?preview:full])
   if(!compact)ff('-i',full,'-vf','scale=540:960','-c:v','libx264','-preset','fast','-crf','20','-c:a','copy','-movflags','+faststart',preview)
   const exports=compact?[[preview,540,960]]:[[full,1080,1920],[preview,540,960]]
