@@ -96,6 +96,10 @@ The commands write `demo.mp4`. Set `HOOK_OUTPUT` before rendering to choose anot
 
 Append four quoted lines to replace the scene captions. Use `{seconds}` in the opening line of Orbital Rescue to insert the countdown.
 
+## Burmese dialogue
+
+[မြန်မာအသံ ထည့်နည်း · Burmese voice guide](speech/README.md) covers casting, rendering each line to WAV, timing speech over music and effects, and checking a take with Myanmar ASR. You can also mix recordings directly.
+
 ## Edit in HyperFrames
 
 ```sh

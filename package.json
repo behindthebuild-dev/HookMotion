@@ -9,6 +9,8 @@
     "lottie-web": "^5.13.0",
     "matter-js": "^0.20.0",
     "p5": "^2.4.0",
+    "phonemizer": "1.2.1",
+    "rabbit-node": "1.0.4",
     "remotion": "^4.0.552",
     "three": "^0.188.0",
     "two.js": "^0.8.26",

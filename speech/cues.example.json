@@ -1,0 +1,6 @@
+{
+  "audio": [
+    {"file": "../../takes/guide.wav", "start": 0.2, "duration": 2.6, "fadeOut": 0.04},
+    {"file": "../../takes/visitor.wav", "start": 3.1, "duration": 3, "fadeOut": 0.04}
+  ]
+}
