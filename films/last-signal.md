@@ -62,3 +62,18 @@ Use the storyboard's optional `locale` and `font` fields for a language that nee
 Captions wrap at locale-aware word boundaries. Use a newline in the JSON caption to set an explicit break. The MP4 renders the caption into the picture and the preview command also writes UTF-8 WebVTT captions. The sample preview used a locally installed Myanmar font.
 
 ![Two-line Burmese captions in Last Delivery](../previews/myanmar-captions.gif)
+
+## Use video as a shot background
+
+Add `footage` to a shot to play a local clip behind the storyboard layers:
+
+```json
+{
+  "seconds": 3,
+  "caption": "BACK ON LOCATION",
+  "footage": {"file":"location.mp4","start":1.5},
+  "layers": []
+}
+```
+
+The file path is relative to the storyboard. `start` is the trim-in point in seconds and defaults to zero. Footage is center-cropped to the vertical frame, sampled at 30 fps, and held on its last frame if it ends before the shot does. Camera moves and actor, image and caption layers work over the footage. Add a separate storyboard audio cue when you want to hear a clip's audio. Use either `footage` or `background` in a shot.

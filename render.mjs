@@ -1,3 +1,4 @@
+import {filmBackgrounds} from './film-footage.mjs'
 import {audioArgs} from './film-audio.mjs'
 import {loadFilm,drawFilm} from './film.mjs'
 import {whiteboard} from './whiteboard.mjs'
@@ -85,13 +86,18 @@ if(orbit||loop)beats.shift()
 const captions=loop ? ['CAN YOU FLIP GRAVITY?','HOLD ON!','THE SKY FELL.','AGAIN?'] : orbit
   ? ['OXYGEN: ' + '{seconds}' + ' SEC','SIGNAL LOST','A LINE!','PULL ME UP!']
   : ['WILL HE MAKE IT?','TOO LATE.','HE BROUGHT','A TRAMPOLINE.']
+const backgrounds=film?filmBackgrounds(film.shots):null
+const encoding=once(video,'close')
+try{
 for(let frame=0;frame<(film?.frames??240);frame++){
  const t=frame/30
  Matter.Engine.update(world,1000/60)
  Matter.Engine.update(world,1000/60)
  const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
  if(film){
-  drawFilm(c,film,frame)
+  const background=await backgrounds.next()
+  if(background.done)throw Error('Missing storyboard frame')
+  drawFilm(c,film,frame,background.value)
  }else if(board){
   whiteboard(c,t,actor,beats)
  }else if(canyon){
@@ -134,5 +140,10 @@ for(let frame=0;frame<(film?.frames??240);frame++){
  }
  if(!video.stdin.write(canvas.data()))await once(video.stdin,'drain')
 }
+if(backgrounds)await backgrounds.next()
 video.stdin.end()
-if((await once(video,'close'))[0])throw Error('Encoding failed')
+if((await encoding)[0])throw Error('Encoding failed')
+}finally{
+ if(backgrounds)await backgrounds.return()
+ if(video.exitCode===null&&video.signalCode===null)video.kill()
+}

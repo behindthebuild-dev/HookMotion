@@ -139,6 +139,7 @@ The public December 2026 index showed roughly 15.3M views for Alan Becker's Dece
 - `node --test gravity.test.mjs` checks the orbital path and endpoint.
 - `node gallery.mjs` rebuilds the cast lineup and cover.
 - `node style-gallery.mjs` rebuilds the seven animated previews.
+- [Use your own video as a shot background](films/last-signal.md#use-video-as-a-shot-background)
 - [Localized captions and fonts](films/last-signal.md#localize-captions)
 - [Source review](DESIGN.md) explains how each upstream project contributes.
 

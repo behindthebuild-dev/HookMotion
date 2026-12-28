@@ -59,12 +59,37 @@ try{
     assert.ok(!probe(path).some(stream=>stream.codec_type==='audio'))
   }
 
+  const footage=join(workspace,'footage.mp4')
+  run('ffmpeg',['-v','error','-f','lavfi','-i','color=red:s=320x180:r=24:d=0.5',
+    '-f','lavfi','-i','color=blue:s=320x180:r=24:d=0.5','-filter_complex',
+    '[0:v][1:v]concat=n=2:v=1:a=0','-c:v','libx264',footage])
+  const mixed=join(workspace,'footage-story.json')
+  await writeFile(mixed,JSON.stringify({shots:[
+    {seconds:1,caption:'Footage',footage:{file:'footage.mp4',start:.25}},
+    {seconds:.5,caption:'Cut'}
+  ]}))
+  const mixedVideo=join(workspace,'footage-story.mp4')
+  run(process.execPath,['render.mjs','--film',mixed],{...process.env,HOOK_OUTPUT:mixedVideo})
+  checkVideo(mixedVideo,45)
+  const chroma=seconds=>{
+    const result=spawnSync('ffmpeg',['-v','error','-ss',String(seconds),'-i',mixedVideo,
+      '-frames:v','1','-vf','crop=2:2:100:1500,format=rgb24','-f','rawvideo','pipe:1'])
+    assert.equal(result.status,0,result.stderr.toString())
+    assert.equal(result.stdout.length,12)
+    return result.stdout
+  }
+  const red=chroma(0)
+  const blue=chroma(.5)
+  assert.ok(red[0]>200&&red[2]<40)
+  assert.ok(blue[0]<40&&blue[2]>200)
+  assert.deepEqual(chroma(.9),blue)
+
   const invalid=join(workspace,'invalid.json')
   await writeFile(invalid,JSON.stringify({shots:[{seconds:1,caption:'invalid',camera:[{t:0,x:540,y:960,scale:.7}]}]}))
   const rejection=spawnSync(process.execPath,['render.mjs','--film',invalid],{cwd:root,encoding:'utf8'})
   assert.notEqual(rejection.status,0)
   assert.match(rejection.stderr,/camera has an invalid scale/)
-  console.log('Passed: 4 scene exports, story MP4, audio, GIF, VTT, HyperFrames package and invalid camera rejection.')
+  console.log('Passed: 4 scene exports, story MP4, footage, audio, GIF, VTT, HyperFrames package and invalid camera rejection.')
 }finally{
   await rm(workspace,{recursive:true,force:true})
 }

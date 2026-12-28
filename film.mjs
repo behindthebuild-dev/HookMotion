@@ -1,5 +1,5 @@
 import {loadAudioCues} from './film-audio.mjs'
-import {readFile} from 'node:fs/promises'
+import {readFile,stat} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {GlobalFonts,loadImage} from '@napi-rs/canvas'
 import {eases} from 'animejs'
@@ -66,6 +66,16 @@ export async function loadFilm(file){
     }
     const look=styleFor(shot.style??'ember')
     const background=shot.background===undefined?null:await imageAt(base,shot.background)
+    let footage
+    if(shot.footage!==undefined){
+      const {file,start=0}=shot.footage??{}
+      requireValue(shot.background===undefined,label+' cannot use an image background and footage together')
+      requireValue(typeof file==='string'&&file.trim(),label+' footage needs a local file')
+      requireValue(Number.isFinite(start)&&start>=0,label+' footage start must be nonnegative')
+      const source=resolve(base,file)
+      requireValue((await stat(source)).isFile(),label+' footage needs a regular file')
+      footage={file:source,start}
+    }
     const layers=[]
     for(const layer of shot.layers??[]){
       validateKeys(layer.keys,shot.seconds,label+' layer')
@@ -97,7 +107,7 @@ export async function loadFilm(file){
       layers.push({...layer,actorName:layer.actor,actor,image,parent})
     }
     const length=Math.round(shot.seconds*30)
-    shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,layers})
+    shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,footage,layers})
     frames+=length
   }
   const audio=await loadAudioCues(data.audio??[],base,frames/30)
@@ -193,7 +203,7 @@ function applyPose(c,layer,framePose){
   c.scale(layer.flip?-scale:scale,scale)
 }
 
-export function drawFilm(c,film,frame){
+export function drawFilm(c,film,frame,footageFrame){
   const shot=film.shots.find(item=>frame<item.end)
   const t=(frame-shot.start)/30
   const {look}=shot
@@ -209,7 +219,8 @@ export function drawFilm(c,film,frame){
     c.scale(zoom,zoom)
     c.translate(-x,-y)
   }
-  if(shot.background)cover(c,shot.background)
+  if(footageFrame)cover(c,footageFrame)
+  else if(shot.background)cover(c,shot.background)
   else{
     const sky=c.createLinearGradient(0,0,0,1920)
     look.sky.forEach((color,i)=>sky.addColorStop(i/2,color))
