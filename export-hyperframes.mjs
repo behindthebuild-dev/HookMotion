@@ -1,14 +1,31 @@
-import {copyFile,mkdir,writeFile} from 'node:fs/promises'
+import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import {dirname,join,extname,resolve} from 'node:path'
 import {spawnSync} from 'node:child_process'
+import {parseArgs} from 'node:util'
 
-const args=process.argv.slice(2)
-const lottieMode=args.includes('--lottie')
-const [clip='crossing.mp4',destination='hyperframes',...extra]=args.filter(arg=>arg!=='--lottie')
-if(extra.length || extname(clip).toLowerCase()!=='.mp4'){
-  throw Error('Usage: node export-hyperframes.mjs [clip.mp4] [directory] [--lottie]')
+const {values,positionals}=parseArgs({
+  allowPositionals:true,
+  options:{lottie:{type:'boolean'},'lottie-json':{type:'string'},'overlay-at':{type:'string'}}
+})
+const [clip='crossing.mp4',destination='hyperframes',...extra]=positionals
+const lottieMode=values.lottie||values['lottie-json']!==undefined
+const overlayAt=Number(values['overlay-at']??0)
+if(extra.length||extname(clip).toLowerCase()!=='.mp4'||!Number.isFinite(overlayAt)||overlayAt<0||
+   (values['overlay-at']!==undefined&&!lottieMode)){
+  throw Error('Usage: node export-hyperframes.mjs [clip.mp4] [directory] [--lottie | --lottie-json file] [--overlay-at seconds]')
 }
+let artwork
+if(values['lottie-json']!==undefined){
+  artwork=JSON.parse(await readFile(resolve(values['lottie-json']),'utf8'))
+  if(!artwork||![artwork.fr,artwork.ip,artwork.op,artwork.w,artwork.h].every(Number.isFinite)||
+     artwork.fr<=0||artwork.op-artwork.ip<1||artwork.w<=0||artwork.h<=0||
+     !Array.isArray(artwork.layers)||artwork.layers.length===0||
+     (artwork.assets!==undefined&&(!Array.isArray(artwork.assets)||artwork.assets.some(asset=>asset?.p)))||artwork.fonts){
+    throw Error('Use a self-contained shape animation with valid frame bounds and dimensions')
+  }
+}
+const artworkLiteral=artwork?JSON.stringify(artwork).replace(/</g,'\\u003c'):null
 const require=createRequire(import.meta.url)
 function run(command,argv){
   const result=spawnSync(command,argv,{encoding:'utf8'})
@@ -21,17 +38,20 @@ const info=JSON.parse(run('ffprobe',['-v','error','-show_streams','-show_format'
 const video=info.streams.find(stream=>stream.codec_type==='video')
 const duration=Number(video?.duration??info.format.duration)
 if(!video||!Number.isFinite(duration)||duration<=0)throw Error('Expected an MP4 with a finite video duration')
+if(overlayAt>=duration)throw Error('Overlay start must be before the end of the clip')
 const sound=info.streams.some(stream=>stream.codec_type==='audio')
 await mkdir(destination,{recursive:true})
 const source=join(destination,'shot.mp4')
 if(resolve(clip)!==resolve(source))await copyFile(clip,source)
-if(lottieMode)await copyFile(require.resolve('gsap/dist/gsap.js'),join(destination,'gsap.js'))
 if(sound){
   run('ffmpeg',['-y','-v','error','-i',source,'-map','0:a:0','-t',String(duration),'-c:a','aac',join(destination,'shot-audio.m4a')])
 }
 if(lottieMode){
   const lottie=join(dirname(require.resolve('lottie-web')),'lottie_light.js')
-  await copyFile(lottie,join(destination,'lottie.js'))
+  // Keep the player local so only the composition timeline seeks the overlay.
+  const player=await readFile(lottie,'utf8')
+  const scopedPlayer='const hookmotionLottie=(()=>{const module={exports:{}};const exports=module.exports;\n'+player+'\nreturn module.exports;})();\n'
+  await writeFile(join(destination,'lottie.js'),scopedPlayer)
   await copyFile(join(dirname(lottie),'../../LICENSE.md'),join(destination,'lottie-LICENSE.md'))
 }
 
@@ -40,7 +60,7 @@ await writeFile(join(destination,'index.html'),`<!doctype html>
 <head>
 <meta charset="utf-8">
 <title>HookMotion | Composition</title>
-${lottieMode?'<script src="lottie.js"></script><script src="gsap.js"></script>':''}
+${lottieMode?'<script src="lottie.js"></script>':''}
 <style>
 body {margin:0;background:#191b20}
 #stage {position:relative;width:${video.width}px;height:${video.height}px;overflow:hidden}
@@ -62,26 +82,37 @@ const rotation = {a:1,k:[
   {t:0,s:[0],e:[360],i:{x:[.5],y:[.5]},o:{x:[.5],y:[.5]}},
   {t:120,s:[360]}
 ]};
-const logo = lottie.loadAnimation({
-  container:document.querySelector('#stamp'),renderer:'svg',autoplay:false,loop:false,
-  animationData:{v:'5.13.0',fr:30,ip:0,op:120,w:124,h:124,layers:[{
+const stamp=document.querySelector('#stamp');
+const builtIn={v:'5.13.0',fr:30,ip:0,op:120,w:124,h:124,layers:[{
     ty:4,ind:1,ip:0,op:120,st:0,sr:1,ks:{...transform,p:linear([62,62,0]),r:rotation},
     shapes:[{ty:'gr',it:[
       {ty:'rc',p:linear([0,0]),s:linear([68,68]),r:linear(12)},
       {ty:'st',c:linear([.97,.74,.53,1]),o:linear(100),w:linear(8),lc:2,lj:2},
       transform
     ]}]
-  }]}
-});
+  }]};
+const animation=${artworkLiteral??'builtIn'};
+const surface=document.createElement('div');
+surface.style.width='100%';
+surface.style.height='100%';
+stamp.append(surface);
+const logo=hookmotionLottie.loadAnimation({container:surface,renderer:'svg',autoplay:false,loop:false,animationData:animation});
 `:''}
 window.__timelines = window.__timelines || {};
-${lottieMode?`const clock={frame:0};
-const timeline=gsap.timeline({paused:true});
-timeline.to(clock,{frame:${duration*30},duration:${duration},ease:'none',onUpdate:()=>{
-  logo.goToAndStop(Math.floor(clock.frame)%120,true);
-}});
-logo.addEventListener('DOMLoaded',()=>logo.goToAndStop(0,true));
-window.__timelines.hookmotion=timeline;
+${lottieMode?`let elapsed=0;
+const length=Math.floor(animation.op-animation.ip);
+function drawOverlay(){
+  surface.style.visibility=elapsed<0?'hidden':'visible';
+  logo.goToAndStop(Math.floor(Math.max(0,elapsed)*animation.fr)%length,true);
+}
+logo.addEventListener('DOMLoaded',drawOverlay);
+window.__timelines.hookmotion={
+  duration:()=>${duration},
+  totalDuration:()=>${duration},
+  pause(){return this;},
+  seek(seconds){elapsed=seconds-${overlayAt};drawOverlay();return this;}
+};
+window.__timelines.hookmotion.seek(0);
 `:`const stamp=document.querySelector('#stamp');
 window.__timelines.hookmotion={
   duration:()=>${duration},

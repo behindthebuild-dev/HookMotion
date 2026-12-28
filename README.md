@@ -107,7 +107,16 @@ The exporter reads the MP4 dimensions and duration, copies the picture, and extr
 
 ![Last Delivery with the animated Lottie mark at lower right](previews/hyperframes-lottie.gif)
 
-The preview was rendered by HyperFrames 0.10.80 from the Last Delivery MP4. Both the default and Lottie paths produced 300 frames at 1080 × 1920 with ten seconds of picture and sound. The default passes lint. The optional Lottie path still reports vendor-script findings and fails strict lint.
+To use a self-contained Lottie shape animation, pass its JSON file. The following composition starts a 24 fps beacon overlay three seconds into the film and loops it on the render clock.
+
+```sh
+node export-hyperframes.mjs films/last-signal.mp4 hyperframes --lottie-json films/rescue-beacon.lottie.json --overlay-at 3
+npx hyperframes@0.10.80 render hyperframes
+```
+
+![The beacon appears when the courier gets a response](previews/custom-lottie.gif)
+
+The Last Delivery preview was rendered by HyperFrames 0.10.80 from the Last Delivery MP4. Both the default and Lottie paths produced 300 frames at 1080 × 1920 with ten seconds of picture and sound. The default passes lint. The optional Lottie path still reports vendor-script findings and fails strict lint.
 
 ## Compare opening hooks
 
