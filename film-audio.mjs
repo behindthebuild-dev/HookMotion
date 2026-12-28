@@ -13,12 +13,14 @@ export async function footageAudioCue(footage,firstFrame,frameCount,label){
   return {file,offset,gain,start:firstFrame/30,duration:frameCount/30,preserveTimeline:true}
 }
 
-export async function loadAudioCues(cues,base,seconds){
+export async function loadAudioCues(cues,base,seconds,{useSpeed=false}={}){
   if(!Array.isArray(cues))throw Error('audio must be an array of cue objects')
   return Promise.all(cues.map(async (cue,index)=>{
     const label='Audio cue '+(index+1)
     if(!cue||typeof cue.file!=='string'||!cue.file.trim())throw Error(label+' needs a local file')
     const {start=0,offset=0,gain=1,duration,fadeIn=0,fadeOut=0}=cue
+    const speed=useSpeed?cue.speed??1:1
+    if(!Number.isFinite(speed)||speed<.5||speed>2)throw Error(label+' speed must be between 0.5 and 2')
     if(!Number.isFinite(start)||start<0||start>=seconds)throw Error(label+' start must be inside the film')
     if(!Number.isFinite(offset)||offset<0)throw Error(label+' offset must be nonnegative')
     if(!Number.isFinite(gain)||gain<0||gain>4)throw Error(label+' gain must be between 0 and 4')
@@ -38,7 +40,7 @@ export async function loadAudioCues(cues,base,seconds){
       if(!metadata.streams.length||!Number.isFinite(sourceDuration)||sourceDuration<=offset){
         throw Error(label+' needs audio after its offset for a fade-out')
       }
-      length=Math.min(length,sourceDuration-offset)
+      length=Math.min(length,(sourceDuration-offset)/speed)
     }
     return {file,start,offset,gain,duration:length,fadeIn:Math.min(fadeIn,length),fadeOut:Math.min(fadeOut,length)}
   }))

@@ -12,7 +12,7 @@ const picture=metadata.streams.find(stream=>stream.codec_type==='video')
 const seconds=Number(picture?.duration)
 if(!Number.isFinite(seconds)||seconds<=0)throw Error('Expected a video with a readable duration')
 const config=JSON.parse(await readFile(manifest,'utf8'))
-const cues=await loadAudioCues(config.audio,dirname(resolve(manifest)),seconds)
+const cues=await loadAudioCues(config.audio,dirname(resolve(manifest)),seconds,{useSpeed:true})
 if(!cues.length)throw Error('Supply at least one dialogue cue')
 if(cues.some(cue=>cue.file===resolve(output)))throw Error('Choose a separate output file')
 
@@ -20,7 +20,6 @@ const rate=48000
 const dialogue=new Float32Array(Math.round(seconds*rate))
 for(const [index,cue] of cues.entries()){
   const speed=config.audio[index].speed??1
-  if(!Number.isFinite(speed)||speed<.5||speed>2)throw Error('Cue speed must be between 0.5 and 2')
   const filters=['asetpts=PTS-STARTPTS']
   if(speed!==1)filters.push('atempo='+speed)
   filters.push('highpass=f=85')
