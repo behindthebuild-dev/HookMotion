@@ -17,6 +17,14 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 Build a story from your own shots with `node render.mjs --film films/last-signal.json`. Use the [storyboard guide](films/last-signal.md) to turn an outline into shot timing, motion and captions.
 
+### Start from a storyline
+
+Open this repository in Codex and ask it to use the [HookMotion story skill](.agents/skills/hookmotion-story/SKILL.md). For example:
+
+> Use the HookMotion story skill. Make a short about a late-night courier who drops a parcel, chases it past closing shutters, and catches it just before the lights go out. Give the courier a gold hood and keep their outfit consistent across shots.
+
+Codex writes the editable storyboard and renders it locally. For an existing storyboard, run `node story-preview.mjs path/to/story.json`. That command writes or replaces a sibling MP4 and a GIF from the first ten seconds.
+
 ## Style gallery
 
 The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All seven clips below come from the local renderer.
