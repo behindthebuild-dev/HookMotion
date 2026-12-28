@@ -29,3 +29,18 @@ Run `node compare.mjs` with libx264 and ffprobe installed. It replaces question.
 Set HOOK_OUTPUT to orbit.mp4 to keep demo.mp4. Pass four quoted captions after --orbit to change the script. Use {seconds} in the opening line for a three-second countdown. Two.js interpolates the rescue path, Konva stores the cable geometry and stroke, and Zdog renders the rotating pod directly into the canvas. The Node renderer reads the line attributes and draws the segment without a DOM stage.
 
 [Source review for all 16 projects](DESIGN.md)
+
+## Gravity challenge
+
+![Gravity preview](gravity.png)
+
+    node render.mjs --gravity
+    node --test gravity.test.mjs
+
+Set HOOK_OUTPUT to gravity.mp4 before rendering to preserve demo.mp4. Remotion interpolate maps frames to angular travel and planet size. The camera stays fixed while the character flips relative to the viewer. The pose returns to its starting point for replay. Captions change at the cut. The automated test checks clearance for all 240 poses and compares the endpoint with the start. Check the [Remotion license](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) before deployment.
+
+### What informed this scene
+
+On 28 December 2026 the indexed [Animation vs. Sonic](https://www.youtube.com/watch?v=Kyhr9mNSQUk) upload from December 12 showed 15,253,712 views. Its title pairs two recognizable subjects. [The Dark Age](https://www.youtube.com/watch?v=QCZjNqtnGmM) from November 7 showed 26,372,510 views and identifies itself as episode 14. The first premise can be understood from the matchup. The second gives returning viewers a specific place in a series. Both come from one established channel with different exposure windows. These counts cannot isolate an opening effect or predict Shorts retention.
+
+Try the self-contained question "CAN YOU FLIP GRAVITY?" against "GRAVITY TEST 03" for a returning audience. Compare retention at the upside-down pose near second three and replay rate at eight seconds. Keep the second through fourth lines fixed.
