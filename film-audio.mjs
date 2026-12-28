@@ -1,5 +1,17 @@
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
 import {access} from 'node:fs/promises'
 import {resolve} from 'node:path'
+
+const probe=promisify(execFile)
+
+export async function footageAudioCue(footage,firstFrame,frameCount,label){
+  const {file,start:offset,audioGain:gain}=footage
+  if(!gain)return null
+  const {stdout}=await probe('ffprobe',['-v','error','-select_streams','a:0','-show_entries','stream=index','-of','csv=p=0',file])
+  if(!stdout.trim())throw Error(label+' footage has no audio track')
+  return {file,offset,gain,start:firstFrame/30,duration:frameCount/30,preserveTimeline:true}
+}
 
 export async function loadAudioCues(cues,base,seconds){
   if(!Array.isArray(cues))throw Error('audio must be an array of cue objects')
@@ -22,7 +34,8 @@ export function audioArgs(cues,seconds){
   const inputs=cues.flatMap(cue=>['-i',cue.file])
   const tracks=cues.map((cue,i)=>{
     const delay=Math.round(cue.start*1000)
-    return `[${i+1}:a:0]atrim=start=${cue.offset}:duration=${cue.duration},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=${cue.gain},adelay=${delay}:all=1[a${i}]`
+    const align=cue.preserveTimeline?`aresample=48000:async=1:first_pts=0,`:''
+    return `[${i+1}:a:0]${align}atrim=start=${cue.offset}:duration=${cue.duration},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=${cue.gain},adelay=${delay}:all=1[a${i}]`
   })
   const pads=cues.map((_,i)=>`[a${i}]`).join('')
   tracks.push(pads+`amix=inputs=${cues.length}:duration=longest:normalize=0,alimiter=limit=0.95:level=0:latency=1,apad,atrim=duration=${seconds}[mix]`)

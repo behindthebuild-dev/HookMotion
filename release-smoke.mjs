@@ -61,16 +61,24 @@ try{
 
   const footage=join(workspace,'footage.mp4')
   run('ffmpeg',['-v','error','-f','lavfi','-i','color=red:s=320x180:r=24:d=0.5',
-    '-f','lavfi','-i','color=blue:s=320x180:r=24:d=0.5','-filter_complex',
-    '[0:v][1:v]concat=n=2:v=1:a=0','-c:v','libx264',footage])
+    '-f','lavfi','-i','color=blue:s=320x180:r=24:d=0.5',
+    '-f','lavfi','-i','sine=frequency=460:sample_rate=48000:duration=0.4',
+    '-filter_complex_threads','1','-filter_complex','[0:v][1:v]concat=n=2:v=1:a=0[v];[2:a]adelay=400:all=1,apad=whole_dur=1[a]',
+    '-map','[v]','-map','[a]','-c:v','libx264','-c:a','aac',footage])
   const mixed=join(workspace,'footage-story.json')
   await writeFile(mixed,JSON.stringify({shots:[
-    {seconds:1,caption:'Footage',footage:{file:'footage.mp4',start:.25}},
+    {seconds:1,caption:'Footage',footage:{file:'footage.mp4',start:.25,audioGain:.8}},
     {seconds:.5,caption:'Cut'}
   ]}))
   const mixedVideo=join(workspace,'footage-story.mp4')
   run(process.execPath,['render.mjs','--film',mixed],{...process.env,HOOK_OUTPUT:mixedVideo})
   checkVideo(mixedVideo,45)
+  assert.equal(Number(probe(mixedVideo).find(stream=>stream.codec_type==='audio').duration),1.5)
+  const intervals=spawnSync('ffmpeg',['-hide_banner','-i',mixedVideo,'-vn','-af',
+    'silencedetect=n=-40dB:d=0.08','-f','null','-'],{encoding:'utf8'})
+  assert.equal(intervals.status,0,intervals.stderr)
+  const onset=Number(intervals.stderr.match(/silence_end: ([\d.]+)/)?.[1])
+  assert.ok(Math.abs(onset-.15)<.02,intervals.stderr)
   const chroma=seconds=>{
     const result=spawnSync('ffmpeg',['-v','error','-ss',String(seconds),'-i',mixedVideo,
       '-frames:v','1','-vf','crop=2:2:100:1500,format=rgb24','-f','rawvideo','pipe:1'])

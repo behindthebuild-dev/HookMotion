@@ -71,9 +71,9 @@ Add `footage` to a shot to play a local clip behind the storyboard layers:
 {
   "seconds": 3,
   "caption": "BACK ON LOCATION",
-  "footage": {"file":"location.mp4","start":1.5},
+  "footage": {"file":"location.mp4","start":1.5,"audioGain":0.6},
   "layers": []
 }
 ```
 
-The file path is relative to the storyboard. `start` is the trim-in point in seconds and defaults to zero. Footage is center-cropped to the vertical frame, sampled at 30 fps, and held on its last frame if it ends before the shot does. Camera moves and actor, image and caption layers work over the footage. Add a separate storyboard audio cue when you want to hear a clip's audio. Use either `footage` or `background` in a shot.
+The file path is relative to the storyboard. `start` is the trim-in point in seconds and defaults to zero. Footage is center-cropped to the vertical frame, sampled at 30 fps, and held on its last frame if it ends before the shot does. Camera moves and actor, image and caption layers work over the footage. Set `audioGain` above zero to include the first audio stream at the same trim point. The gain defaults to zero (muted), and 1 is the original level. Source audio ends at the shot boundary and can mix with separate narration or sound cues. Use either `footage` or `background` in a shot.

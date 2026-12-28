@@ -1,4 +1,4 @@
-import {loadAudioCues} from './film-audio.mjs'
+import {loadAudioCues,footageAudioCue} from './film-audio.mjs'
 import {readFile,stat} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {GlobalFonts,loadImage} from '@napi-rs/canvas'
@@ -56,6 +56,7 @@ export async function loadFilm(file){
   }
   let frames=0
   const shots=[]
+  const sourceAudio=[]
   for(const shot of data.shots){
     const label='Shot '+(shots.length+1)
     requireValue(Number.isFinite(shot.seconds)&&shot.seconds>=.5&&shot.seconds<=30,label+' must last .5 to 30 seconds')
@@ -68,13 +69,14 @@ export async function loadFilm(file){
     const background=shot.background===undefined?null:await imageAt(base,shot.background)
     let footage
     if(shot.footage!==undefined){
-      const {file,start=0}=shot.footage??{}
+      const {file,start=0,audioGain=0}=shot.footage??{}
       requireValue(shot.background===undefined,label+' cannot use an image background and footage together')
       requireValue(typeof file==='string'&&file.trim(),label+' footage needs a local file')
       requireValue(Number.isFinite(start)&&start>=0,label+' footage start must be nonnegative')
       const source=resolve(base,file)
       requireValue((await stat(source)).isFile(),label+' footage needs a regular file')
-      footage={file:source,start}
+      requireValue(Number.isFinite(audioGain)&&audioGain>=0&&audioGain<=4,label+' footage audioGain must be between 0 and 4')
+      footage={file:source,start,audioGain}
     }
     const layers=[]
     for(const layer of shot.layers??[]){
@@ -107,11 +109,14 @@ export async function loadFilm(file){
       layers.push({...layer,actorName:layer.actor,actor,image,parent})
     }
     const length=Math.round(shot.seconds*30)
+    if(footage?.audioGain){
+      sourceAudio.push(await footageAudioCue(footage,frames,length,label))
+    }
     shots.push({...shot,index:shots.length+1,start:frames,end:frames+length,look,background,footage,layers})
     frames+=length
   }
   const audio=await loadAudioCues(data.audio??[],base,frames/30)
-  return {title:data.title??'HookMotion',shots,frames,audio,font,locale,segmenter}
+  return {title:data.title??'HookMotion',shots,frames,audio:[...audio,...sourceAudio],font,locale,segmenter}
 }
 
 function pose(keys,time){
