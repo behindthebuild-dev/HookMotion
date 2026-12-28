@@ -97,12 +97,13 @@ Append four quoted lines to replace the scene captions. Use `{seconds}` in the o
 ## Edit in HyperFrames
 
 ```sh
-node export-hyperframes.mjs crossing.mp4
+node export-hyperframes.mjs films/delivery/last-delivery.mp4
 cd hyperframes
-npx hyperframes render
+npx hyperframes@0.10.80 lint
+npx hyperframes@0.10.80 render
 ```
 
-The exporter packages an eight-second HookMotion clip with a Lottie overlay and a paused GSAP timeline. Pass a second argument to choose the composition folder. The local renderer produces silent clips.
+The exporter reads the MP4 dimensions and duration, copies the picture, and extracts any soundtrack to an editable audio track. The default overlay follows composition time. Pass a second argument to choose the composition folder. For the experimental Lottie overlay, add `--lottie` and generate into a separate folder. HyperFrames 0.10.80 lint flags wall-clock functions inside the Lottie and GSAP vendor scripts in that mode.
 
 ## Verify and explore
 
