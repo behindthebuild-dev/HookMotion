@@ -58,7 +58,12 @@ const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
 Matter.Composite.add(world.world,ball)
 const output=process.env.HOOK_OUTPUT || (film?'film.mp4':'demo.mp4')
 const {inputs,mapping}=audioArgs(film?.audio??[],(film?.frames??240)/30)
-const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-',...inputs,...mapping,'-pix_fmt','yuv420p','-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1',output],{stdio:['pipe','inherit','inherit']})
+const compact=process.env.HOOKMOTION_PREVIEW_ONLY==='1'
+let framesSinceGC=0
+const encodingArgs=compact
+ ? ['-vf','scale=540:960','-threads','1','-preset','fast','-crf','20']
+ : ['-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1']
+const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-',...inputs,...mapping,'-pix_fmt','yuv420p',...encodingArgs,output],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
 function dot(x,y,r,color){
  c.fillStyle=color
@@ -140,6 +145,10 @@ for(let frame=0;frame<(film?.frames??240);frame++){
  if(!loop)line(140,1720,140+800*t/8,1720,mint,8)
  }
  if(!video.stdin.write(canvas.data()))await once(video.stdin,'drain')
+ if(compact&&global.gc&&++framesSinceGC===8){
+  global.gc()
+  framesSinceGC=0
+ }
 }
 if(backgrounds)await backgrounds.next()
 video.stdin.end()

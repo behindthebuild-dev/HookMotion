@@ -19,11 +19,14 @@ const ff=(...args)=>run('ffmpeg',['-nostdin','-v','error','-y',...args])
 
 try{
   await mkdir(output,{recursive:true})
-  run(process.execPath,['render.mjs','--film',join(assets,'story.json')],{...process.env,HOOK_OUTPUT:picture})
+  const compact=process.env.HOOKMOTION_PREVIEW_ONLY==='1'
+  const flags=compact?['--expose-gc','--max-old-space-size=96']:[]
+  run(process.execPath,[...flags,'render.mjs','--film',join(assets,'story.json')],{...process.env,HOOK_OUTPUT:picture})
   ff('-i',picture,'-i',join(assets,'soundtrack.m4a'),'-map','0:v:0','-map','1:a:0','-c','copy',bed)
-  run(process.execPath,['speech/mix.mjs',bed,join(assets,'cues.json'),full])
-  ff('-i',full,'-vf','scale=540:960','-c:v','libx264','-preset','fast','-crf','20','-c:a','copy','-movflags','+faststart',preview)
-  for(const [path,width,height] of [[full,1080,1920],[preview,540,960]]){
+  run(process.execPath,['speech/mix.mjs',bed,join(assets,'cues.json'),compact?preview:full])
+  if(!compact)ff('-i',full,'-vf','scale=540:960','-c:v','libx264','-preset','fast','-crf','20','-c:a','copy','-movflags','+faststart',preview)
+  const exports=compact?[[preview,540,960]]:[[full,1080,1920],[preview,540,960]]
+  for(const [path,width,height] of exports){
     const {streams}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',path]))
     const video=streams.find(stream=>stream.codec_type==='video')
     const audio=streams.find(stream=>stream.codec_type==='audio')
@@ -31,7 +34,7 @@ try{
       Number(video.duration)!==48||Number(audio?.duration)!==48)throw Error('Unexpected streams in '+path)
     run('ffmpeg',['-nostdin','-v','error','-xerror','-i',path,'-f','null','-'])
   }
-  console.log(JSON.stringify({preview,full,seconds:48,frames:1440}))
+  console.log(JSON.stringify({preview,full:compact?undefined:full,seconds:48,frames:1440}))
 }finally{
   await rm(scratch,{recursive:true,force:true})
 }
