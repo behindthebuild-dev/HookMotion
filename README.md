@@ -130,6 +130,8 @@ For viewer testing, keep the title, cover, placement and audience comparable, an
 
 ### Reference snapshot
 
+[December 2026 trend notes and replay check](TRENDS.md) cover serialized stories, recurring characters and repeatable motion.
+
 The public December 2026 index showed roughly 15.3M views for Alan Becker's December 12 matchup and 27.8K for Chikn Nuggit's December 11 sponsored cookie episode. They support exploring two different openings: an immediately legible conflict or a recurring character in an everyday situation. The counts cover different channels and formats and cannot measure either video's hook. Use those premises to design variants, then measure your own retention. [Animation vs. Sonic](https://www.youtube.com/watch?v=Kyhr9mNSQUk) · [Chikn Nuggit cookie episode](https://www.youtube.com/watch?v=BWsLLunhqCA)
 
 ## Verify and explore

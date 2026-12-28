@@ -112,7 +112,7 @@ for(let frame=0;frame<(film?.frames??240);frame++){
   const star=new Vector3(i*337%1300-650,i*719%2100-1050,1+i%4)
   dot(540+star.x,960+star.y+30*Math.sin(t*Math.PI/2+star.z)/star.z,5/star.z,'#ffffff88')
  }
- const stage=t<2?0:t<3?1:t<5.5?2:3
+ const stage=t<2||(loop&&t>=7.5)?0:t<3?1:t<5.5?2:3
  title((beats[stage]??captions[stage]).replace('{seconds}',String(Math.max(0,Math.ceil(3-t)))),320,98,stage===1?red:mint)
  const y=    t<3?948+ball.position.y*(330 / 4525):1278-300*lift+40*Math.sin((t-3)*5)
  const hero=loop?gravity(c,frame,line,dot,mint,red):orbit?rescue(c,t):{x:540,y:y-280}
