@@ -1,5 +1,6 @@
 {
   "scene": "crossing",
+  "style": "ember",
   "character": "character.example.json",
   "captions": ["ONE STEP LEFT", "THE EDGE GAVE WAY", "STILL HERE", "KEEP MOVING"]
 }

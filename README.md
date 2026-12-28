@@ -8,6 +8,26 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 [Watch the short](crossing.mp4) · [Animated preview](reel.gif) · [Read the scene brief](crossing.story.json)
 
+## Style gallery
+
+The first four previews show the same cliff jump with different art direction. Orbital Rescue and Gravity Loop have their own action and timing. All six clips below come from the local renderer.
+
+| **Ember Western** | **Blueprint** |
+| :--- | :--- |
+| ![Scarf runner leaps across rust-colored cliffs](previews/ember.gif) | ![Cliff jump drawn with cyan drafting lines](previews/blueprint.gif) |
+| Layered sandstone, a sunset disk and windblown dust. **Use for** chase scenes and western-style action. | Cyan contours, a drafting grid and a dashed target. **Use for** diagrams and engineering explainers. |
+| `--crossing --style ember` · [Full sample](crossing.mp4) | `--crossing --style blueprint` |
+| **Ink & Newsprint** | **Afterimage** |
+| ![Monochrome cliff jump with printed dots](previews/newsprint.gif) | ![Cliff jump lit by magenta and teal](previews/afterimage.gif) |
+| Charcoal silhouettes, off-white paper and halftone dots. **Use for** editorial stories and flashbacks. | Violet ridges, a pink sun and horizontal scanlines. **Use for** retro sci-fi and suspense. |
+| `--crossing --style newsprint` | `--crossing --style afterimage` |
+| **Orbital Rescue** | **Gravity Loop** |
+| ![A rotating pod sends a cable to a drifting character](previews/orbit.gif) | ![A character flips around a planet](previews/gravity.gif) |
+| An oxygen countdown, a rotating pod and a rescue cable. **Use for** timed jeopardy and reversals. | An orbit that returns to the opening pose. **Use for** loops and visual physics challenges. |
+| `--orbit --character iris` · [Full sample](orbit.mp4) | `--gravity --character sol` · [Full sample](gravity.mp4) |
+
+Run these flags after `node render.mjs`. Add `--character` followed by a cast name or a character JSON path to change the lead. In a story JSON with `"scene": "crossing"`, set `"style"` to `ember`, `blueprint`, `newsprint`, or `afterimage`.
+
 ## Pick your lead
 
 ![Ash, Iris and Sol character lineup](cast.png)
@@ -65,7 +85,8 @@ The exporter packages an eight-second HookMotion clip with a Lottie overlay and 
 
 - `node compare.mjs` renders two opening lines and checks that the opening changes while the decoded frame at six seconds matches.
 - `node --test gravity.test.mjs` checks the orbital path and endpoint.
-- `node gallery.mjs` rebuilds the cast gallery and cover.
+- `node gallery.mjs` rebuilds the cast lineup and cover.
+- `node style-gallery.mjs` rebuilds the six animated previews.
 - [Source review](DESIGN.md) explains how each upstream project contributes.
 
 ### What informed this scene

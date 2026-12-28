@@ -1,3 +1,4 @@
+import {styleFor} from './crossing-styles.mjs'
 import {readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {character,drawActor} from './cast.mjs'
@@ -12,16 +13,20 @@ import {eases} from 'animejs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 const beats=process.argv.slice(2)
+let style='ember'
 if(beats[0]==='--story'){
  if(beats.length!==2)throw Error('Usage: node render.mjs --story path.json')
  const file=beats[1]
  const story=JSON.parse(await readFile(file,'utf8'))
  if(!['crossing','orbit','gravity','bounce'].includes(story.scene))throw Error('Unknown story scene')
  if(!Array.isArray(story.captions)||story.captions.length!==4||story.captions.some(text=>typeof text!=='string'||text.length>80))throw Error('Supply four captions of up to 80 characters')
+ style=story.style??style
  const lead=story.character??'ash'
  const choice=['ash','iris','sol'].includes(lead)?lead:resolve(dirname(file),lead)
  beats.splice(0,2,...(story.scene==='bounce'?[]:['--'+story.scene]),'--character',choice,...story.captions)
 }
+const styleIndex=beats.indexOf('--style')
+if(styleIndex>=0)style=beats.splice(styleIndex,2)[1]
 const index=beats.indexOf('--character')
 let name='ash'
 if(index>=0){
@@ -30,7 +35,12 @@ if(index>=0){
 }
 const actor=await character(name)
 const canyon=beats[0]==='--crossing'
-if(canyon)beats.shift()
+if(canyon){
+ styleFor(style)
+ beats.shift()
+}else if(styleIndex>=0||style!=='ember'){
+ throw Error('Choose --crossing to use a Crossing style')
+}
 const canvas=createCanvas(1080,1920), c=canvas.getContext('2d')
 const world=Matter.Engine.create()
 const ball=Matter.Bodies.circle(0,0,80,{frictionAir:0})
@@ -70,7 +80,7 @@ for(let frame=0;frame<240;frame++){
  Matter.Engine.update(world,1000/60)
  const lift=gsap.parseEase('back.out(1.5)')(Math.min(1,Math.max(0,t-3)))
  if(canyon){
-  crossing(c,t,actor,beats)
+  crossing(c,t,actor,beats,style)
  }else{
  const sky=c.createLinearGradient(0,0,0,1920)
  sky.addColorStop(0,ink)
