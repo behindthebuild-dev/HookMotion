@@ -1,5 +1,15 @@
 # Paper Lantern Remote MCP
 
+## Hosted demo
+
+Connect [HookMotion Hosted](https://hookmotion-mcp.onrender.com/mcp) over Streamable HTTP. The [48-second Preview](https://hookmotion-mcp.onrender.com/preview.mp4) is available from the container image while the worker starts or renders. The public demo uses Render's free plan. It can sleep after 15 minutes of inactivity. Allow time for startup and several minutes for a fresh render. Concurrent requests share one job. A restart resets the job to idle.
+
+The Docker build draws all 1,440 frames into a fixed 540 × 960 picture master and generates a reference Preview. On demand the worker combines this picture with the soundtrack, mixes the dialogue from the cues, exports the MP4, checks both streams and fully decodes the result. It reports `ready` only when the new file's SHA-256 matches the reference. Local full-quality renders use the original two-output pipeline. Compare hashes within the same deployment because encoder settings and platform builds affect the bytes.
+
+### Hosted verification on revision 964a6f2
+
+Dots and Gemini Tasks each called the hosted render tool and returned the same ready result from one shared job. Both reported https://hookmotion-mcp.onrender.com/preview.mp4 and SHA-256 28c7c70a8bca6cd05b85e48298d93437344937a26789b463b529b33e44b08205. Two separate full downloads matched this digest. FFprobe measured 1,440 video frames and 48.000 seconds each of video and audio. FFmpeg decoded both downloads to the end without errors. Chrome reached 48.000 seconds with playback ended and no media error.
+
 This demo renders the repository's public Paper Lantern film on a worker and returns a playable Preview MP4 link. It retains the eight Burmese Nara Mini takes, music and timed effects. The worker runs one job per process. Subsequent requests reuse its state and output. Restart the worker to render again after an update or failure.
 
 ## Run the worker
