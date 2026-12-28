@@ -11,15 +11,23 @@
       "camera": [
         {
           "t": 0,
-          "x": 540,
-          "y": 1030,
-          "scale": 1.1
+          "x": 418,
+          "y": 1070,
+          "scale": 2.05,
+          "ease": "easeOut"
+        },
+        {
+          "t": 0.95,
+          "x": 555,
+          "y": 1090,
+          "scale": 1.28,
+          "ease": "easeInOut"
         },
         {
           "t": 2.5,
-          "x": 620,
-          "y": 1050,
-          "scale": 1.22
+          "x": 655,
+          "y": 1120,
+          "scale": 1.12
         }
       ],
       "layers": [
@@ -48,14 +56,17 @@
               "t": 0,
               "x": 437,
               "y": 1070,
-              "scale": 0.77
+              "scale": 0.77,
+              "rotation": -12,
+              "ease": "easeOut"
             },
             {
               "t": 0.7,
               "x": 520,
               "y": 1130,
               "scale": 0.77,
-              "rotation": 24
+              "rotation": 24,
+              "ease": "easeIn"
             },
             {
               "t": 2.5,
