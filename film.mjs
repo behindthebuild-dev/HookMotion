@@ -6,6 +6,13 @@ import {eases} from 'animejs'
 import {character,drawActor} from './cast.mjs'
 import {styleFor} from './crossing-styles.mjs'
 
+const motions={
+  hold:{stride:0,reach:0},
+  walk:{stride:.44,reach:0},
+  run:{stride:.85,reach:0},
+  reach:{stride:0,reach:1}
+}
+
 function requireValue(valid,message){
   if(!valid)throw Error(message)
 }
@@ -55,7 +62,15 @@ export async function loadFilm(file){
       if(layer.actor){
         requireValue(Object.hasOwn(cast,layer.actor),label+' references an unknown actor')
         actor=cast[layer.actor]
-        requireValue(!layer.motion||['walk','run','reach','hold'].includes(layer.motion),label+' has an unknown pose')
+        requireValue(layer.motion===undefined||Object.hasOwn(motions,layer.motion),label+' has an unknown pose')
+        if(layer.motionKeys!==undefined){
+          requireValue(Array.isArray(layer.motionKeys)&&layer.motionKeys.length>0,label+' motionKeys must be a nonempty array')
+          let last=-1
+          for(const key of layer.motionKeys){
+            requireValue(key&&Number.isFinite(key.t)&&key.t>=0&&key.t>last&&key.t<=shot.seconds&&typeof key.pose==='string'&&Object.hasOwn(motions,key.pose),label+' motion keys need increasing times and a valid pose')
+            last=key.t
+          }
+        }
       }else{
         image=await imageAt(base,layer.image)
       }
@@ -76,6 +91,25 @@ function pose(keys,time){
   const fraction=eases.inOutQuad((time-a.t)/(b.t-a.t))
   const mix=(name,fallback)=>(a[name]??fallback)+((b[name]??fallback)-(a[name]??fallback))*fraction
   return {x:mix('x',0),y:mix('y',0),scale:mix('scale',1),rotation:mix('rotation',0)}
+}
+
+export function sampleMotion(layer,time){
+  const fallback=motions[layer.motion??'hold']
+  const keys=layer.motionKeys
+  if(!keys)return fallback
+  const next=keys.findIndex(key=>key.t>=time)
+  if(next===-1)return motions[keys.at(-1).pose]
+  const to=keys[next]
+  const from=keys[next-1]
+  if(!from&&to.t===0)return motions[to.pose]
+  const start=from?motions[from.pose]:fallback
+  const end=motions[to.pose]
+  const startTime=from?.t??0
+  const amount=eases.inOutQuad((time-startTime)/(to.t-startTime))
+  return {
+    stride:start.stride+(end.stride-start.stride)*amount,
+    reach:start.reach+(end.reach-start.reach)*amount
+  }
 }
 
 function cover(c,image){
@@ -129,8 +163,8 @@ export function drawFilm(c,film,frame){
     c.rotate((framePose.rotation??0)*Math.PI/180)
     c.scale(layer.flip?-scale:scale,scale)
     if(layer.actor){
-      const stride={walk:.44,run:.85}[layer.motion]??0
-      drawActor(c,layer.actor,t,stride,layer.motion==='reach'?1:0)
+      const {stride,reach}=sampleMotion(layer,t)
+      drawActor(c,layer.actor,t,stride,reach)
     }else{
       c.drawImage(layer.image,-layer.image.width/2,-layer.image.height/2)
     }

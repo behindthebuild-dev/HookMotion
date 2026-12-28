@@ -14,7 +14,7 @@ A courier loses a parcel, follows it down a rooftop ramp, catches it, and makes 
 
 The soundtrack uses original Foley generated with Sound and is stored as a timed audio cue in the storyboard. The GIF is silent.
 
-The storyboard keeps Sol's outfit across cuts, changes the illustrated background for each location, and animates the parcel as a separate layer. To rebuild the supplied art and preview from the repository root:
+The storyboard keeps Sol's outfit across cuts, changes the illustrated background for each location, blends the rooftop run into a reach, and animates the parcel as a separate layer. To rebuild the supplied art and preview from the repository root:
 
 ```sh
 node films/delivery/art.mjs

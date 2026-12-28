@@ -23,7 +23,7 @@ Copy [last-signal.json](last-signal.json) and replace its shots with your own. E
 - Optional `camera` keyframes use the same timing as layer keyframes. Here `x` and `y` are the point to center and `scale` is zoom (at least 1). The camera respects the edges of the artwork. Captions stay fixed on screen.
 - Set `fadeIn` in seconds to fade a shot's picture in from dark. Leave it out for a hard cut.
 
-- Actor poses support `walk`, `run`, `reach` and `hold`. Set `flip` to mirror an actor or image.
+- Actor poses support `walk`, `run`, `reach` and `hold`. Set `flip` to mirror an actor or image. Add actor `motionKeys` with increasing shot-local `t` values and a `pose` to blend stride and reach during a shot. An actor keeps its original `motion` when no motion keys are supplied.
 
 Give your coding assistant a storyline and ask it to write a storyboard using this format. For example, “Create a vertical short where a mechanic spots a runaway delivery drone, races it to the roof, then catches it at sunrise. Use three shots and keep the mechanic's wardrobe consistent.” Describe any specific props or backgrounds you want it to provide.
 
