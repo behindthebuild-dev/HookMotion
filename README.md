@@ -27,3 +27,5 @@ Run `node compare.mjs` with libx264 and ffprobe installed. It replaces question.
     node render.mjs --orbit
 
 Set HOOK_OUTPUT to orbit.mp4 to keep demo.mp4. Pass four quoted captions after --orbit to change the script. Use {seconds} in the opening line for a three-second countdown. Two.js interpolates the rescue path, Konva stores the cable geometry and stroke, and Zdog renders the rotating pod directly into the canvas. The Node renderer reads the line attributes and draws the segment without a DOM stage.
+
+[Source review for all 16 projects](DESIGN.md)
