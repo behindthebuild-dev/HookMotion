@@ -6,6 +6,13 @@ import {eases} from 'animejs'
 import {character,drawActor,handPosition} from './cast.mjs'
 import {styleFor} from './crossing-styles.mjs'
 
+const keyframeEasing={
+  linear:time=>time,
+  easeIn:eases.inQuad,
+  easeOut:eases.outQuad,
+  easeInOut:eases.inOutQuad
+}
+
 let fontCount=0
 const motions={
   hold:{stride:0,reach:0},
@@ -24,6 +31,7 @@ function validateKeys(keys,duration,label,minScale=0){
   for(const key of keys){
     requireValue(key&&[key.t,key.x,key.y].every(Number.isFinite)&&key.t>last&&key.t>=0&&key.t<=duration,label+' needs increasing keyframe times and numeric positions')
     requireValue(key.scale===undefined||Number.isFinite(key.scale)&&key.scale>0&&key.scale>=minScale,label+' has an invalid scale')
+    requireValue(key.ease===undefined||typeof key.ease==='string'&&Object.hasOwn(keyframeEasing,key.ease),label+' has an invalid easing')
     requireValue(key.rotation===undefined||Number.isFinite(key.rotation),label+' rotation must be numeric')
     requireValue(key.opacity===undefined||Number.isFinite(key.opacity)&&key.opacity>=0&&key.opacity<=1,label+' opacity must be between 0 and 1')
     last=key.t
@@ -129,11 +137,11 @@ export async function loadFilm(file){
   return {title:data.title??'HookMotion',shots,frames,audio:[...audio,...sourceAudio],font,locale,segmenter}
 }
 
-function pose(keys,time){
+export function sampleKeyframes(keys,time){
   const i=keys.findIndex(key=>key.t>=time)
   if(i<=0)return i===0?keys[0]:keys.at(-1)
   const a=keys[i-1],b=keys[i]
-  const fraction=eases.inOutQuad((time-a.t)/(b.t-a.t))
+  const fraction=keyframeEasing[a.ease??'easeInOut']((time-a.t)/(b.t-a.t))
   const mix=(name,fallback)=>(a[name]??fallback)+((b[name]??fallback)-(a[name]??fallback))*fraction
   return {x:mix('x',0),y:mix('y',0),scale:mix('scale',1),rotation:mix('rotation',0),opacity:mix('opacity',1)}
 }
@@ -225,7 +233,7 @@ export function drawFilm(c,film,frame,footageFrame){
   const {look}=shot
   c.save()
   if(shot.camera){
-    const camera=pose(shot.camera,t)
+    const camera=sampleKeyframes(shot.camera,t)
     const zoom=camera.scale??1
     const halfWidth=540/zoom
     const halfHeight=960/zoom
@@ -261,11 +269,11 @@ export function drawFilm(c,film,frame,footageFrame){
     c.save()
     if(layer.parent){
       const parent=layer.parent
-      applyPose(c,parent,pose(parent.keys,t))
+      applyPose(c,parent,sampleKeyframes(parent.keys,t))
       const {stride,reach}=sampleMotion(parent,t)
       c.translate(...handPosition(t,stride,reach,layer.attach.hand==='right'?1:-1))
     }
-    const framePose=pose(layer.keys,t)
+    const framePose=sampleKeyframes(layer.keys,t)
     c.globalAlpha=framePose.opacity??1
     applyPose(c,layer,framePose)
     if(layer.actor){

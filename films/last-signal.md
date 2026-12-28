@@ -22,6 +22,7 @@ Copy [last-signal.json](last-signal.json) and replace its shots with your own. E
 - `layers` can contain actors and local images. Add layers in back-to-front order. Image and character paths are relative to the storyboard.
 - Image layers can attach to an earlier actor in the same shot with `"attach": {"actor":"courier","hand":"right"}`. The image keyframes then use offsets from the hand. The prop follows the pose, flip, rotation, and scale of the actor. Each referenced actor must appear once before the prop.
 - Keyframes use local shot time `t`, pixel positions `x` and `y`, optional `scale`, rotation in degrees, and `opacity` from 0 (invisible) to 1 (fully visible). Actor positions anchor at the hips and images anchor at their centers.
+- An optional `ease` controls the segment from that keyframe to the next. Use `linear` for steady motion, `easeIn` to accelerate, `easeOut` to slow down, or `easeInOut` for both. The default is `easeInOut`. The same options work for camera keyframes.
 - Optional `camera` keyframes use the same timing as layer keyframes. Here `x` and `y` are the point to center and `scale` is zoom (at least 1). The camera respects the edges of the artwork. Captions stay fixed on screen.
 - Set `fadeIn` in seconds to fade a shot's picture in from dark. Leave it out for a hard cut.
 

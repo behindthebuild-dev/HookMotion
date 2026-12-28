@@ -116,21 +116,24 @@
               "x": 278,
               "y": 1180,
               "rotation": 90,
-              "scale": 0.68
+              "scale": 0.68,
+              "ease": "easeIn"
             },
             {
               "t": 2,
               "x": 579,
               "y": 1284,
               "rotation": -22,
-              "scale": 0.68
+              "scale": 0.68,
+              "ease": "linear"
             },
             {
               "t": 3.3,
               "x": 810,
               "y": 1370,
               "rotation": 22,
-              "scale": 0.68
+              "scale": 0.68,
+              "ease": "easeOut"
             },
             {
               "scale": 0.68,
