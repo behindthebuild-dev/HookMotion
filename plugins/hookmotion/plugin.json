@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "hookmotion",
+  "version": "0.1.0",
+  "description": "Render and verify editable HookMotion animated stories with Burmese dialogue.",
+  "repository": "https://github.com/behindthebuild-dev/HookMotion"
+}

@@ -1,4 +1,5 @@
 node_modules/
+/output/
 question.mp4
 prediction.mp4
 hyperframes/

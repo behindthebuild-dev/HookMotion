@@ -1,0 +1,9 @@
+{
+  "name": "hookmotion",
+  "version": "0.1.0",
+  "description": "Render and verify editable HookMotion animated stories with Burmese dialogue.",
+  "repository": "https://github.com/behindthebuild-dev/HookMotion",
+  "author": {
+    "name": "behindthebuild-dev"
+  }
+}

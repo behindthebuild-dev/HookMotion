@@ -1,0 +1,84 @@
+{
+  "audio": [
+    {
+      "file": "takes/hook.flac",
+      "start": 0.18,
+      "speed": 1.02,
+      "offset": 0.38,
+      "duration": 3.162254901960784,
+      "gain": 1.0483578443527222,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/warning.flac",
+      "start": 6.25,
+      "speed": 1.01,
+      "offset": 0.4,
+      "duration": 2.4309405940594058,
+      "gain": 1.160142183303833,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/people.flac",
+      "start": 12.4,
+      "speed": 0.96,
+      "offset": 0.44,
+      "duration": 2.5250000000000004,
+      "gain": 1.0221223831176758,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/fold.flac",
+      "start": 18.31,
+      "speed": 0.98,
+      "offset": 0.38,
+      "duration": 2.0147959183673474,
+      "gain": 1.0899401903152466,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/drift.flac",
+      "start": 24.33,
+      "speed": 1.04,
+      "offset": 0.44,
+      "duration": 1.601923076923077,
+      "gain": 1.1251299381256104,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/wait.flac",
+      "start": 30.45,
+      "speed": 0.94,
+      "offset": 0.4,
+      "duration": 1.9611702127659578,
+      "gain": 1.1639800071716309,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/answer.flac",
+      "start": 36.25,
+      "speed": 1,
+      "offset": 0.43,
+      "duration": 2.4749999999999996,
+      "gain": 1.084210753440857,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    },
+    {
+      "file": "takes/end.flac",
+      "start": 42.28,
+      "speed": 0.92,
+      "offset": 0.41000000000000003,
+      "duration": 2.5576086956521737,
+      "gain": 1.1188247203826904,
+      "fadeIn": 0.018,
+      "fadeOut": 0.04
+    }
+  ]
+}

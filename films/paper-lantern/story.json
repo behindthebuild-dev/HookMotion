@@ -1,0 +1,853 @@
+{
+  "title": "Paper Lantern",
+  "locale": "my",
+  "font": "Padauk-Bold.ttf",
+  "cast": {
+    "mei": "iris",
+    "uncle": "sol",
+    "neighbour": "ash"
+  },
+  "shots": [
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "rain.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.18,
+          "text": "ဈေးတစ်ခုလုံး မှောင်နေတာ။ ကျန်တဲ့ မီးလေးကို ရေထဲ လွှတ်လိုက်တယ်။"
+        }
+      ],
+      "layers": [
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 672,
+              "y": 720,
+              "scale": 2.1,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 578.5,
+              "y": 935,
+              "scale": 2.1,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 485,
+              "y": 1190,
+              "scale": 2.1,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        },
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 190,
+              "y": 1130,
+              "scale": 1.9,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 205,
+              "y": 1120,
+              "scale": 1.92,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": false
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.105,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "stall.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.25,
+          "text": "ခဏနေဦး။ အဲဒါ ငါတို့မှာ ရှိတဲ့ တစ်လုံးတည်းသော မီးနော်။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 325,
+              "y": 1150,
+              "scale": 1.75,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "hold",
+          "flip": false
+        },
+        {
+          "actor": "uncle",
+          "keys": [
+            {
+              "t": 0,
+              "x": 908,
+              "y": 1120,
+              "scale": 1.55,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 727,
+              "y": 1110,
+              "scale": 1.77,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "walk",
+          "flip": true
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 498,
+              "y": 1060,
+              "scale": 0.9,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 503,
+              "y": 1080,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.055,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "water.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.4,
+          "text": "ဟိုဘက်က လူတွေ အိမ်ပြန်ဖို့ လမ်း မမြင်ကြဘူး။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 223,
+              "y": 1260,
+              "scale": 1.15,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": false
+        },
+        {
+          "actor": "neighbour",
+          "keys": [
+            {
+              "t": 0,
+              "x": 745,
+              "y": 880,
+              "scale": 0.75,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 767,
+              "y": 865,
+              "scale": 0.8,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "hold",
+          "flip": true
+        },
+        {
+          "actor": "uncle",
+          "keys": [
+            {
+              "t": 0,
+              "x": 77,
+              "y": 1280,
+              "scale": 1.28,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "hold",
+          "flip": false
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.105,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "stall.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.31,
+          "text": "ဒါဆို မီးကိုသာ မလွှတ်နဲ့။ လှေလေးပေါ် တင်လိုက်။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 230,
+              "y": 1160,
+              "scale": 1.55,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "hold",
+          "flip": false
+        },
+        {
+          "actor": "uncle",
+          "keys": [
+            {
+              "t": 0,
+              "x": 755,
+              "y": 1140,
+              "scale": 1.65,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": true
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 552,
+              "y": 1370,
+              "scale": 0.3,
+              "opacity": 0,
+              "rotation": 0
+            },
+            {
+              "t": 1.6,
+              "x": 542,
+              "y": 1150,
+              "scale": 1,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 542,
+              "y": 1115,
+              "scale": 1.4,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.055,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "water.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.33,
+          "text": "ဟိုမှာ။ ရေစီးနဲ့ ပါသွားပြီ။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 183,
+              "y": 1090,
+              "scale": 1.2,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 405,
+              "y": 1020,
+              "scale": 1.17,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "walk",
+          "flip": false
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 450,
+              "y": 1350,
+              "scale": 1.18,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 597.5,
+              "y": 1065,
+              "scale": 1.18,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 745,
+              "y": 820,
+              "scale": 1.18,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.105,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "afterimage",
+      "background": "crossing.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.45,
+          "text": "ခဏ စောင့်ကြည့်။ ဟိုဘက်မှာ တစ်ယောက် တွေ့သွားပြီ။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "uncle",
+          "keys": [
+            {
+              "t": 0,
+              "x": 188,
+              "y": 1180,
+              "scale": 1.45,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": false
+        },
+        {
+          "actor": "neighbour",
+          "keys": [
+            {
+              "t": 0,
+              "x": 870,
+              "y": 1110,
+              "scale": 1.25,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 740,
+              "y": 1050,
+              "scale": 1.23,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": true
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 488,
+              "y": 1190,
+              "scale": 0.86,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 569,
+              "y": 1142.5,
+              "scale": 0.86,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 650,
+              "y": 1135,
+              "scale": 0.86,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.055,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "ember",
+      "background": "market.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.25,
+          "text": "ကြည့်ပါဦး။ သူတို့လည်း မီးလေးတွေ ပြန်လွှတ်လိုက်ပြီ။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "neighbour",
+          "keys": [
+            {
+              "t": 0,
+              "x": 883,
+              "y": 1080,
+              "scale": 1.55,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "reach",
+          "flip": true
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 779,
+              "y": 1170,
+              "scale": 0.94,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 574.5,
+              "y": 1240,
+              "scale": 0.94,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 370,
+              "y": 1350,
+              "scale": 0.94,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 690,
+              "y": 1030,
+              "scale": 0.75,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 467.5,
+              "y": 1070,
+              "scale": 0.75,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 245,
+              "y": 1150,
+              "scale": 0.75,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 557,
+              "y": 989,
+              "scale": 1.08,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 679,
+              "y": 1169.5,
+              "scale": 1.08,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 801,
+              "y": 1390,
+              "scale": 1.08,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 508,
+              "y": 969,
+              "scale": 0.8,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 544,
+              "y": 1099.5,
+              "scale": 0.8,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 580,
+              "y": 1270,
+              "scale": 0.8,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.105,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    },
+    {
+      "seconds": 6,
+      "style": "ember",
+      "background": "market.png",
+      "captionPlacement": "bottom",
+      "caption": "",
+      "captionKeys": [
+        {
+          "t": 0.28,
+          "text": "မီးက တစ်လုံးတည်းပဲ။ လမ်းကတော့ အားလုံးအတွက် လင်းသွားပြီ။"
+        }
+      ],
+      "layers": [
+        {
+          "actor": "mei",
+          "keys": [
+            {
+              "t": 0,
+              "x": 229,
+              "y": 1160,
+              "scale": 1.48,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 365,
+              "y": 1130,
+              "scale": 1.34,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "walk",
+          "flip": false
+        },
+        {
+          "actor": "uncle",
+          "keys": [
+            {
+              "t": 0,
+              "x": 770,
+              "y": 1130,
+              "scale": 1.45,
+              "opacity": 1,
+              "rotation": 0
+            },
+            {
+              "t": 6,
+              "x": 653,
+              "y": 1090,
+              "scale": 1.34,
+              "opacity": 1,
+              "rotation": 0
+            }
+          ],
+          "motion": "walk",
+          "flip": true
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 520,
+              "y": 1280,
+              "scale": 1.14,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 536.5,
+              "y": 1377.5,
+              "scale": 1.14,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 553,
+              "y": 1515,
+              "scale": 1.14,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        },
+        {
+          "image": "boat.png",
+          "keys": [
+            {
+              "t": 0,
+              "x": 785,
+              "y": 1190,
+              "scale": 0.67,
+              "opacity": 0.95,
+              "rotation": -9
+            },
+            {
+              "t": 3,
+              "x": 817.5,
+              "y": 1255,
+              "scale": 0.67,
+              "opacity": 0.98,
+              "rotation": 7
+            },
+            {
+              "t": 6,
+              "x": 850,
+              "y": 1360,
+              "scale": 0.67,
+              "opacity": 1,
+              "rotation": -3
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "x": 540,
+          "y": 960,
+          "scale": 1,
+          "opacity": 1,
+          "rotation": 0
+        },
+        {
+          "t": 6,
+          "x": 540,
+          "y": 968,
+          "scale": 1.055,
+          "opacity": 1,
+          "rotation": 0
+        }
+      ]
+    }
+  ]
+}

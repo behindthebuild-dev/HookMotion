@@ -10,6 +10,8 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 ## Story previews
 
+[Paper Lantern · 48-second Burmese short](films/paper-lantern/preview.mp4) · [Re-render from Codex, Claude Code or Antigravity](INTEGRATIONS.md)
+
 [Copy a story prompt](PROMPTS.md#the-last-signal) · [Customize your lead](#pick-your-lead)
 
 | **[The Last Signal](films/last-signal.md)** | **[Last Delivery](films/delivery/last-delivery.md)** |

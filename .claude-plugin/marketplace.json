@@ -1,0 +1,13 @@
+{
+  "name": "hookmotion-local",
+  "owner": {
+    "name": "behindthebuild-dev"
+  },
+  "plugins": [
+    {
+      "name": "hookmotion",
+      "source": "./plugins/hookmotion"
+    }
+  ],
+  "description": "HookMotion animated films with timed Burmese dialogue."
+}

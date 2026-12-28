@@ -37,13 +37,14 @@ for(const [index,cue] of cues.entries()){
 }
 
 const limiter='alimiter=limit=0.8:level=0:latency=1'
+const finish=limiter+',apad,atrim=end_sample='+dialogue.length+'[mix]'
 const voices='[1:a:0]aformat=channel_layouts=stereo'
 const mix=metadata.streams.some(stream=>stream.codec_type==='audio')
   ? voices+',asplit[dialogue][control];'+
     '[0:a:0]aresample=48000,aformat=channel_layouts=stereo,apad[original];'+
     '[original][control]sidechaincompress=threshold=0.015:ratio=5:attack=12:release=320[ducked];'+
-    '[ducked][dialogue]amix=inputs=2:duration=shortest:normalize=0,'+limiter+'[mix]'
-  : voices+','+limiter+'[mix]'
+    '[ducked][dialogue]amix=inputs=2:duration=shortest:normalize=0,'+finish
+  : voices+','+finish
 execFileSync('ffmpeg',['-v','error','-y','-i',video,'-f','f32le','-ar',String(rate),'-ac','1','-i','pipe:0',
   '-filter_complex',mix,'-map','0:v:0','-map','[mix]','-map','0:s?',
   '-c:v','copy','-c:s','copy','-c:a','aac','-b:a','224k','-t',String(seconds),

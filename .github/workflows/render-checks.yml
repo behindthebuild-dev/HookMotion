@@ -43,3 +43,5 @@ jobs:
         run: node --test gravity.test.mjs
       - name: Render and inspect sample exports
         run: node release-smoke.mjs
+      - name: Render Paper Lantern and decode both versions
+        run: node paper-lantern.mjs output/ci-lantern
