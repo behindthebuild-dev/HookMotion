@@ -1,6 +1,6 @@
 # Source review and integration decisions
 
-The render clock owns 240 frames. Each frame advances two physics ticks and paints a single RGBA buffer. This lets a caption change leave later animation intact. A second independent clock would introduce drift during slow exports. Source links track upstream HEAD. These are selected entry points, not full upstream test runs.
+The render clock advances at 30 fps. Fixed scenes have 240 frames and a storyboard has the sum of its rounded shot lengths. The trampoline simulation takes two 60 Hz physics ticks per output frame. The renderer paints a single RGBA buffer per frame. This lets a caption change leave later animation intact. A second independent clock would introduce drift during slow exports. Source links track upstream HEAD. These are selected entry points, not full upstream test runs.
 
 ## [atharv01h/Stickman-Studio](https://github.com/atharv01h/Stickman-Studio/blob/HEAD/src/animation/scene_composer.py)
 
@@ -69,22 +69,22 @@ renderMedia coordinates encoding and caption tracks. Use one encoder per export.
 
 ## Current pipeline
 
-| Upstream | Role |
+| Upstream | Role and verification entry point |
 | --- | --- |
-| Stickman Video Director | Scene brief and gallery-first presentation |
-| Free Stick Man Video Skill | Caption placement and articulated limbs |
-| Stickman Studio | Scene presets and local rendering |
-| stickman-skill | Reusable character profiles and staged action |
-| anime.js | Arm timing and rescue approach |
-| Two.js | Rescue trajectory |
-| Konva | Cable geometry and stroke |
+| Stickman Video Director | Scene brief and gallery-first presentation ([README](README.md)) |
+| Free Stick Man Video Skill | Caption placement and articulated limbs ([cast rig](cast.mjs), [whiteboard](whiteboard.mjs)) |
+| Stickman Studio | Scene presets and local rendering ([style gallery](style-gallery.mjs)) |
+| stickman-skill | Reusable character profiles and staged action ([story skill](.agents/skills/hookmotion-story/SKILL.md)) |
+| anime.js | Arm timing and rescue approach ([rescue](rescue.mjs)) |
+| Two.js | Rescue trajectory ([rescue](rescue.mjs)) |
+| Konva | Cable geometry and stroke ([rescue](rescue.mjs)) |
 | GSAP | Rebound easing and the HyperFrames overlay clock |
-| Zdog | Rescue pod drawing |
+| Zdog | Rescue pod drawing ([rescue](rescue.mjs)) |
 | Three.js | Layered star coordinates |
 | Lottie | Optional seekable SVG overlay in the HyperFrames render |
-| Motion Canvas | Cliff collapse timing |
+| Motion Canvas | Cliff collapse timing ([motion module](motion.mjs), [crossing](crossing.mjs)) |
 | Matter.js | Trampoline fall |
-| p5.js | Seeded ridge detail |
+| p5.js | Seeded ridge detail ([motion module](motion.mjs), [crossing](crossing.mjs)) |
 | Remotion | Frame interpolation for gravity and crossing scenes |
 | HyperFrames | Verified MP4 render from an exported video, audio track and timed overlay |
 

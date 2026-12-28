@@ -125,6 +125,7 @@ The public December 2026 index showed roughly 15.3M views for Alan Becker's Dece
 
 ## Verify and explore
 
+- `node release-smoke.mjs` checks a full story package, four scene families, video/audio metadata, captions, and the HyperFrames export in a temporary directory.
 - `node compare.mjs` renders two opening lines and checks that the opening changes while the decoded frame at six seconds matches.
 - `node --test gravity.test.mjs` checks the orbital path and endpoint.
 - `node gallery.mjs` rebuilds the cast lineup and cover.
