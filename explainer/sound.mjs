@@ -7,13 +7,15 @@ import {tmpdir} from 'node:os'
 const audio=fileURLToPath(new URL('./vendor/core/audio/',import.meta.url))
 function run(script,args){
   return execFileSync(process.env.HOOK_PYTHON||'python',[join(audio,script),...args],{
-    encoding:'utf8',stdio:['ignore','pipe','inherit'],env:{...process.env,PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'}
+    encoding:'utf8',timeout:120000,stdio:['ignore','pipe','inherit'],env:{...process.env,PYTHONUTF8:'1',PYTHONDONTWRITEBYTECODE:'1'}
   })
 }
 
 const effects=new Set(['whoosh','pop','click','ui_click','keystroke','typewriter','marker','highlighter','riser',
   'sub_drop','impact','stomp','chime','radar_ping','paper_flip','paper','data_tick','glitch','shutter'])
+const effectAliases={sub_hit:'impact',type_tick:'keystroke',ping:'radar_ping',stamp:'impact'}
 export async function soundtrack({seconds,events=[],speech,voice},dir){
+  if(Array.isArray(events))events=events.map(e=>e&&({...e,sfx:Object.hasOwn(effectAliases,e.sfx)?effectAliases[e.sfx]:e.sfx}))
   if(!Number.isFinite(seconds)||seconds<=0||seconds>3600)throw Error('Supply duration in seconds (0–3600)')
   if(!Array.isArray(events)||events.some(e=>!e||!Number.isFinite(e.t)||e.t<0||e.t>=seconds||
     !effects.has(e.sfx)||!Number.isFinite(e.gain??1)||!Number.isFinite(e.pan??0)||Math.abs(e.pan??0)>1))throw Error('Invalid timed sound effect')

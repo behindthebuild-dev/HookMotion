@@ -4,14 +4,14 @@ import {readFile} from 'node:fs/promises'
 import {dirname,resolve} from 'node:path'
 import {search,styleSpec} from './explainer/catalog.mjs'
 import {renderStory} from './explainer/render.mjs'
-import {resolveRepoOrUrlPayload} from './explainer/vendor/core/repo-ingest.mjs'
+import {encodePayloadBase64Url,resolveRepoOrUrlPayload} from './explainer/vendor/core/repo-ingest.mjs'
 
 const {positionals:[cmd,...args],values:opt}=parseArgs({
   allowPositionals:true,
   options:{
     aspect:{type:'string',default:'both'},out:{type:'string',default:'output/explainer'},
     strict:{type:'boolean'},preview:{type:'boolean'},
-    seconds:{type:'string'},json:{type:'boolean'}
+    seconds:{type:'string'},json:{type:'boolean'},style:{type:'string'}
   }
 })
 async function main(){
@@ -22,17 +22,25 @@ async function main(){
     return
   }
   if(cmd==='spec')return styleSpec(args[0])
-  if(cmd==='repo'){
+  if(cmd==='repo'||cmd==='launch'){
     const payload=await resolveRepoOrUrlPayload(args[0]??'.')
     if(!payload)throw Error('Provide a repository path, owner/name or a website')
-    return payload
+    if(cmd==='repo')return payload
+    const style=opt.style??'github-3d-skyline'
+    if(!['github-3d-skyline','cli-terminal-launch','macbook-3d-showcase'].includes(style))throw Error('Choose a repository launch style')
+    const origin='http://127.0.0.1:'+(process.env.HOOK_STUDIO_PORT??4173)
+    const preview={}
+    for(const aspect of ['16:9','9:16']){
+      preview[aspect]=origin+'/?'+new URLSearchParams({style,aspect,payload:encodePayloadBase64Url(payload)})
+    }
+    return {style,preview,payload}
   }
   if(cmd==='studio'){
     const {studio}=await import('./explainer/studio.mjs')
     return studio()
   }
   if(!['render','check','demo'].includes(cmd)||args.length!==1){
-    throw Error('Usage: node explainer.mjs list [terms] | spec ID | studio | repo TARGET | demo ID | render STORY.json | check STORY.json [--aspect both|16:9|9:16] [--out PREFIX] [--strict] [--preview]')
+    throw Error('Usage: node explainer.mjs list [terms] | spec ID | studio | repo TARGET | launch TARGET [--style ID] | demo ID | render STORY.json | check STORY.json [--aspect both|16:9|9:16] [--out PREFIX] [--strict] [--preview]')
   }
   const demo=cmd==='demo'
   const data=demo?{scenes:[{style:args[0],seconds:Number(opt.seconds??styleSpec(args[0]).duration),mode:'demo'}]}:

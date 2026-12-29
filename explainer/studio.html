@@ -37,13 +37,15 @@ a{color:#95f1cd}#status{color:#ffcf82}details{border-top:1px solid #34383d;paddi
 <section>
 <h1 id="title"></h1><p id="tag"></p>
 <div id="screen"></div>
-<div class="row"><button id="play">Play</button><input type="range" min="0" step="0.01" id="seek" aria-label="Time"><output id="clock">0.0 s</output></div>
+<div class="row"><select id="chapter" aria-label="Chapters" hidden></select><button id="play">Play</button><input type="range" min="0" step="0.01" id="seek" aria-label="Time"><output id="clock">0.0 s</output></div>
 <div class="row">
 <select aria-label="Format" id="aspect"><option>16:9</option><option>9:16</option></select>
 <select aria-label="Frame rate" id="fps"><option>30</option><option>24</option><option>60</option></select>
 <label>From <input id="start" type="number" min="0" step="0.1" value="0" style="width:5em"></label>
 <label>To <input id="end" type="number" min="0" step="0.1" style="width:5em"></label>
 <label>Audio <input id="audio" type="file" accept="audio/*" style="width:13em"></label>
+<label><input id="effects" type="checkbox"> Template effects</label>
+<label><input id="narration" type="checkbox"> Narrate template online</label>
 <button id="qa">Check both formats</button><button id="export">Export MP4 · VIDEO_ENCODER</button>
 <button id="poster">Save frame</button><button id="stop" disabled>Stop</button>
 </div>

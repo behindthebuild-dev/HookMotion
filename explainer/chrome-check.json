@@ -1,0 +1,1609 @@
+{
+  "styles": 133,
+  "aspects": [
+    "16:9",
+    "9:16"
+  ],
+  "sampleFractions": [
+    0.17,
+    0.69
+  ],
+  "results": [
+    {
+      "style": "3d-globe-network",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "3d-globe-network",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "agent-swarm-orch",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "agent-swarm-orch",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ai-automation-pipeline",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ai-automation-pipeline",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ai-risk-creature-fable",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ai-risk-creature-fable",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "algorithm-manim-canvas",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "algorithm-manim-canvas",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "amerra-medical-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "amerra-medical-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "anatomy-orbit-tutorial",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "anatomy-orbit-tutorial",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ancient-athens-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ancient-athens-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ancient-civ-mapboard",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ancient-civ-mapboard",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "api-cost-showdown",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "api-cost-showdown",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "astrum-space-odyssey",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "astrum-space-odyssey",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "aviation-blackbox-radar",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "aviation-blackbox-radar",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "aviation-design-chronicle",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "aviation-design-chronicle",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "battle-map-tactics",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "battle-map-tactics",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bazbattles-war-parchment",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bazbattles-war-parchment",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "before-after-ux-slider",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "before-after-ux-slider",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bento-keynote",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bento-keynote",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "billion-dark-cinema",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "billion-dark-cinema",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bio-cellular-micro",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "bio-cellular-micro",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "blackhole-glsl",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "blackhole-glsl",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "border-microcartography",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "border-microcartography",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "branch-hardware-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "branch-hardware-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "canon-ship-turntable",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "canon-ship-turntable",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "casually-minimal-doodle",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "casually-minimal-doodle",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cellular-bio-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cellular-bio-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cgpgrey-stick-logic",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cgpgrey-stick-logic",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cinema-code-diff",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cinema-code-diff",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "civic-infra-exploded",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "civic-infra-exploded",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "clean-vector-explainer",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "clean-vector-explainer",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cli-terminal-launch",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cli-terminal-launch",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "clinical-procedure-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "clinical-procedure-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "coldfusion-empire",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "coldfusion-empire",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cosmos-ambient-odyssey",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cosmos-ambient-odyssey",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "crash-physics-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "crash-physics-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cyberpunk-glitch",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "cyberpunk-glitch",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "day30-challenge-tracker",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "day30-challenge-tracker",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "dayone-docu-essay",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "dayone-docu-essay",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "desktop-stickman-studio",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "desktop-stickman-studio",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "domain-knowledge-poster",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "domain-knowledge-poster",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "domino-chain-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "domino-chain-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "dopamine-brain-spike",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "dopamine-brain-spike",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "eastory-frontline-map",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "eastory-frontline-map",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "empire-rank-timeline",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "empire-rank-timeline",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "empire-territory-timelapse",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "empire-territory-timelapse",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "engineering-force-diagram",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "engineering-force-diagram",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "epichistory-3d-campaign",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "epichistory-3d-campaign",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "evolution-agent-blobs",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "evolution-agent-blobs",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "exploded-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "exploded-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "fern-3d-crime-room",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "fern-3d-crime-room",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "finance-diorama-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "finance-diorama-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "flotilla-track-diagram",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "flotilla-track-diagram",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "founder-mrr-milestone",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "founder-mrr-milestone",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geo-puzzle-diagram",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geo-puzzle-diagram",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geohistory-map-chronicle",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geohistory-map-chronicle",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geopolitics-chokepoint",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "geopolitics-chokepoint",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "github-3d-skyline",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "github-3d-skyline",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "glb-3d-showcase",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "glb-3d-showcase",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "globaldata-3d-scale",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "globaldata-3d-scale",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "heritage-architecture-walk",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "heritage-architecture-walk",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "hoog-3d-monolith",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "hoog-3d-monolith",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "illustrated-civilization-story",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "illustrated-civilization-story",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "industrial-flow-cutaway",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "industrial-flow-cutaway",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "inflation-basket-shrink",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "inflation-basket-shrink",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "infographics-flat-motion",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "infographics-flat-motion",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "intuitive-3d-physics",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "intuitive-3d-physics",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "iphone-spatial-reel",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "iphone-spatial-reel",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kento-bento-blueprint",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kento-bento-blueprint",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kinetic-data-poster",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kinetic-data-poster",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kinetic-stomp-drums",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kinetic-stomp-drums",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kurzgesagt-cosmos",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "kurzgesagt-cosmos",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "lemmino-noir-dossier",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "lemmino-noir-dossier",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "lesics-engineering-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "lesics-engineering-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "liquid-glass-manifesto",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "liquid-glass-manifesto",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "llm-transformer-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "llm-transformer-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "local-vs-cloud-stack",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "local-vs-cloud-stack",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macbook-3d-showcase",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macbook-3d-showcase",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "machine-cutaway-3d",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "machine-cutaway-3d",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macmave-3d-mystery",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macmave-3d-mystery",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macro-cycle-clock",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "macro-cycle-clock",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "magnates-corkboard",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "magnates-corkboard",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "metro-line-growth",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "metro-line-growth",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "military-toe-cards",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "military-toe-cards",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "mindset-minimal-ink",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "mindset-minimal-ink",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "motorsport-crash-replay",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "motorsport-crash-replay",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nasa-cosmos-sim",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nasa-cosmos-sim",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nation-animated-chronicle",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nation-animated-chronicle",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nautical-diagram-cutaway",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "nautical-diagram-cutaway",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "naval-convoy-chart",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "naval-convoy-chart",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "old-vs-new-workflow",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "old-vs-new-workflow",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ops-room-track",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ops-room-track",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "organ-physiology-anim",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "organ-physiology-anim",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "oversimplified-history-stage",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "oversimplified-history-stage",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pareto-80-20-lever",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pareto-80-20-lever",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pharma-moa-whiteboard",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pharma-moa-whiteboard",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "polity-year-morph",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "polity-year-morph",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "polymatter-vector-econ",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "polymatter-vector-econ",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ponzi-pyramid-collapse",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "ponzi-pyramid-collapse",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pricing-tier-magnet",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "pricing-tier-magnet",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "product-hunt-teaser",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "product-hunt-teaser",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "prompt-to-profit-loop",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "prompt-to-profit-loop",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quantum-fluid-shader",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quantum-fluid-shader",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quiz-countdown-hook",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quiz-countdown-hook",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quote-highlighter-reel",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "quote-highlighter-reel",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "realdata-3d-columns",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "realdata-3d-columns",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "receipt-expose-scroll",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "receipt-expose-scroll",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "rich-vs-broke-cashflow",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "rich-vs-broke-cashflow",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "rise-fall-map-essay",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "rise-fall-map-essay",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "saas-spatial-tour",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "saas-spatial-tour",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "satire-punch-explainer",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "satire-punch-explainer",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "schooloflife-vintage-collage",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "schooloflife-vintage-collage",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "science-scale-journeys",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "science-scale-journeys",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "side-hustle-scoreboard",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "side-hustle-scoreboard",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "siege-fortress-diagram",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "siege-fortress-diagram",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "social-thread-viral",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "social-thread-viral",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "spatial-command-k",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "spatial-command-k",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "speculative-ship-systems",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "speculative-ship-systems",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "split-timeline-heist",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "split-timeline-heist",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "sports-telestrator",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "sports-telestrator",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "spotlight-map-flyover",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "spotlight-map-flyover",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "stat-chart-race",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "stat-chart-race",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "stick-qa-history",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "stick-qa-history",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "structural-load-sketch",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "structural-load-sketch",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "sunnyv2-rise-fall",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "sunnyv2-rise-fall",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "swiss-kinetic",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "swiss-kinetic",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "system-arch-iso",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "system-arch-iso",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "teded-editorial-cutout",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "teded-editorial-cutout",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "token-senate-diagram",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "token-senate-diagram",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "tool-stack-blueprint",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "tool-stack-blueprint",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "viral-retention-hook",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "viral-retention-hook",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "vox-halftone",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "vox-halftone",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "wealth-compounding",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "wealth-compounding",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "wealth-scale-skyscraper",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "wealth-scale-skyscraper",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "year-wrapped-recap",
+      "aspect": "16:9",
+      "frames": 2,
+      "layoutIssues": 0
+    },
+    {
+      "style": "year-wrapped-recap",
+      "aspect": "9:16",
+      "frames": 2,
+      "layoutIssues": 0
+    }
+  ]
+}

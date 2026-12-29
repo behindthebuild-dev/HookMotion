@@ -8,6 +8,13 @@ const config=new URLSearchParams(location.search)
 const all=search()
 let current=styleSpec(config.get('style')||'infographics-flat-motion')
 let settings={replace:{},captions:[]}
+const initialPayload=config.get('payload')
+if(initialPayload){
+  try{
+    const raw=atob(initialPayload.replaceAll('-','+').replaceAll('_','/'))
+    settings.payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))))
+  }catch{status('Invalid launch payload')}
+}
 let player
 let animation
 let busy=false
@@ -94,18 +101,26 @@ async function load(aspect){
   const draw=stage.drawText.bind(stage)
   stage.drawText=(text,...args)=>draw(Object.hasOwn(settings.replace,text)?settings.replace[text]:text,...args)
   el('seek').max=stage.meta.duration
+  const chapters=stage.meta.chapters??[]
+  const menu=el('chapter')
+  menu.replaceChildren(new Option('Chapters',''))
+  for(const ch of chapters){
+    const time=ch.start??0
+    menu.add(new Option(ch.title??ch.label??String(time)+' s',String(time)))
+  }
+  menu.hidden=!chapters.length
   fit()
   seek(0)
 }
 async function task(fn){
   if(busy)return
   busy=true
-  for(const id of ['apply','aspect','start','end','fps','audio','play','seek','export','qa','poster'])el(id).disabled=true
+  for(const id of ['apply','aspect','start','end','fps','audio','effects','narration','chapter','play','seek','export','qa','poster'])el(id).disabled=true
   gallery()
   try{await fn()}catch(error){status(error.message)}
   finally{
     busy=false
-    for(const id of ['apply','aspect','start','end','fps','audio','play','seek','export','qa','poster'])el(id).disabled=false
+    for(const id of ['apply','aspect','start','end','fps','audio','effects','narration','chapter','play','seek','export','qa','poster'])el(id).disabled=false
     gallery()
   }
 }
@@ -175,7 +190,7 @@ async function exportScene(){
   const frames=Math.round((end-start)*fps)
   const audio=el('audio').files[0]
   if(audio?.size>64*1024*1024)throw Error('Choose an audio track up to 64 MB')
-  const captions=(settings.captions.length?settings.captions:player.STAGE.meta.captions??[])
+  let captions=(settings.captions.length?settings.captions:player.STAGE.meta.captions??[])
     .filter(c=>c.end>start&&c.start<end)
     .map(c=>({...c,start:Math.max(0,c.start-start),end:Math.min(c.end,end)-start}))
   const aspect=el('aspect').value
@@ -185,6 +200,22 @@ async function exportScene(){
   el('stop').disabled=false
   try{
     if(audio)await send('/track/'+id,audio)
+    const meta=player.STAGE.meta
+    const useNarration=el('narration').checked
+    if(useNarration&&(audio||start!==0||end!==player.DUR))throw Error('Template narration needs the full scene and no recorded track')
+    const events=el('effects').checked?(meta.events??[]).map(event=>Array.isArray(event)
+      ? {t:event[0],sfx:event[1]} : event).filter(event=>event.t>=start&&event.t<end)
+      .map(event=>({...event,t:event.t-start})):[]
+    if(useNarration&&!meta.narration?.length)throw Error('This template has no narration script')
+    if(useNarration||events.length){
+      const speech=useNarration?{
+        ...(typeof meta.narration==='string'?{text:meta.narration}:{lines:meta.narration}),
+        lang:meta.lang,requireNeural:true
+      }:undefined
+      status('Preparing soundtrack…')
+      const prepared=await send('/sound/'+id,{speech,events})
+      if(prepared.captions&&!settings.captions.length)captions=prepared.captions
+    }
     for(let i=0;i<frames;i++){
       if(cancel)throw Error('Export stopped')
       const {canvas,boxes}=capture(start+i/fps)
@@ -222,6 +253,8 @@ el('apply').onclick=()=>{
     refresh()
   }catch(error){status(error.message)}
 }
+el('chapter').onchange=()=>{if(el('chapter').value!==''){stop();seek(Number(el('chapter').value))}}
+if(settings.payload)el('edit').value=JSON.stringify(settings,null,2)
 el('play').onclick=play
 el('seek').oninput=()=>{stop();seek(Number(el('seek').value))}
 el('qa').onclick=()=>task(audit)

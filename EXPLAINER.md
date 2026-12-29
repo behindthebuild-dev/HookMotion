@@ -22,7 +22,7 @@ npm ci
 node explainer.mjs studio
 ```
 
-Open [Studio](http://127.0.0.1:4173/). Search by subject or collection, play or scrub, and switch between widescreen and portrait. Use **Check both formats** to sample for clipped or overlapping text, blank frames and static output. Set **From** and **To** for a clip. An optional local mixed audio file begins at the first exported frame. Export saves MP4, an animated WebP, a still, a QA report and an SRT when captions exist in `output/studio`.
+Open [Studio](http://127.0.0.1:4173/). Search by subject or collection, play or scrub, and switch between widescreen and portrait. Use **Check both formats** to sample for clipped or overlapping text, blank frames and static output. Set **From** and **To** for a clip. An optional local mixed audio file begins at the first exported frame. Enable **Template effects** for the cues inside the selected interval. **Narrate template online** uses the template script and requires Edge TTS and an export of the full scene. Review the script before enabling the online voice option. Export saves MP4, an animated WebP, a still, a QA report and an SRT when captions exist in `output/studio`.
 
 The default encoder is H.264 NVENC on GPU 0. The app probes the device and stops if encoding is unavailable. Canvas 2D drawing, audio, automation and readbacks still use CPU. Chrome controls WebGL hardware selection. GPU-free CI and the existing hosted Paper Lantern worker explicitly select `HOOKMOTION_ENCODER=software`.
 
@@ -30,7 +30,7 @@ The default encoder is H.264 NVENC on GPU 0. The app probes the device and stops
 
 In Studio, open **Customize text, timed captions and repository data**. The `replace` object maps exact template text to user text. The `captions` array uses `{start,end,text}` in seconds. Some textures, mesh labels and baked lettering are part of the artwork and require editing the template source.
 
-For a project launch, run `node explainer.mjs repo .` with a local checkout, a public GitHub slug, or an HTTPS website you want to read. Paste the result as `payload` and load **CLI Terminal Launch**, **GitHub 3D Skyline** or **MacBook 3D Showcase**. Inspect the metadata before publishing.
+Run `node explainer.mjs launch . --style github-3d-skyline` to get two Studio links populated from this checkout. The links contain the metadata, so review it before sharing. You can also run `node explainer.mjs repo .` with a local checkout, a public GitHub slug, or an HTTPS website you want to read. Paste the result as `payload` and load **CLI Terminal Launch**, **GitHub 3D Skyline** or **MacBook 3D Showcase**. Inspect the metadata before publishing.
 
 ## Compose from a script and data
 
@@ -62,3 +62,17 @@ Open `output/covers/open.html` to compare the three drafts. Use `--vertical` for
 ## Local MCP
 
 Register a stdio server with command `node` and a single argument pointing to the absolute path of `explainer/vendor/core/mcp/server.mjs`. The server offers `list_explainer_styles`, `get_style_spec` and `open_explainer_studio`. Hosts with MCP Apps can display the embedded catalog. Video exports run through the local Studio or CLI. The hosted Paper Lantern endpoint remains a fixed-demo workflow.
+## Selected styles
+
+| Animated infographics | Desktop stickman |
+| --- | --- |
+| ![Animated chart composition](previews/explainer/infographics-flat-motion.webp) | ![Stickman on a desktop stage](previews/explainer/desktop-stickman-studio.webp) |
+| **Ancient civilization map** | **Illustrated history** |
+| ![Animated historical map](previews/explainer/ancient-civ-mapboard.webp) | ![Illustrated history scene](previews/explainer/illustrated-civilization-story.webp) |
+
+## Verification and integration choices
+
+- The [Chrome catalog audit](explainer/chrome-check.json) contains 266 results. It tests two distinct, nonblank frames per style and aspect at 17% and 69% of each timeline. This samples layout in the bundled demos. It cannot certify custom edits or every frame.
+- The nine-second story exports contain H.264 NVENC video (270 frames per aspect) and AAC effects. Separate tests covered a 3D Studio clip, a Studio audio upload and time-aligned neural narration.
+- The Node adapter shares character and audio support with HookMotion. Studio handles the browser-specific demos, including their DOM and WebGL dependencies. An entire mixed-WebGL storyline still requires exporting its scenes through Studio and assembling the sequence. The original upstream headless renderer has been replaced with the local Studio workflow.
+- The thumbnail kit supports local A/B/C projects and opt-in source references. The paid OpenSpeaker adapter is bundled and its help path works. A paid request requires credentials and an explicit opt-in.

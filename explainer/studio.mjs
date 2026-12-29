@@ -8,6 +8,7 @@ import {randomUUID} from 'node:crypto'
 import {spawn,execFileSync} from 'node:child_process'
 import {once} from 'node:events'
 import {search,styleSpec} from './catalog.mjs'
+import {soundtrack} from './sound.mjs'
 import {subtitles} from './render.mjs'
 
 const root=fileURLToPath(new URL('.',import.meta.url))
@@ -99,6 +100,22 @@ export async function studio(){
       job.timer.refresh()
       res.sendStatus(200)
     }finally{job.busy=false}
+  })
+  app.post('/sound/:id',json,async(req,res)=>{
+    const job=jobs.get(req.params.id)
+    if(!job||job.index||job.busy||job.sound)return res.sendStatus(409)
+    clearTimeout(job.timer)
+    job.busy=true
+    try{
+      const {events,speech}=req.body
+      const {wav,captions}=await soundtrack({seconds:job.frames/job.fps,events,speech,voice:job.track},job.folder)
+      job.track=wav
+      job.sound=true
+      res.json({captions})
+    }finally{
+      job.busy=false
+      job.timer=setTimeout(()=>void job.cleanup(),120000)
+    }
   })
   app.post('/export/:id/:frame',express.raw({type:'application/octet-stream',limit:1920*1080*4}),async(req,res)=>{
     const job=jobs.get(req.params.id)
