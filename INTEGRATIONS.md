@@ -4,7 +4,7 @@ For a cloud agent, see [Paper Lantern Remote MCP](REMOTE-MCP.md).
 
 [Watch Paper Lantern](films/paper-lantern/preview.mp4), a 48-second vertical short about a paper lantern that brings light back to a flooded market.
 
-Clone this repository, open it as your project and run `npm ci`. Use Node.js 24 and put FFmpeg with libx264 and ffprobe on PATH. The demo renders offline after dependency installation using the bundled storyboard, two Nara Mini voice takes, music and effects.
+Clone this repository, open it as your project and run `npm ci`. Use Node.js 24 and put FFmpeg and ffprobe on PATH. Local MP4 export uses NVIDIA NVENC by default. For a machine without an NVIDIA encoder, explicitly set `HOOKMOTION_ENCODER=software` and use an FFmpeg build with libx264. The demo renders offline after dependency installation using the bundled storyboard, two Nara Mini voice takes, music and effects.
 
 ## Codex
 
