@@ -6,6 +6,14 @@ Make animated shorts with recurring characters, and build data explainers from e
 
 [Try Demo — The Last Ticket](https://behindthebuild-dev.github.io/HookMotion/) · [Watch the 15-second reel](previews/showcase/hookmotion-reel.mp4) · [Browse the animated gallery](GALLERY.md) · [Start rendering](#start-rendering) · [Use an agent](INTEGRATIONS.md)
 
+## Launch clips
+
+| The Last Ticket · 15s | Paper Lantern · 12s |
+| --- | --- |
+| [![The Last Ticket in widescreen and portrait](previews/launch/last-ticket.jpg)](previews/launch/The-Last-Ticket-15s.mp4) | [![A paper lantern lights the flooded market](previews/launch/paper-lantern.jpg)](previews/launch/Paper-Lantern-Burmese-12s.mp4) |
+| [Watch the JSON edit and both renders](previews/launch/The-Last-Ticket-15s.mp4) · [Try Demo](https://behindthebuild-dev.github.io/HookMotion/) | [Watch with Burmese dialogue](previews/launch/Paper-Lantern-Burmese-12s.mp4) · [Full film](films/paper-lantern/preview.mp4) |
+
+
 ## Featured films
 
 | Paper Lantern | Last Delivery |
