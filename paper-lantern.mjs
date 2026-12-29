@@ -1,3 +1,4 @@
+import {videoEncoder} from './encoder.mjs'
 import {execFileSync} from 'node:child_process'
 import {mkdir, mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
@@ -27,7 +28,11 @@ try{
   }
   ff('-i',pictureMaster||picture,'-i',join(assets,'soundtrack.m4a'),'-map','0:v:0','-map','1:a:0','-c','copy',bed)
   run(process.execPath,['speech/mix.mjs',bed,join(assets,'cues.json'),compact?preview:full])
-  if(!compact)ff('-i',full,'-vf','scale=540:960','-c:v','libx264','-preset','fast','-crf','20','-c:a','copy','-movflags','+faststart',preview)
+  if(!compact){
+    const encoder=videoEncoder(20)
+    if(encoder[1]==='libx264')encoder.push('-preset','fast')
+    ff('-i',full,'-vf','scale=540:960',...encoder,'-c:a','copy','-movflags','+faststart',preview)
+  }
   const exports=compact?[[preview,540,960]]:[[full,1080,1920],[preview,540,960]]
   for(const [path,width,height] of exports){
     const {streams}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',path]))

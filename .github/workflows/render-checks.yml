@@ -12,6 +12,8 @@ jobs:
   render:
     name: Render on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    env:
+      HOOKMOTION_ENCODER: software
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -40,7 +42,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Check gravity loop geometry
-        run: node --test gravity.test.mjs
+        run: node --test gravity.test.mjs explainer/explainer.test.mjs
       - name: Render and inspect sample exports
         run: node release-smoke.mjs
       - name: Render Paper Lantern and decode both versions

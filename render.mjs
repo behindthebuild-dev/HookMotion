@@ -1,3 +1,4 @@
+import {videoEncoder} from './encoder.mjs'
 import {filmBackgrounds} from './film-footage.mjs'
 import {audioArgs} from './film-audio.mjs'
 import {loadFilm,drawFilm} from './film.mjs'
@@ -60,10 +61,14 @@ const output=process.env.HOOK_OUTPUT || (film?'film.mp4':'demo.mp4')
 const {inputs,mapping}=audioArgs(film?.audio??[],(film?.frames??240)/30)
 const compact=process.env.HOOKMOTION_PREVIEW_ONLY==='1'
 let framesSinceGC=0
-const encodingArgs=compact
- ? ['-vf','scale=540:960','-threads','1','-preset','fast','-crf','20']
- : ['-preset','veryfast','-g','60','-sc_threshold','0','-crf','16','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1']
-const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-',...inputs,...mapping,'-pix_fmt','yuv420p',...encodingArgs,output],{stdio:['pipe','inherit','inherit']})
+const encoder=videoEncoder(compact?20:16)
+const encodingArgs=compact ? ['-vf','scale=540:960',...encoder] : encoder
+if(encoder[1]==='libx264'){
+  encodingArgs.push(...(compact
+    ? ['-threads','1','-preset','fast']
+    : ['-g','60','-sc_threshold','0','-x264-params','rc-lookahead=0:mbtree=0:ipratio=1:pbratio=1']))
+}
+const video=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-',...inputs,...mapping,...encodingArgs,output],{stdio:['pipe','inherit','inherit']})
 const mint='#78ffe3', ink='#10152d', red='#ff624e'
 function dot(x,y,r,color){
  c.fillStyle=color

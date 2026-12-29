@@ -8,6 +8,17 @@ Make vertical animated shorts with reusable characters, timed captions and frame
 
 [Watch the short](crossing.mp4) · [Animated preview](reel.gif) · [Read the scene brief](crossing.story.json)
 
+## Explainer Studio
+
+Browse 133 explainer styles, customize scenes and export with NVIDIA NVENC. Use charts, maps and timed dialogue to build your own story in both formats.
+
+| Widescreen · 16:9 | Vertical · 9:16 |
+| --- | --- |
+| ![The last ticket in widescreen](previews/explainer/last-ticket-16x9.webp) | ![The last ticket in portrait](previews/explainer/last-ticket-9x16.webp) |
+| [Watch with sound](previews/explainer/last-ticket-16x9.mp4) | [Watch with sound](previews/explainer/last-ticket-9x16.mp4) |
+
+[Studio and storyboard guide](EXPLAINER.md) · [Editable story](explainer/example.json)
+
 ## Story previews
 
 [Paper Lantern · 48-second Burmese short](films/paper-lantern/preview.mp4) · [Re-render from Codex, Claude Code, Antigravity or Gemini CLI](INTEGRATIONS.md)

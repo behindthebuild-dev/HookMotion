@@ -9,3 +9,6 @@ research.log
 sources.log
 wardrobe-check.png
 film.mp4
+/explainer/vendor/docs/thumbnails/art/
+/explainer/vendor/docs/thumbnails/frames/
+__pycache__/

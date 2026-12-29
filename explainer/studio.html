@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="SESSION_TOKEN">
+<title>HookMotion • Explainer Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#13161c;color:#faf9f6;font:15px/1.45 Arial,sans-serif;margin:0}
+header{height:72px;border-bottom:1px solid #34383d;display:flex;align-items:center;gap:16px;padding:0 3%}
+header strong{font-size:21px;letter-spacing:-1px}header span{color:#a7afb9}
+main{display:grid;grid-template-columns:310px 1fr;min-height:calc(100vh - 72px)}
+aside{padding:24px 16px;border-right:1px solid #34383d}
+input,select,button,textarea{font:inherit;color:inherit;background:#21242a;border:1px solid #42444b;border-radius:8px;padding:10px 13px}
+input,select,textarea{width:100%}textarea{font:14px/1.6 Consolas,monospace;resize:vertical}button{cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}button:hover,button[aria-pressed=true]{background:#303641;border-color:#89a4bf}
+#list{height:calc(100vh - 240px);overflow:auto;display:flex;flex-direction:column;gap:5px}
+#list button{display:flex;gap:11px;align-items:center;text-align:left;border-color:transparent;background:transparent}
+#list button:hover,#list [aria-pressed=true]{background:#282e39;color:#90f0d9}
+i{flex:0 0 36px;height:36px;border-radius:7px}section{padding:28px 4%;min-width:0}
+h1{margin:0;letter-spacing:-1.2px;font-size:clamp(24px,3vw,40px)}
+p,label{color:#b9bdc6}#tag{margin-top:4px;max-width:75ch}
+label{display:block;margin:12px 0 6px;font-size:14px}
+#screen{background:#06080d;border-radius:10px;display:grid;place-items:center;overflow:hidden;height:52vh}
+iframe{width:100%;height:100%;border:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+.row select{width:auto}#play,#export{background:#95f1cd;color:#11201e;font-weight:bold}
+#seek{flex:1;accent-color:#95f1cd;min-width:100px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Consolas,monospace;color:#ccd7e2}
+a{color:#95f1cd}#status{color:#ffcf82}details{border-top:1px solid #34383d;padding:16px 0}summary{cursor:pointer}
+@media(max-width:760px){main{display:block}#list{height:145px}#screen{height:46vh}aside{padding:12px}section{padding:16px}}
+</style>
+<header><strong>HookMotion</strong><span>Explainer Studio</span></header>
+<main>
+<aside><input id="q" type="search" placeholder="Search styles or topics" aria-label="Search styles">
+<label for="station">Collection</label><select id="station"><option value="">All collections</option></select>
+<p id="count"></p><div id="list"></div></aside>
+<section>
+<h1 id="title"></h1><p id="tag"></p>
+<div id="screen"></div>
+<div class="row"><button id="play">Play</button><input type="range" min="0" step="0.01" id="seek" aria-label="Time"><output id="clock">0.0 s</output></div>
+<div class="row">
+<select aria-label="Format" id="aspect"><option>16:9</option><option>9:16</option></select>
+<select aria-label="Frame rate" id="fps"><option>30</option><option>24</option><option>60</option></select>
+<label>From <input id="start" type="number" min="0" step="0.1" value="0" style="width:5em"></label>
+<label>To <input id="end" type="number" min="0" step="0.1" style="width:5em"></label>
+<label>Audio <input id="audio" type="file" accept="audio/*" style="width:13em"></label>
+<button id="qa">Check both formats</button><button id="export">Export MP4 · VIDEO_ENCODER</button>
+<button id="poster">Save frame</button><button id="stop" disabled>Stop</button>
+</div>
+<output id="status" aria-live="polite"></output>
+<details><summary>Customize text, timed captions and repository data</summary>
+<p>Use exact scene strings in replace. For CLI, GitHub and MacBook styles paste the launch payload under payload. Edits apply to this local preview.</p>
+<textarea id="edit" rows="6" aria-label="Scene edits">{"replace": {}, "captions": []}</textarea>
+<button id="apply">Apply changes</button></details>
+<details><summary>Scene guide and source</summary><pre id="spec"></pre></details>
+<details><summary>Readcheck report</summary><pre id="report"></pre></details>
+</section>
+</main>
+<script type="module" src="/studio-ui.mjs"></script>
+</html>

@@ -1,0 +1,104 @@
+{
+  "title": "The last train home",
+  "scenes": [
+    {
+      "style": "3d-globe-network",
+      "mode": "route",
+      "seconds": 3,
+      "title": "One seat left",
+      "detail": "Three phones. One booking server in Singapore.",
+      "pins": [
+        {
+          "label": "Yangon",
+          "lon": 96.15,
+          "lat": 16.84
+        },
+        {
+          "label": "Singapore",
+          "lon": 103.8,
+          "lat": 1.3,
+          "labelOffsetY": 75
+        }
+      ]
+    },
+    {
+      "style": "cli-terminal-launch",
+      "mode": "bars",
+      "seconds": 3,
+      "title": "Three requests",
+      "detail": "Time to reach the booking server, in milliseconds",
+      "items": [
+        {
+          "label": "Iris",
+          "value": 54
+        },
+        {
+          "label": "Sol",
+          "value": 38
+        },
+        {
+          "label": "Ash",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "style": "github-3d-skyline",
+      "mode": "type",
+      "seconds": 3,
+      "title": "Who got the seat?",
+      "detail": "Sol reached the server first.",
+      "focus": "38 ms",
+      "actor": "sol"
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 2.9,
+      "text": "Three friends tap Book at once."
+    },
+    {
+      "start": 3.1,
+      "end": 5.9,
+      "text": "Which request arrives first?"
+    },
+    {
+      "start": 6.1,
+      "end": 8.9,
+      "text": "The shortest wait wins."
+    }
+  ],
+  "sound": {
+    "events": [
+      {
+        "t": 0.17,
+        "sfx": "ui_click"
+      },
+      {
+        "t": 1.4,
+        "sfx": "whoosh"
+      },
+      {
+        "t": 3,
+        "sfx": "whoosh"
+      },
+      {
+        "t": 3,
+        "sfx": "pop"
+      },
+      {
+        "t": 3.25,
+        "sfx": "pop"
+      },
+      {
+        "t": 3.5,
+        "sfx": "pop"
+      },
+      {
+        "t": 6.2,
+        "sfx": "ui_click"
+      }
+    ]
+  }
+}
