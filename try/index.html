@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit a HookMotion story and preview the animation in 16:9 or 9:16 right in your browser.">
+  <title>The Last Ticket · HookMotion</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="https://github.com/behindthebuild-dev/HookMotion"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>HookMotion</a>
+      <a class="repository" href="https://github.com/behindthebuild-dev/HookMotion">GitHub ↗</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>The Last Ticket<span>.</span></h1>
+      <p>Three friends race for one seat. Change the story and the request times to see who gets it.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="panel-header">
+          <h2 id="preview-title">Live preview</h2>
+          <fieldset class="format" aria-label="Aspect ratio">
+            <label><input type="radio" name="aspect" value="16:9" checked> <span>16:9</span></label>
+            <label><input type="radio" name="aspect" value="9:16"> <span>9:16</span></label>
+          </fieldset>
+        </div>
+        <div class="viewport">
+          <canvas id="frame" width="1920" height="1080" role="img" aria-label="The Last Ticket animation preview">
+            The Last Ticket needs a browser with Canvas. The playback controls and story text are available below.
+          </canvas>
+        </div>
+        <div class="transport">
+          <button id="play" class="play" type="button">Play</button>
+          <input id="time" type="range" min="0" max="270" step="1" value="0" aria-label="Preview timeline">
+          <span id="time-display">0.0 / 9.0 s</span>
+        </div>
+        <div class="scenes" aria-label="Scene shortcuts">
+          <button type="button" data-scene="0">The setup</button>
+          <button type="button" data-scene="1">The race</button>
+          <button type="button" data-scene="2">The result</button>
+        </div>
+        <p class="screen-note">Silent preview · <span id="resolution">1920 × 1080</span></p>
+      </section>
+
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="panel-header">
+          <h2 id="editor-title">Edit the story</h2>
+          <button id="reset" class="plain" type="button">Reset</button>
+        </div>
+        <form id="editor" novalidate>
+          <fieldset class="requests">
+            <legend>Request times <span>ms</span></legend>
+            <div id="request-inputs" class="request-inputs"></div>
+            <p id="winner" class="winner" role="status"></p>
+          </fieldset>
+          <div id="scene-fields"></div>
+        </form>
+        <a id="story-download" class="download" href="#" download="last-ticket.story.json">Download editable storyboard</a>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to edit and play the in-browser preview.</noscript>
+  </main>
+</body>
+</html>
