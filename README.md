@@ -4,7 +4,7 @@
 
 Make animated shorts with recurring characters, and build data explainers from editable scenes. Render locally to MP4 with timed dialogue, captions and effects.
 
-[Watch the 15-second reel](previews/showcase/hookmotion-reel.mp4) · [Browse the animated gallery](GALLERY.md) · [Start rendering](#start-rendering) · [Use an agent](INTEGRATIONS.md)
+[Try Demo — The Last Ticket](https://behindthebuild-dev.github.io/HookMotion/) · [Watch the 15-second reel](previews/showcase/hookmotion-reel.mp4) · [Browse the animated gallery](GALLERY.md) · [Start rendering](#start-rendering) · [Use an agent](INTEGRATIONS.md)
 
 ## Featured films
 
@@ -17,6 +17,8 @@ Make animated shorts with recurring characters, and build data explainers from e
 [The Last Signal](films/last-signal.md) · [The Crossing](crossing.mp4) · [Orbital Rescue](orbit.mp4) · [Gravity Loop](gravity.mp4) · [Whiteboard Explainer](whiteboard.mp4)
 
 ## Explainer Studio
+
+[Try The Last Ticket in your browser](https://behindthebuild-dev.github.io/HookMotion/) to edit titles, captions and chart values, preview 16:9 or 9:16, and download the storyboard. No installation required.
 
 Browse **133 Canvas and Three.js templates** for launch videos, animated maps, charts and more. Preview both aspect ratios, customize scene text and export the selected range. For a multi-scene explainer, start with the editable story below.
 
