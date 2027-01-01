@@ -1,0 +1,34 @@
+{
+  "project": "ferry-lights",
+  "ep": "ep01",
+  "title": "The Ferry Light",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "scene_no": "S01",
+      "location": "The empty ferry dock",
+      "shots": [
+        {
+          "key": "S01-01",
+          "order": 1,
+          "size_hint": "Wide shot",
+          "content": "A courier spots the last ferry leaving in the rain.",
+          "duration_hint_s": 3.2,
+          "cast": ["courier"],
+          "dialogue": [{"speaker": "courier", "name": "Courier", "text": "Wait! The dock hasn't closed."}],
+          "final": [{"shot_id": "sh001", "duration_s": 2.4, "size": "Wide shot"}]
+        },
+        {
+          "key": "S01-02",
+          "order": 2,
+          "size_hint": "Close-up",
+          "content": "The ferryman raises a lantern and turns back.",
+          "duration_hint_s": 2.6,
+          "action": "The light grows larger as the boat returns.",
+          "cast": ["ferryman"],
+          "final": []
+        }
+      ]
+    }
+  ]
+}

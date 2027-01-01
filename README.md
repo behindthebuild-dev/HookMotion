@@ -59,6 +59,7 @@ Open `film.mp4` to view the result. To browse Explainer templates, run `node exp
 | Record Burmese dialogue | Add voice takes, mix them with a score and effects, and check the timing. [မြန်မာအသံ လမ်းညွှန်](speech/README.md) |
 | Edit in HyperFrames | Export the finished picture and soundtrack as an editable composition. [Export guide](PRODUCTION.md#edit-in-hyperframes) |
 | Test alternate openings | Compare two caption hooks with identical later shots. [A/B previews](GALLERY.md#compare-opening-hooks) |
+| Import an episode storyboard | [VideoAgents bridge](VIDEOAGENTS.md) imports a board and renders a dual-aspect review animatic. |
 | Render from an agent | [Codex, Claude Code, Antigravity and Gemini CLI](INTEGRATIONS.md) · [Remote MCP for Paper Lantern](REMOTE-MCP.md) |
 
 [Production guide](PRODUCTION.md) · [Design and upstream sources](DESIGN.md) · [Render checks](https://github.com/behindthebuild-dev/HookMotion/actions/workflows/render-checks.yml)

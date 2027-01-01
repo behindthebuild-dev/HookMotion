@@ -42,7 +42,9 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Check gravity loop geometry
-        run: node --test gravity.test.mjs explainer/explainer.test.mjs
+        run: node --test gravity.test.mjs explainer/explainer.test.mjs videoagents.test.mjs
+      - name: Render VideoAgents board in both aspect ratios
+        run: node videoagents.mjs preview films/videoagents-board.example.json --out output/ci-board
       - name: Render and inspect sample exports
         run: node release-smoke.mjs
       - name: Render Paper Lantern and decode both versions

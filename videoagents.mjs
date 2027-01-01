@@ -1,0 +1,132 @@
+import {parseArgs} from 'node:util'
+import {readFile,mkdir,mkdtemp,rename,rm,writeFile} from 'node:fs/promises'
+import {basename,dirname,join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {renderStory} from './explainer/render.mjs'
+
+const upstream='f5d480ed9b0c235eaf8786a201b8724b13c8c86e'
+const limit=8*1024*1024
+const text=value=>typeof value==='string'?value.replace(/\s+/gu,' ').trim():''
+const firstText=(...values)=>values.map(text).find(Boolean)??''
+
+export function importBoard(board,{font}={}){
+  if(!Array.isArray(board?.scenes)||!board.scenes.length)throw Error('VideoAgents board has no scenes')
+  const scenes=[]
+  const captions=[]
+  const shots=[]
+  let frame=0
+  for(const [sceneIndex,scene] of board.scenes.entries()){
+    if(!Array.isArray(scene?.shots)||!scene.shots.length)throw Error('Missing storyboard shots in scene '+(sceneIndex+1))
+    const sceneId=firstText(scene.scene_no)||'Scene '+(sceneIndex+1)
+    for(const [shotIndex,shot] of scene.shots.entries()){
+      if(!shot||typeof shot!=='object')throw Error('Invalid shot in '+sceneId)
+      const id=firstText(shot.key,shot.shot_id)||sceneId+'-'+(shotIndex+1)
+      const final=Array.isArray(shot.final)&&shot.final.length>0
+      const cuts=final?shot.final:[{duration_s:shot.duration_hint_s}]
+      const description=firstText(shot.panel_en,shot.content,shot.action,shot.sketch)
+      if(!description)throw Error('Missing description for '+id)
+      const dialogue=Array.isArray(shot.dialogue)?shot.dialogue
+        .filter(line=>text(line?.text)).map(line=>({speaker:firstText(line.name,line.speaker),text:text(line.text)})):[]
+      for(const cut of cuts){
+        if(scenes.length>=240)throw Error('Import at most 240 cuts per episode')
+        const seconds=cut?.duration_s
+        if(typeof seconds!=='number'||!Number.isFinite(seconds)||seconds<.5||seconds>120){
+          throw Error('Expected a duration from 0.5 to 120 seconds for '+id)
+        }
+        const start=frame
+        frame+=Math.round(seconds*30)
+        if(frame>30*1800)throw Error('Episode exceeds the 30-minute preview limit')
+        const cutId=firstText(cut.shot_id)||id
+        const size=firstText(cut.size,shot.size_hint)
+        scenes.push({
+          style:'3d-globe-network',mode:'type',seconds:(frame-start)/30,
+          title:firstText(scene.location,scene.scene_name,sceneId),
+          detail:description,focus:cutId
+        })
+        shots.push({scene:sceneId,draft:id,cut:cutId,timing:final?'final':'draft',startFrame:start,endFrame:frame,
+          framing:size,action:text(shot.action),camera:text(shot.sketch),dialogue})
+      }
+    }
+  }
+  // Board dialogue has no per-cut cue times. Keep the full lines in the shot index for review.
+  for(const shot of shots){
+    if(!shot.framing)continue
+    captions.push({start:shot.startFrame/30,end:shot.endFrame/30,text:shot.framing})
+  }
+  const title=firstText(board.title,board.project)||'VideoAgents storyboard'
+  return {story:{title,scenes,captions,...(font?{font}:{})},index:{
+    upstream,title,project:text(board.project),episode:text(board.ep),frames:frame,shots
+  }}
+}
+
+export function boardUrl(port,project,episode){
+  if(!/^\d+$/.test(port)||Number(port)<1||Number(port)>65535)throw Error('Invalid VideoAgents port')
+  if(!/^[a-z0-9][a-z0-9_-]{0,127}$/i.test(project??'')||
+    !/^[a-z0-9][a-z0-9_-]{0,127}$/i.test(episode??''))throw Error('Supply project and episode slugs')
+  return 'http://127.0.0.1:'+port+'/api/v1/projects/'+project+'/previews/board?ep='+episode
+}
+
+async function readBoard(source,options){
+  if(source){
+    const bytes=await readFile(source)
+    if(bytes.length>limit)throw Error('Storyboard exceeds 8 MB')
+    return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/,''))
+  }
+  const response=await fetch(boardUrl(options.port,options.project,options.episode),{
+    redirect:'error',signal:AbortSignal.timeout(20000)
+  })
+  if(!response.ok)throw Error('VideoAgents board request returned HTTP '+response.status)
+  let size=0
+  const chunks=[]
+  for await(const chunk of response.body){
+    size+=chunk.length
+    if(size>limit)throw Error('Storyboard exceeds 8 MB')
+    chunks.push(chunk)
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+}
+
+async function run(){
+  const {positionals:[command,source,...extra],values:options}=parseArgs({allowPositionals:true,options:{
+    out:{type:'string'},aspect:{type:'string',default:'both'},font:{type:'string'},
+    project:{type:'string'},episode:{type:'string'},port:{type:'string',default:'8630'}
+  }})
+  if(!['import','preview'].includes(command)||extra.length||!options.out||
+    (!source&&(!options.project||!options.episode))||(source&&(options.project||options.episode))){
+    throw Error('Usage: node videoagents.mjs import|preview BOARD.json --out NEW_DIR [--aspect both|16:9|9:16] [--font PATH]\nOr use --project SLUG --episode SLUG [--port 8630] in place of BOARD.json')
+  }
+  const aspects=options.aspect==='both'?['16:9','9:16']:[options.aspect]
+  if(aspects.some(aspect=>!['16:9','9:16'].includes(aspect)))throw Error('Choose both, 16:9 or 9:16')
+  const {story,index}=importBoard(await readBoard(source,options),{font:options.font})
+  const out=resolve(options.out)
+  const parent=dirname(out)
+  await mkdir(parent,{recursive:true})
+  // Reserve the destination before rendering. Existing directories are never reused.
+  await mkdir(out)
+  const scratch=await mkdtemp(join(parent,'.'+basename(out)+'-'))
+  const files=['story.json','shot-index.json']
+  try{
+    if(options.font){
+      await writeFile(join(scratch,'caption-font.ttf'),await readFile(options.font))
+      story.font='caption-font.ttf'
+      files.push(story.font)
+    }
+    await writeFile(join(scratch,files[0]),JSON.stringify(story,null,2)+'\n')
+    await writeFile(join(scratch,files[1]),JSON.stringify(index,null,2)+'\n')
+    if(command==='preview')for(const aspect of aspects){
+      const name='animatic-'+aspect.replace(':','x')
+      await renderStory(story,aspect,scratch,join(scratch,name),{strict:true,preview:true})
+      files.push(name+'.mp4',name+'.qa.json',name+'.webp',name+'.jpg')
+      if(story.captions.length)files.push(name+'.srt')
+    }
+    for(const file of files)await rename(join(scratch,file),join(out,file))
+    await writeFile(join(out,'ready.json'),JSON.stringify({status:'ready',frames:index.frames,files},null,2)+'\n')
+  }finally{
+    await rm(scratch,{recursive:true,force:true})
+  }
+  console.log(JSON.stringify({project:index.project,episode:index.episode,frames:index.frames,output:out,files}))
+}
+
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  run().catch(error=>{console.error(error.message);process.exitCode=1})
+}
