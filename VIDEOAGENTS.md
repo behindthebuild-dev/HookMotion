@@ -15,6 +15,12 @@ VideoAgents owns episodic development and review. HookMotion turns its storyboar
 
 The protocol shape was traced from the [preview endpoint](https://github.com/AgenticsWorld/VideoAgents/blob/f5d480ed9b0c235eaf8786a201b8724b13c8c86e/services/api/app.py) to [board normalization](https://github.com/AgenticsWorld/VideoAgents/blob/f5d480ed9b0c235eaf8786a201b8724b13c8c86e/modules/storyboard_board.py). See upstream's [architecture](https://github.com/AgenticsWorld/VideoAgents/blob/f5d480ed9b0c235eaf8786a201b8724b13c8c86e/docs/ARCHITECTURE.md), [storyboard board](https://github.com/AgenticsWorld/VideoAgents/blob/f5d480ed9b0c235eaf8786a201b8724b13c8c86e/docs/storyboard_board.md) and [commit gate](https://github.com/AgenticsWorld/VideoAgents/blob/f5d480ed9b0c235eaf8786a201b8724b13c8c86e/docs/commit_gate.md).
 
+## Preview from the live bridge
+
+[Watch in 16:9](previews/videoagents/animatic-16x9.mp4) · [Watch in 9:16](previews/videoagents/animatic-9x16.mp4)
+
+This five-second review draft uses an original test board with one finished illustration, one placeholder cut and a Burmese voice excerpt from HookMotion's Paper Lantern recording. The final shot timing comes from the board API.
+
 ## Run
 
 Install HookMotion dependencies with `npm ci`. The MP4 path uses FFmpeg NVENC by default. See [Explainer Studio setup](EXPLAINER.md#studio).
