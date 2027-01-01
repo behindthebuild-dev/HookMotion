@@ -15,10 +15,22 @@ function drawCue(st,cue,font){
   ctx.restore()
 }
 
-export function drawFrame({stage,scene,actor},story,frame,font){
+export function drawFrame({stage,scene,actor,artwork},story,frame,font){
   const t=(frame-scene.start)/30
   stage.seekTo(t*(scene.mode==='demo'?stage.meta.duration/scene.seconds:1))
   const c=stage.ctx
+  if(artwork){
+    const width=stage.safe.w-120
+    const height=stage.isPortrait?780:460
+    const scale=Math.min(width/artwork.width,height/artwork.height)
+    const w=artwork.width*scale,h=artwork.height*scale
+    const mid=stage.isPortrait?1050:580
+    c.save()
+    c.fillStyle='#0c151e'
+    c.fillRect(stage.safe.left+24,mid-height/2-16,stage.safe.w-48,height+32)
+    c.drawImage(artwork,(stage.W-w)/2,mid-h/2,w,h)
+    c.restore()
+  }
   if(actor){
     c.save()
     c.translate(stage.safe.right-88,stage.safe.bottom-128)

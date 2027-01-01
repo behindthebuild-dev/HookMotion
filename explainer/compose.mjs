@@ -24,6 +24,7 @@ export function validateStory(data){
     if(s.mode==='route'&&(!Array.isArray(s.pins)||s.pins.length<2||s.pins.some(p=>
       !p.label?.trim()||!Number.isFinite(p.lon)||Math.abs(p.lon)>180||!Number.isFinite(p.lat)||Math.abs(p.lat)>90)))throw Error('Supply at least two labelled map pins')
     if(s.background!==undefined&&!/^#[0-9a-f]{6}$/i.test(s.background))throw Error("Invalid background")
+    if(s.artwork!==undefined&&(typeof s.artwork!=='string'||!s.artwork.trim()||s.mode!=='type'))throw Error('Artwork requires a type scene and local image path')
     if(s.payload&&!['cli-terminal-launch','github-3d-skyline','macbook-3d-showcase'].includes(style.id))throw Error('Choose a launch scene for repository data')
     if(s.replace&&Object.entries(s.replace).some(([k,v])=>!k||typeof v!=='string'))throw Error('Expected a text replacement map')
     const start=frame
@@ -111,6 +112,7 @@ export function paint(stage,s,t){
       break
     }
     case 'type':
+      if(s.artwork)break
       stage.drawText(s.focus??s.title,cx,cy,{...font,size:Math.max(12,200*spring(t)),weight:900,color:accent,maxWidth:w,align:'center',alpha:clamp(time*6)})
   }
   c.fillStyle=accent

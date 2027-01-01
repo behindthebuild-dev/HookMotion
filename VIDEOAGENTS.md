@@ -31,7 +31,7 @@ node videoagents.mjs preview --project ferry-lights --episode ep01 --port 8630 -
 
 Use `import` in place of `preview` to write editable story and shot metadata without encoding. Use `--aspect 9:16` or `--aspect 16:9` for a single format. For scripts that need a local Unicode font, pass `--font /path/to/font.ttf`. Only the operator-selected font is copied. Render a revised JSON from the same folder with `node explainer.mjs render output/ferry-review/story.json --strict --out output/ferry-revised`.
 
-The bridge reads only normalized board JSON. It does not execute project-supplied commands or follow URLs embedded in the response. It leaves paid generation, scheduling, account credentials and publishing inside upstream or the operator's existing workflow. Image sketches, whitebox camera data and generated footage need separate mappings before they can appear in these exports.
+The bridge reads only normalized board JSON. It does not execute project-supplied commands or follow URLs embedded in the response. It leaves paid generation, scheduling, account credentials and publishing inside upstream or the operator's existing workflow. Use `--project-root /path/to/videoagents/project` to include finished storyboard sketches. The bridge copies only the referenced local PNG, JPEG or WebP files under `assets/storyboard` and preserves the source aspect inside the review card. Whitebox camera data and generated footage still need their own mappings.
 
 ## Production evidence
 

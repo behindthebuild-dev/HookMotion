@@ -1,6 +1,6 @@
 import {parseArgs} from 'node:util'
-import {readFile,mkdir,mkdtemp,rename,rm,writeFile} from 'node:fs/promises'
-import {basename,dirname,join,resolve} from 'node:path'
+import {readFile,realpath,stat,mkdir,mkdtemp,rename,rm,writeFile} from 'node:fs/promises'
+import {basename,dirname,extname,isAbsolute,join,relative,resolve,sep} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {renderStory} from './explainer/render.mjs'
 
@@ -55,7 +55,8 @@ export function importBoard(board,{font}={}){
   }
   const title=firstText(board.title,board.project)||'VideoAgents storyboard'
   return {story:{title,scenes,captions,...(font?{font}:{})},index:{
-    upstream,title,project:text(board.project),episode:text(board.ep),frames:frame,shots
+    upstream,title,project:text(board.project),episode:text(board.ep),frames:frame,shots,
+    review:board.gate?.stale===true?'stale':board.gate?.signed===true?'signed':'unverified'
   }}
 }
 
@@ -86,18 +87,47 @@ async function readBoard(source,options){
   return JSON.parse(Buffer.concat(chunks).toString('utf8'))
 }
 
+async function copySketches(board,story,index,root,folder){
+  const base=await realpath(root)
+  const copies=new Map()
+  for(const [i,shot] of index.shots.entries()){
+    const sketch=Object.hasOwn(board.sketches??{},shot.draft)?board.sketches[shot.draft]:null
+    if(sketch?.status!=='done')continue
+    const file=text(sketch.file)
+    const ext=extname(file).toLowerCase()
+    if(!/^assets[\/]storyboard[\/]/.test(file.replaceAll('\\','/'))||!['.png','.jpg','.jpeg','.webp'].includes(ext)){
+      throw Error('Invalid storyboard sketch path for '+shot.draft)
+    }
+    const src=await realpath(resolve(base,file))
+    const rel=relative(base,src)
+    if(isAbsolute(rel)||!rel.startsWith(['assets','storyboard',''].join(sep)))throw Error('Storyboard sketch is outside assets/storyboard')
+    if(!copies.has(src)){
+      const info=await stat(src)
+      if(!info.isFile()||info.size>limit)throw Error('Invalid storyboard image for '+shot.draft)
+      const name='sketch-'+(copies.size+1)+ext
+      await writeFile(join(folder,name),await readFile(src))
+      copies.set(src,name)
+    }
+    const name=copies.get(src)
+    story.scenes[i].artwork=name
+    index.shots[i].artwork=name
+  }
+  return [...copies.values()]
+}
+
 async function run(){
   const {positionals:[command,source,...extra],values:options}=parseArgs({allowPositionals:true,options:{
-    out:{type:'string'},aspect:{type:'string',default:'both'},font:{type:'string'},
+    out:{type:'string'},'project-root':{type:'string'},aspect:{type:'string',default:'both'},font:{type:'string'},
     project:{type:'string'},episode:{type:'string'},port:{type:'string',default:'8630'}
   }})
   if(!['import','preview'].includes(command)||extra.length||!options.out||
     (!source&&(!options.project||!options.episode))||(source&&(options.project||options.episode))){
-    throw Error('Usage: node videoagents.mjs import|preview BOARD.json --out NEW_DIR [--aspect both|16:9|9:16] [--font PATH]\nOr use --project SLUG --episode SLUG [--port 8630] in place of BOARD.json')
+    throw Error('Usage: node videoagents.mjs import|preview BOARD.json --out NEW_DIR [--aspect both|16:9|9:16] [--font PATH] [--project-root DIR]\nOr use --project SLUG --episode SLUG [--port 8630] in place of BOARD.json')
   }
   const aspects=options.aspect==='both'?['16:9','9:16']:[options.aspect]
   if(aspects.some(aspect=>!['16:9','9:16'].includes(aspect)))throw Error('Choose both, 16:9 or 9:16')
-  const {story,index}=importBoard(await readBoard(source,options),{font:options.font})
+  const board=await readBoard(source,options)
+  const {story,index}=importBoard(board,{font:options.font})
   const out=resolve(options.out)
   const parent=dirname(out)
   await mkdir(parent,{recursive:true})
@@ -111,6 +141,7 @@ async function run(){
       story.font='caption-font.ttf'
       files.push(story.font)
     }
+    if(options['project-root'])files.push(...await copySketches(board,story,index,options['project-root'],scratch))
     await writeFile(join(scratch,files[0]),JSON.stringify(story,null,2)+'\n')
     await writeFile(join(scratch,files[1]),JSON.stringify(index,null,2)+'\n')
     if(command==='preview')for(const aspect of aspects){

@@ -1,8 +1,8 @@
 import {videoEncoder} from '../encoder.mjs'
-import {createCanvas,GlobalFonts} from '@napi-rs/canvas'
+import {createCanvas,GlobalFonts,loadImage} from '@napi-rs/canvas'
 import {spawn,execFileSync} from 'node:child_process'
 import {once} from 'node:events'
-import {mkdir,writeFile,rename,mkdtemp,rm} from 'node:fs/promises'
+import {readFile,mkdir,writeFile,rename,mkdtemp,rm} from 'node:fs/promises'
 import {dirname,resolve,join} from 'node:path'
 import {character} from '../cast.mjs'
 import {drawFrame} from './story-frame.mjs'
@@ -33,7 +33,8 @@ async function prepare(story,aspect,base){
       stage.meta.duration=scene.seconds
       stage.start(t=>paint(stage,{...scene,font},t))
     }
-    scenes.push({scene,stage,seen,actor})
+    const artwork=scene.artwork?await loadImage(await readFile(resolve(base,scene.artwork))):null
+    scenes.push({scene,stage,seen,actor,artwork})
   }
   return {scenes,font}
 }
