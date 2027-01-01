@@ -1,6 +1,9 @@
+import {createHash} from 'node:crypto'
+import {createReadStream} from 'node:fs'
 import {parseArgs} from 'node:util'
 import {readFile,realpath,stat,mkdir,mkdtemp,rename,rm,writeFile} from 'node:fs/promises'
 import {basename,dirname,extname,isAbsolute,join,relative,resolve,sep} from 'node:path'
+import {loadAudioCues} from './film-audio.mjs'
 import {fileURLToPath} from 'node:url'
 import {renderStory} from './explainer/render.mjs'
 
@@ -115,19 +118,77 @@ async function copySketches(board,story,index,root,folder){
   return [...copies.values()]
 }
 
+export function planDialogue(manifest,index){
+  if(!Array.isArray(manifest?.cues)||!manifest.cues.length||manifest.cues.length>240){
+    throw Error('Dialogue manifest needs 1–240 cues')
+  }
+  const used=new Set()
+  return manifest.cues.map((cue,i)=>{
+    const label='Dialogue cue '+(i+1)
+    const matches=index.shots.filter(shot=>shot.cut===cue?.cut)
+    if(matches.length!==1)throw Error(label+' needs a unique cut ID')
+    const shot=matches[0]
+    const {line,at=0,duration,file,offset=0,gain=1}=cue
+    const take=shot.dialogue[line-1]
+    if(!Number.isInteger(line)||line<1||!take)throw Error(label+' needs a valid dialogue line number')
+    if(typeof file!=='string'||!file.trim())throw Error(label+' needs a local audio file')
+    if(!Number.isFinite(at)||at<0||!Number.isFinite(duration)||duration<=0||
+       at+duration>(shot.endFrame-shot.startFrame)/30+1e-9){
+      throw Error(label+' must fit inside '+shot.cut)
+    }
+    const key=shot.cut+'|'+line
+    if(used.has(key))throw Error(label+' duplicates a spoken line')
+    used.add(key)
+    const start=shot.startFrame/30+at
+    return {file,cut:shot.cut,line,start,duration,offset,gain,text:take.text}
+  }).sort((a,b)=>a.start-b.start)
+}
+
+async function copyDialogue(manifestPath,story,index,destination){
+  const data=JSON.parse((await readFile(manifestPath,'utf8')).replace(/^\uFEFF/,''))
+  const planned=planDialogue(data,index)
+  const base=dirname(resolve(manifestPath))
+  const supported=new Set(['.wav','.flac','.mp3','.m4a','.ogg','.opus'])
+  const prepared=[]
+  const files=[]
+  for(const cue of planned){
+    const file=resolve(base,cue.file)
+    const extension=extname(file).toLowerCase()
+    if(!supported.has(extension))throw Error('Unsupported dialogue audio file type')
+    const info=await stat(file)
+    if(!info.isFile()||info.size>32*1024*1024)throw Error('Dialogue files must be at most 32 MB')
+    const name='dialogue-'+(files.length+1)+extension
+    await writeFile(join(destination,name),await readFile(file))
+    files.push(name)
+    prepared.push({file:name,start:cue.start,duration:cue.duration,offset:cue.offset,gain:cue.gain,fadeIn:.012,fadeOut:.035})
+  }
+  const available=await loadAudioCues(prepared,destination,index.frames/30)
+  const captions=[]
+  for(const [i,cue] of available.entries()){
+    const end=Math.min(index.frames/30,cue.start+cue.duration)
+    if(captions.at(-1)?.end>cue.start+1e-8)throw Error('Dialogue captions overlap. Adjust the cue times.')
+    captions.push({start:cue.start,end,text:planned[i].text})
+  }
+  index.dialogue=available.map((cue,i)=>({cut:planned[i].cut,line:planned[i].line,start:cue.start,end:captions[i].end,take:prepared[i].file}))
+  story.audio=prepared
+  story.captions=captions
+  return files
+}
+
 async function run(){
   const {positionals:[command,source,...extra],values:options}=parseArgs({allowPositionals:true,options:{
-    out:{type:'string'},'project-root':{type:'string'},aspect:{type:'string',default:'both'},font:{type:'string'},
+    out:{type:'string'},'project-root':{type:'string'},dialogue:{type:'string'},'require-signoff':{type:'boolean'},aspect:{type:'string',default:'both'},font:{type:'string'},
     project:{type:'string'},episode:{type:'string'},port:{type:'string',default:'8630'}
   }})
   if(!['import','preview'].includes(command)||extra.length||!options.out||
     (!source&&(!options.project||!options.episode))||(source&&(options.project||options.episode))){
-    throw Error('Usage: node videoagents.mjs import|preview BOARD.json --out NEW_DIR [--aspect both|16:9|9:16] [--font PATH] [--project-root DIR]\nOr use --project SLUG --episode SLUG [--port 8630] in place of BOARD.json')
+    throw Error('Usage: node videoagents.mjs import|preview BOARD.json --out NEW_DIR [--aspect both|16:9|9:16] [--font PATH] [--project-root DIR] [--dialogue JSON] [--require-signoff]\nOr use --project SLUG --episode SLUG [--port 8630] in place of BOARD.json')
   }
   const aspects=options.aspect==='both'?['16:9','9:16']:[options.aspect]
   if(aspects.some(aspect=>!['16:9','9:16'].includes(aspect)))throw Error('Choose both, 16:9 or 9:16')
   const board=await readBoard(source,options)
   const {story,index}=importBoard(board,{font:options.font})
+  if(options['require-signoff']&&index.review!=='signed')throw Error('Current VideoAgents board sign-off required')
   const out=resolve(options.out)
   const parent=dirname(out)
   await mkdir(parent,{recursive:true})
@@ -142,6 +203,7 @@ async function run(){
       files.push(story.font)
     }
     if(options['project-root'])files.push(...await copySketches(board,story,index,options['project-root'],scratch))
+    if(options.dialogue)files.push(...await copyDialogue(options.dialogue,story,index,scratch))
     await writeFile(join(scratch,files[0]),JSON.stringify(story,null,2)+'\n')
     await writeFile(join(scratch,files[1]),JSON.stringify(index,null,2)+'\n')
     if(command==='preview')for(const aspect of aspects){
@@ -150,8 +212,16 @@ async function run(){
       files.push(name+'.mp4',name+'.qa.json',name+'.webp',name+'.jpg')
       if(story.captions.length)files.push(name+'.srt')
     }
-    for(const file of files)await rename(join(scratch,file),join(out,file))
-    await writeFile(join(out,'ready.json'),JSON.stringify({status:'ready',frames:index.frames,files},null,2)+'\n')
+    const artifacts=[]
+    for(const file of files){
+      const path=join(scratch,file)
+      const hash=createHash('sha256')
+      for await(const chunk of createReadStream(path))hash.update(chunk)
+      artifacts.push({file,bytes:(await stat(path)).size,sha256:hash.digest('hex')})
+    }
+    const ready={status:'ready',project:index.project,episode:index.episode,review:index.review,frames:index.frames,files,artifacts}
+    await writeFile(join(scratch,'ready.json'),JSON.stringify(ready,null,2)+'\n')
+    for(const file of [...files,'ready.json'])await rename(join(scratch,file),join(out,file))
   }finally{
     await rm(scratch,{recursive:true,force:true})
   }
