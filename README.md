@@ -16,6 +16,15 @@ Make animated shorts with recurring characters, and build data explainers from e
 
 ## Featured films
 
+### The Fog Bell
+
+[![May faces a dark lighthouse as a boat approaches the reef](films/fog-bell/preview.jpg)](films/fog-bell/the-fog-bell-16x9.mp4)
+
+The lighthouse goes dark. May and U Htun have one steel tin and seconds to warn a boat heading for the reef. **48s · Burmese dialogue · VideoAgents × HookMotion**
+
+[Watch 16:9](films/fog-bell/the-fog-bell-16x9.mp4) · [Watch 9:16](films/fog-bell/the-fog-bell-9x16.mp4) · [Storyboard and production notes](films/fog-bell/README.md)
+
+
 | Paper Lantern | Last Delivery |
 | --- | --- |
 | [![A paper lantern lights a flooded market](previews/showcase/paper-lantern.jpg)](films/paper-lantern/preview.mp4) | [![A courier chases a slipping parcel across a rooftop](previews/showcase/last-delivery.jpg)](films/delivery/last-delivery.mp4) |

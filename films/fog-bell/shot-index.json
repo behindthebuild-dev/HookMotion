@@ -1,0 +1,146 @@
+{
+  "upstream": "f5d480ed9b0c235eaf8786a201b8724b13c8c86e",
+  "title": "The Fog Bell",
+  "project": "fog-bell",
+  "episode": "ep01",
+  "frames": 1440,
+  "shots": [
+    {
+      "scene": "S01",
+      "draft": "S01-01",
+      "cut": "sh001",
+      "timing": "final",
+      "startFrame": 0,
+      "endFrame": 180,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "မေ",
+          "text": "မီးပြတ်သွားပြီ။ လှေက ကျောက်တန်းဆီ တည့်တည့်သွားနေတယ်။"
+        }
+      ]
+    },
+    {
+      "scene": "S02",
+      "draft": "S02-01",
+      "cut": "sh002",
+      "timing": "final",
+      "startFrame": 180,
+      "endFrame": 360,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "ဦးထွန်း",
+          "text": "ခေါင်းလောင်းကြိုး ပြတ်နေတယ်။ ဒီမြူထဲမှာ သူတို့ ဘာမှမြင်မှာ မဟုတ်ဘူး။"
+        }
+      ]
+    },
+    {
+      "scene": "S03",
+      "draft": "S03-01",
+      "cut": "sh003",
+      "timing": "final",
+      "startFrame": 360,
+      "endFrame": 540,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "မေ",
+          "text": "မီးကို မမြင်ရရင် အသံကိုတော့ ကြားနိုင်တယ်။ ဟိုသံဘူးကို ယူပါ။"
+        }
+      ]
+    },
+    {
+      "scene": "S04",
+      "draft": "S04-01",
+      "cut": "sh004",
+      "timing": "final",
+      "startFrame": 540,
+      "endFrame": 720,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "ဦးထွန်း",
+          "text": "ဒီမှာ မတီးနဲ့။ လှေကြားရအောင် အပေါ်ထပ် တက်ရမယ်။"
+        }
+      ]
+    },
+    {
+      "scene": "S05",
+      "draft": "S05-01",
+      "cut": "sh005",
+      "timing": "final",
+      "startFrame": 720,
+      "endFrame": 900,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "မေ",
+          "text": "ကျွန်မ ကိုင်ထားမယ်။ ဦးလေး၊ အခု တီးလိုက်ပါ။"
+        }
+      ]
+    },
+    {
+      "scene": "S06",
+      "draft": "S06-01",
+      "cut": "sh006",
+      "timing": "final",
+      "startFrame": 900,
+      "endFrame": 1080,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "ဦးထွန်း",
+          "text": "ကြားသွားပြီ။ ဟိုမှာ၊ လှေ ဦးလှည့်နေပြီ။"
+        }
+      ]
+    },
+    {
+      "scene": "S07",
+      "draft": "S07-01",
+      "cut": "sh007",
+      "timing": "final",
+      "startFrame": 1080,
+      "endFrame": 1260,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "မေ",
+          "text": "ကျောက်တန်းကို ကျော်သွားပြီ။ ကမ်းဘက်ကို ပြန်ဝင်လာနေတယ်။"
+        }
+      ]
+    },
+    {
+      "scene": "S08",
+      "draft": "S08-01",
+      "cut": "sh008",
+      "timing": "final",
+      "startFrame": 1260,
+      "endFrame": 1440,
+      "framing": "",
+      "action": "",
+      "camera": "",
+      "dialogue": [
+        {
+          "speaker": "ဦးထွန်း",
+          "text": "ဒီသံဘူးလေးကို မပစ်နဲ့။ ဒီည လူတွေကို ကယ်ခဲ့တာ သူပဲ။"
+        }
+      ]
+    }
+  ],
+  "review": "unverified"
+}
