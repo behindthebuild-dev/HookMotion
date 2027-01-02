@@ -6,6 +6,19 @@ Make animated shorts with recurring characters, and build data explainers from e
 
 [Try Demo — The Last Ticket](https://behindthebuild-dev.github.io/HookMotion/) · [Watch the 15-second reel](previews/showcase/hookmotion-reel.mp4) · [Browse the animated gallery](GALLERY.md) · [Start rendering](#start-rendering) · [Use an agent](INTEGRATIONS.md)
 
+## Make a film from one idea
+
+After cloning, run one command from the repository root:
+
+```sh
+node make-film.mjs "A courier returns a lost brass key before the last train leaves." --out output/my-film
+```
+
+Requires Node.js 24 with npm, FFmpeg with NVIDIA NVENC, ffprobe, uv, internet access and a signed-in Codex CLI. Sign in once with `codex login`. The command installs locked Node dependencies on a fresh clone and uses uv to run the pinned Burmese speech client. Codex receives the idea to write the storyboard, and Microsoft Edge TTS receives the dialogue to record it.
+
+Each run writes an editable `storyboard.json`, eight voice takes, a music and effects mix in each MP4, Burmese SRT captions, and two complete 48-second videos. The widescreen file is `16x9.mp4` and the vertical file is `9x16.mp4`. Both use NVENC. Canvas draws the characters, props and backgrounds in HookMotion's 2D style. The workflow uses the bundled original instrumental score and places effects according to the storyboard.
+
+
 ## Launch clips
 
 | The Last Ticket · 15s | Paper Lantern · 12s |
