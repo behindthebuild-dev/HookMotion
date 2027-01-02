@@ -1,7 +1,7 @@
 import {createCanvas,GlobalFonts} from '@napi-rs/canvas'
 import {execFileSync,spawn} from 'node:child_process'
 import {once} from 'node:events'
-import {writeFile,copyFile,rename} from 'node:fs/promises'
+import {writeFile,copyFile,rename,unlink} from 'node:fs/promises'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {character} from '../cast.mjs'
@@ -108,9 +108,10 @@ export async function renderProduction(out,story){
   const {inputs,mapping}=audioArgs(tracks,48)
   for(const [tag,W,H] of [['16x9',1920,1080],['9x16',1080,1920]]){
     const canvas=createCanvas(W,H),c=canvas.getContext('2d')
+    const picture=join(out,'picture-'+tag+'.mp4')
     const partial=join(out,'partial-'+tag+'.mp4'),final=join(out,tag+'.mp4')
     const job=spawn('ffmpeg',['-v','error','-nostdin','-y','-f','rawvideo','-pix_fmt','rgba','-s',W+'x'+H,'-r','30','-i','-',
-      ...inputs,...mapping,...encoder,'-movflags','+faststart',partial],{stdio:['pipe','inherit','inherit']})
+      '-an',...encoder,picture],{stdio:['pipe','inherit','inherit']})
     const done=once(job,'close')
     job.stdin.on('error',()=>{})
     try{
@@ -134,8 +135,10 @@ export async function renderProduction(out,story){
       }
       job.stdin.end()
       if((await done)[0]!==0)throw Error('Video encoding failed')
+      ff('-i',picture,...inputs,...mapping,'-t','48','-c:v','copy','-movflags','+faststart',partial)
       ff('-xerror','-i',partial,'-f','null','-')
       await rename(partial,final)
+      await unlink(picture)
     }finally{
       if(job.exitCode===null)job.kill()
     }
