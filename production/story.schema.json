@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "place": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "discover",
+              "run",
+              "reach",
+              "signal",
+              "wait",
+              "return"
+            ]
+          },
+          "setting": {
+            "type": "string",
+            "enum": [
+              "harbor",
+              "city",
+              "forest",
+              "interior"
+            ]
+          },
+          "look": {
+            "type": "string",
+            "enum": [
+              "night",
+              "dusk",
+              "dawn"
+            ]
+          },
+          "speaker": {
+            "type": "integer"
+          },
+          "line": {
+            "type": "string"
+          },
+          "prop": {
+            "type": "string",
+            "enum": [
+              "lamp",
+              "parcel",
+              "key",
+              "signal",
+              "none"
+            ]
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "impact",
+              "whoosh",
+              "paper_flip",
+              "chime",
+              "radar_ping",
+              "click"
+            ]
+          },
+          "framing": {
+            "type": "string",
+            "enum": [
+              "wide",
+              "close"
+            ]
+          }
+        },
+        "required": [
+          "place",
+          "action",
+          "setting",
+          "look",
+          "speaker",
+          "line",
+          "prop",
+          "effect",
+          "framing"
+        ]
+      }
+    }
+  },
+  "required": [
+    "title",
+    "cast",
+    "shots"
+  ]
+}
